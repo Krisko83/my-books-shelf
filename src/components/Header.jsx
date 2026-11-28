@@ -15,6 +15,7 @@ export default function Header({
     screenName,
 }) {
     const [favCount, setFavCount] = useState(0)
+    const [isDisabled, setIsDisabled] = useState(false)
     const navigation = useNavigation();
     const { t } = useTranslation();
     const { user } = useAuthContext()
@@ -23,6 +24,8 @@ export default function Header({
     useFocusEffect(
         useCallback(() => {
             const getFavCount = async () => {
+                setIsDisabled(false);
+                
                 if (screenName !== 'Home') return;
 
                 try {
@@ -39,17 +42,23 @@ export default function Header({
     )
 
 
-    const goBack = () => {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
+    const goBack = async () => {
+        await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
+        setIsDisabled(true)
         navigation.goBack()
     }
 
-    const goToProfile = () => {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
+    const goToProfile = async () => {
+        await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
+        setIsDisabled(true)
+
         navigation.navigate('ProfileTab')
     }
 
-    const goToFavorites = () => {
+    const goToFavorites = async () => {
+        await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
+        setIsDisabled(true)
+
         navigation.navigate('Favorites')
     }
 
@@ -58,7 +67,7 @@ export default function Header({
             {screenName === 'Home'
                 ?
                 <View style={styles.userRow}>
-                    <Pressable onPress={() => goToProfile()}>
+                    <Pressable onPress={() => goToProfile()} disabled={isDisabled}  >
                         <View style={styles.imageContainer}>
                             {imageUrl
                                 ?
@@ -75,7 +84,7 @@ export default function Header({
                     </View>
 
                     <View style={styles.favoriteContainer}>
-                        <Pressable onPress={() => goToFavorites()}>
+                        <Pressable onPress={() => goToFavorites()} disabled={isDisabled}>
                             <Text style={styles.iconContainer}><Ionicons name="heart" size={36} style={styles.icon} /></Text>
                         </Pressable>
 
@@ -88,7 +97,7 @@ export default function Header({
 
                     </View>
 
-                    <TouchableOpacity style={styles.logoutButton} activeOpacity={0.7} onPress={onLogout}>
+                    <TouchableOpacity style={styles.logoutButton} activeOpacity={0.7} onPress={onLogout} disabled={isDisabled}>
                         <Text style={styles.logoutIcon}>⎋</Text>
                         <Text style={styles.logoutText}>{t('logout')}</Text>
                     </TouchableOpacity>
@@ -98,7 +107,7 @@ export default function Header({
 
                     {screenName !== 'Welcome'
                         &&
-                        <Pressable onPress={() => goBack()}>
+                        <Pressable onPress={() => goBack()} disabled={isDisabled}>
                             <Text style={styles.backArrow}>↩</Text>
                         </Pressable>
                     }

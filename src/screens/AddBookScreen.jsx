@@ -194,13 +194,13 @@ export default function AddBookScreen({ navigation, route }) {
 
                 <TouchableOpacity activeOpacity={0.8} style={styles.imagePickerBtn} onPress={takePhoto}>
                   <Text>📷</Text>
-                  <Text style={{ color: 'white', fontSize: 12 }} >{t('takeAPhoto')}</Text>
+                  <Text style={{ color: 'white', fontSize: 16 }} >{t('takeAPhoto')}</Text>
                 </TouchableOpacity>
 
 
                 <TouchableOpacity activeOpacity={0.8} style={styles.imagePickerBtn} onPress={pickImage}>
                   <Text>🖼️</Text>
-                  <Text style={{ color: 'white', fontSize: 12 }} >{t('gallery')}</Text>
+                  <Text style={{ color: 'white', fontSize: 16 }} >{t('gallery')}</Text>
                 </TouchableOpacity>
 
               </View>
