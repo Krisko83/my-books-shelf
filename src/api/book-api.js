@@ -114,12 +114,12 @@ export async function getAllUsersBooks(user_id) {
     }
 }
 
-export async function searchUsersBook(user_id, word, sortBy) {
-    let order = 'desc';
+export async function searchUsersBook(user_id, word, sortBy, order) {
+    // let order = 'desc';
 
-    if (sortBy === 'author') {
-        order = 'asc'
-    }
+    // if (sortBy === 'author') {
+    //     order = 'asc'
+    // }
 
     try {
         const response = await api.get(`/books?user_id=neq.${user_id}&or=(title.ilike.*${word}*,author.ilike.*${word}*,genre.ilike.*${word}*)${sortBy !== '' ? `&order=${sortBy}.${order}` : null}`)

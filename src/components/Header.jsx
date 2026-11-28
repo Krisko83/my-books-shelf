@@ -79,8 +79,8 @@ export default function Header({
                             <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart" size={32} style={{ color: 'white' }} /></Text>
                         </Pressable>
                         {favCount > 0 &&
-                            <View style={{ position: 'absolute', right: -3, top: -15 }}>
-                                <Text style={{ color: 'red', fontWeight: 'bold', fontSize: 25 }}>{favCount}</Text>
+                            <View style={{ position: 'absolute', right: 0, top: -10 }}>
+                                <Text style={{ color: 'red', fontWeight: 'bold', fontSize: 20 }}>{favCount}</Text>
                             </View>
                         }
                     </View>

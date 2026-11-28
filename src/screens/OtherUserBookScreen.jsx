@@ -25,16 +25,19 @@ export default function OtherUserBookScreen({ navigation, route }) {
     const [books, setBooks] = useState([]);
     const [refreshing, setRefreshing] = useState(false);
     const [loading, setLoading] = useState(false);
-    const { t } = useTranslation();
+    const [isSearched, setIsSearched] = useState(false);
+    const [order, setOrder] = useState('desc')
     const inputPath = route.name;
     const { user } = use(AuthContext);
-    const [isSearched, setIsSearched] = useState(false);
+    const { t } = useTranslation();
 
 
     useFocusEffect(
         useCallback(() => {
             const getMybook = async () => {
                 reset()
+                setOrder('desc');
+
                 try {
                     setLoading(true)
                     const allBooks = await bookApi.getAllUsersBooks(user.id)
@@ -71,18 +74,17 @@ export default function OtherUserBookScreen({ navigation, route }) {
         }
     }
 
-    const submitSortHandler = async (data) => {
+    const submitSortHandler = async (data, newOrder = order) => {
         let sortStatus = data.sort;
-        const searchWord = getValues().search;  
- 
+        const searchWord = getValues().search;
 
-        if(sortStatus === 'all') {
+        if (sortStatus === 'all') {
             sortStatus = '';
         }
-  
+
         try {
             setIsSearched(true)
-            const data = await bookApi.searchUsersBook(user.id, searchWord, sortStatus);
+            const data = await bookApi.searchUsersBook(user.id, searchWord, sortStatus, newOrder);
 
             setBooks(data)
         } catch (err) {
@@ -94,11 +96,11 @@ export default function OtherUserBookScreen({ navigation, route }) {
     const submitSearchHandler = async (data) => {
         const searchWord = data.search;
         const sortParam = data.sort;
-        console.log(searchWord, ',', sortParam);
-        console.log('data', data);
+
         if (getValues().sort !== '') {
             setValue('sort', 'all')
         }
+
         try {
             setIsSearched(true)
             const data = await bookApi.searchUsersBook(user.id, searchWord, '')
@@ -107,7 +109,14 @@ export default function OtherUserBookScreen({ navigation, route }) {
         } catch (err) {
             Alert.alert(err.message)
         }
+    }
 
+    const swithOrder = () => {
+        const newOrder = order === 'desc' ? 'asc' : 'desc'
+        setOrder(newOrder)
+
+        const sortData = getValues();
+        submitSortHandler(sortData, newOrder)
     }
 
     return (
@@ -135,7 +144,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
                         />
 
 
-                        <Text style={{marginBottom: 10, fontSize: 12}} >{t('sortBy')}:</Text>
+                        <Text style={{ marginBottom: 10, fontSize: 12 }} >{t('sortBy')}:</Text>
                         <Controller
                             control={control}
                             name='sort'
@@ -150,6 +159,11 @@ export default function OtherUserBookScreen({ navigation, route }) {
                                             submitSortHandler({ sort: 'all' })
                                         }}
                                     /> */}
+
+                                    <Pressable onPress={swithOrder} style={{ width: 30, backgroundColor: colors.primary, borderRadius: 5, justifyContent: 'center', alignItems: 'center' }}>
+                                        <Text style={{ fontSize: 20, color: 'white' }}>{order === 'desc' ? '↓' : '↑'}</Text>
+                                    </Pressable>
+
 
                                     <RadioButton
                                         label={t('rating')}
@@ -180,8 +194,12 @@ export default function OtherUserBookScreen({ navigation, route }) {
                                             submitSortHandler({ sort: 'created_at' })
                                         }}
                                     />
+
+
                                 </View>
+
                             )}
+
                         />
 
 
