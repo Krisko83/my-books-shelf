@@ -158,6 +158,9 @@ const styles = StyleSheet.create({
     flex: 1,
     width: 187
   },
+  libContainer:{
+    marginBottom: 30
+  },
   screen: {
     flex: 1,
     backgroundColor: colors.background

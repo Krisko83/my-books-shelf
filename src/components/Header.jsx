@@ -64,7 +64,7 @@ export default function Header({
                                 ?
                                 <Image source={{ uri: imageUrl || null }} style={styles.image} />
                                 :
-                                <Text style={{ fontSize: 30, textAlign: 'center', alignContent: 'center', marginTop: 8 }}>👤</Text>
+                                <Text style={styles.avatar}>👤</Text>
                             }
                         </View>
                     </Pressable>
@@ -74,15 +74,18 @@ export default function Header({
                         <Text style={styles.username} numberOfLines={1}>{username || 'User'}</Text>
                     </View>
 
-                    <View style={{ marginRight: 20, position: 'relative' }}>
+                    <View style={styles.favoriteContainer}>
                         <Pressable onPress={() => goToFavorites()}>
-                            <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart" size={32} style={{ color: 'white' }} /></Text>
+                            <Text style={styles.iconContainer}><Ionicons name="heart" size={36} style={styles.icon} /></Text>
                         </Pressable>
-                        {favCount > 0 &&
-                            <View style={{ position: 'absolute', right: 0, top: -10 }}>
-                                <Text style={{ color: 'red', fontWeight: 'bold', fontSize: 20 }}>{favCount}</Text>
+
+                        {favCount > 0
+                            &&
+                            <View style={styles.countContainer}>
+                                <Text style={styles.counter}>{favCount}</Text>
                             </View>
                         }
+
                     </View>
 
                     <TouchableOpacity style={styles.logoutButton} activeOpacity={0.7} onPress={onLogout}>
@@ -91,15 +94,16 @@ export default function Header({
                     </TouchableOpacity>
                 </View>
                 :
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <View style={styles.backArrowContainer}>
 
-                    {screenName !== 'Welcome' &&
+                    {screenName !== 'Welcome'
+                        &&
                         <Pressable onPress={() => goBack()}>
-                            <Text style={{ color: 'white', fontSize: 50 }}>↩</Text>
+                            <Text style={styles.backArrow}>↩</Text>
                         </Pressable>
                     }
 
-                    <Text style={{ color: 'white', fontSize: 23, paddingLeft: 15 }}>{screenName}</Text>
+                    <Text style={styles.sceenName}>{screenName}</Text>
 
                 </View>
             }
@@ -121,20 +125,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
     },
-    avatar: {
-        width: 30,
-        height: 30,
-        borderRadius: 26,
-        backgroundColor: colors.white,
-        alignItems: 'center',
-        justifyContent: 'center',
-
-    },
-    avatarText: {
-        fontSize: 18,
-        fontWeight: '700',
-        color: colors.primary,
-    },
+    avatar: { fontSize: 30, textAlign: 'center', alignContent: 'center', marginTop: 8 },
     userInfo: {
         flex: 1,
         gap: 15
@@ -146,7 +137,6 @@ const styles = StyleSheet.create({
     username: {
         fontSize: 18,
         fontWeight: '700',
-        // color: 'rgba(255, 255, 255, 0.75)',
         color: 'white'
     },
     logoutButton: {
@@ -180,5 +170,45 @@ const styles = StyleSheet.create({
         width: '100%',
         height: '100%',
         borderRadius: 100
+    },
+    countContainer: {
+        position: 'absolute',
+        right: -10,
+        top: -8,
+        backgroundColor: 'red',
+        width: 22,
+        height: 22,
+        borderRadius: 50,
+        alignItems: 'center'
+    },
+    counter: {
+        color: 'white',
+        fontWeight: 'bold',
+        fontSize: 15
+    },
+    backArrow: {
+        color: 'white',
+        fontSize: 50
+    },
+    backArrowContainer: {
+        flexDirection: 'row',
+        alignItems: 'center'
+    },
+    sceenName: {
+        color: 'white',
+        fontSize: 23,
+        paddingLeft: 15
+    },
+    favoriteContainer: {
+        marginRight: 20,
+        position: 'relative'
+    },
+    iconContainer: {
+        fontSize: 22,
+        color: colors.text
+    },
+    icon: {
+        color: 'white'
     }
+
 });

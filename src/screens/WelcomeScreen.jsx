@@ -105,6 +105,7 @@ const styles = StyleSheet.create({
   },
   logo: {
     fontSize: 200,
+    marginTop: 80
   },
   signIn: {
     color: colors.surface,

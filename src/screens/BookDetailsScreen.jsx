@@ -29,6 +29,19 @@ export default function BookDetailsScreen({ navigation, route }) {
   }
 
 
+  const genreMap = {
+    'action': `${t('action')}`,
+    'comedy': `${t('comedy')}`,
+    'drama': `${t('drama')}`,
+    'horror': `${t('horror')}`,
+    'romance': `${t('romance')}`,
+    'fantasy': `${t('fantasy')}`,
+    'science-fiction': `${t('scienceFiction')}`,
+    'mystery': `${t('mystery')}`,
+    'crime': `${t('crime')}`,
+    'other': `${t('other')}`
+  }
+
   useFocusEffect(
     useCallback(() => {
       const getBookDetails = async () => {
@@ -193,7 +206,7 @@ export default function BookDetailsScreen({ navigation, route }) {
           <Text style={styles.description}>{book.description}</Text>
 
           <View style={styles.genreContainer}>
-            <Text style={styles.genre}>{t('genre')}</Text><Text style={styles.genreText}>{book.genre}</Text>
+            <Text style={styles.genre}>{t('genre')}</Text><Text style={styles.genreText}>{genreMap[book.genre]}</Text>
           </View>
 
           <View style={styles.dateContainer}>

@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center'
     },
     btnText: {
-        fontSize: 9,
+        fontSize: 11,
         fontWeight: '700'
     }
 }

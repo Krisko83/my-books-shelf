@@ -79,7 +79,7 @@ export default function MyFavoritesScreen({ navigation }) {
                 <ActivityItem />
                 :
 
-                <View style={{ marginBottom: 128, paddingBottom: 150 }} >
+                <View style={{ marginBottom: 60, paddingBottom: 120 }} >
 
                     {books.length > 0
                         ?
@@ -87,7 +87,7 @@ export default function MyFavoritesScreen({ navigation }) {
                             data={books}
                             keyExtractor={(item) => item.id}
                             numColumns={1}
-                            // contentContainerStyle={{ paddingBottom: inputPath === 'MainMyBooks' ? 65 : 15 }}
+                            // contentContainerStyle={{ paddingBottom: 15 }}
                             vertical
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                             renderItem={({ item }) => (
