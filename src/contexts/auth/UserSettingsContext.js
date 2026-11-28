@@ -7,5 +7,6 @@ export const UserSettingsContext = createContext({
         'language': 'en',
         'darkMode': false,
         'notifications': false
-    }
+    },
+    colors: {}
 })

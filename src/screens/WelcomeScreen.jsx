@@ -13,8 +13,7 @@ const {t} = useTranslation();
   }
 
   return (
-    <>
-      {/* <Header screenName='Welcome' /> */}
+
       <View style={styles.container}>
 
         <Image source={require('../assets/books.jpg')} style={styles.image} />
@@ -46,7 +45,7 @@ const {t} = useTranslation();
 
         </View>
       </View>
-    </>
+ 
   );
 }
 
@@ -100,13 +99,12 @@ const styles = StyleSheet.create({
     margin: 'auto'
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.border,
     fontWeight: 'bold',
   },
   logo: {
     fontSize: 200,
-    marginTop: 80
-  },
+    marginTop: 60  },
   signIn: {
     color: colors.surface,
     textAlign: 'center',

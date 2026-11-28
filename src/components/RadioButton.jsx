@@ -4,8 +4,8 @@ import { colors } from "../../theme.js";
 export default function RadioButton({ label, onPress, selected}) {
 
     return (
-        <TouchableOpacity activeOpacity={0.8} onPress={onPress} style={[styles.btn, { backgroundColor: selected ? colors.primary : '#ECEBF5', }]}>
-            <Text style={[styles.btnText, { color: selected ? '#fff' : colors.muted }]}>{label}</Text>
+        <TouchableOpacity activeOpacity={0.8} onPress={onPress} style={[styles.btn, { backgroundColor: selected ? colors.primary : colors.softPurple, }]}>
+            <Text style={[styles.btnText, { color: selected ? colors.surface : colors.muted }]}>{label}</Text>
         </TouchableOpacity>
     );
 }
@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center'
     },
     btnText: {
-        fontSize: 11,
+        fontSize: 10,
         fontWeight: '700'
     }
 }

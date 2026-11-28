@@ -322,7 +322,7 @@ export default function EditProfileScreen({ navigation, route }) {
                                                 <Text style={styles.radioText}>{t('male')}</Text>
                                                 <Pressable
                                                     name='Male'
-                                                    style={[styles.radioSelected, { backgroundColor: value === 'male' ? colors.primary : '#ECEBF5', }]}
+                                                    style={[styles.radioSelected, { backgroundColor: value === 'male' ? colors.primary : colors.border, }]}
                                                     value={value}
                                                     onPress={() => onChange('male')}
                                                 >
@@ -331,7 +331,7 @@ export default function EditProfileScreen({ navigation, route }) {
                                                 <Text style={styles.radioText}>{t('female')}</Text>
                                                 <Pressable
                                                     name='Female'
-                                                    style={[styles.radioSelected, { backgroundColor: value === 'female' ? colors.primary : '#ECEBF5', }]}
+                                                    style={[styles.radioSelected, { backgroundColor: value === 'female' ? colors.primary : colors.border, }]}
                                                     value={value}
                                                     onPress={() => onChange('female')}
                                                 >
@@ -340,7 +340,7 @@ export default function EditProfileScreen({ navigation, route }) {
                                                 <Text style={styles.radioText}>{t('other')}</Text>
                                                 <Pressable
                                                     name='Other'
-                                                    style={[styles.radioSelected, { backgroundColor: value === 'other' ? colors.primary : '#ECEBF5', }]}
+                                                    style={[styles.radioSelected, { backgroundColor: value === 'other' ? colors.primary : colors.border, }]}
                                                     value={value}
                                                     onPress={() => onChange('other')}
                                                 >
@@ -358,7 +358,7 @@ export default function EditProfileScreen({ navigation, route }) {
 
                         <TouchableOpacity activeOpacity={0.8} style={styles.button} onPress={handleSubmit(submitHandler)}>
                             <Text style={styles.buttonIcon}>✎</Text>
-                            <Text style={styles.buttonText}>{isSubmitting ? `${t('updating')}...` :  `${t('updateProfile')}` }</Text>
+                            <Text style={styles.buttonText}>{isSubmitting ? `${t('updating')}...` : `${t('updateProfile')}`}</Text>
                         </TouchableOpacity>
 
                     </ScrollView>
@@ -372,7 +372,7 @@ const styles = StyleSheet.create({
     screen: {
         flex: 1,
         backgroundColor: colors.background,
-        marginBottom: 30
+        marginBottom: 50
     },
     content: {
         paddingHorizontal: 20,
@@ -404,7 +404,7 @@ const styles = StyleSheet.create({
         height: 155,
         borderRadius: 80,
         borderWidth: 3,
-        borderColor: '#5944D6',
+        borderColor: colors.primary,
         padding: 4,
     },
     profileImage: {
@@ -419,7 +419,7 @@ const styles = StyleSheet.create({
         width: 45,
         height: 45,
         borderRadius: 25,
-        backgroundColor: '#5944D6',
+        backgroundColor: colors.primary,
         borderWidth: 3,
         borderColor: colors.background,
         alignItems: 'center',
@@ -440,12 +440,12 @@ const styles = StyleSheet.create({
         backgroundColor: colors.surface,
     },
     disabledField: {
-        backgroundColor: '#F0EDF9',
+        backgroundColor: colors.disabledFiels,
     },
     fieldIcon: {
         width: 42,
         fontSize: 24,
-        color: '#5944D6',
+        color: colors.primary,
         fontWeight: '700',
     },
     inputContainer: {
@@ -470,7 +470,7 @@ const styles = StyleSheet.create({
     },
     arrow: {
         fontSize: 25,
-        color: '#5944D6',
+        color: colors.primary,
         marginLeft: 8,
     },
     genderField: {
@@ -517,9 +517,9 @@ const styles = StyleSheet.create({
         width: 19,
         height: 19,
         borderRadius: 10,
-        backgroundColor: '#5944D6',
+        backgroundColor: colors.primaryDark,
         borderWidth: 4,
-        borderColor: '#DCD5FF',
+        borderColor: colors.border,
     },
     radioText: {
         fontSize: 12,
@@ -529,7 +529,7 @@ const styles = StyleSheet.create({
     button: {
         minHeight: 55,
         borderRadius: 16,
-        backgroundColor: '#5944D6',
+        backgroundColor: colors.primary,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
@@ -537,11 +537,11 @@ const styles = StyleSheet.create({
         marginTop: 5,
     },
     buttonIcon: {
-        color: '#FFFFFF',
+        color: colors.surface,
         fontSize: 22,
     },
     buttonText: {
-        color: '#FFFFFF',
+        color: colors.surface,
         fontSize: 16,
         fontWeight: '800',
     },

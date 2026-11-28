@@ -194,13 +194,13 @@ export default function AddBookScreen({ navigation, route }) {
 
                 <TouchableOpacity activeOpacity={0.8} style={styles.imagePickerBtn} onPress={takePhoto}>
                   <Text>📷</Text>
-                  <Text style={{ color: 'white', fontSize: 16 }} >{t('takeAPhoto')}</Text>
+                  <Text style={{ color: colors.surface, fontSize: 13 }} >{t('takeAPhoto')}</Text>
                 </TouchableOpacity>
 
 
                 <TouchableOpacity activeOpacity={0.8} style={styles.imagePickerBtn} onPress={pickImage}>
                   <Text>🖼️</Text>
-                  <Text style={{ color: 'white', fontSize: 16 }} >{t('gallery')}</Text>
+                  <Text style={{ color: colors.surface, fontSize: 13 }} >{t('gallery')}</Text>
                 </TouchableOpacity>
 
               </View>
@@ -414,7 +414,7 @@ const styles = StyleSheet.create({
     height: 200,
     width: '100%',
     borderRadius: 18,
-    backgroundColor: '#ECEBF5',
+    backgroundColor: colors.muted,
     alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',
@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
     height: '100%',
     borderRadius: 5,
     borderWidth: 1,
-    borderColor: '#5944D6',
+    // borderColor: '#5944D6',
     padding: 4,
   },
   profileImage: {
@@ -469,12 +469,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.surface,
     fontSize: 15,
     fontWeight: '700'
   },
   error: {
-    color: 'red',
+    color: colors.redText,
     marginBottom: 12,
   },
   imagePickerBtn: {

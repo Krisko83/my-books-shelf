@@ -27,12 +27,11 @@ export default function BookItem({
             <Image source={{ uri: imageUrl }} style={styles.image} />
 
 
-            <Text numberOfLines={1} style={[styles.title, { fontSize: inputPath === 'myBooks' ? 15 : 10 }]}>{title}</Text>
-            {/* <Text style={{ fontSize: inputPath === 'myBooks' ? 13 : 10 }}>{t('title')}: <Text numberOfLines={1} style={[styles.title, { fontSize: inputPath === 'myBooks' ? 15 : 9 }]}>{title}</Text></Text> */}
+            <Text numberOfLines={1} style={[styles.title, { fontSize: inputPath === 'myBooks' ? 15 : 10 }]}>{title}</Text>           
 
-            <Text style={{ fontSize: inputPath === 'myBooks' ? 13 : 9}}>{t('author')}: <Text style={[styles.author, { fontSize: inputPath === 'myBooks' ? 15 : 9 }]}>{author}</Text></Text>
+            <Text style={{ fontSize: inputPath === 'myBooks' ? 13 : 9 , color: colors.text}}>{t('author')}: <Text style={[styles.author, { fontSize: inputPath === 'myBooks' ? 15 : 9 }]}>{author}</Text></Text>
 
-            <Text style={{ fontSize: inputPath === 'myBooks' ? 13 : 10 }}>{t('rating')}: <Text style={{ fontSize: 13 }}>{stars}</Text></Text>
+            <Text style={{ fontSize: inputPath === 'myBooks' ? 13 : 10 , color: colors.text}}>{t('rating')}: <Text style={{ fontSize: 12 }}>{stars}</Text></Text>
 
             <View style={[styles.statusCtn, { backgroundColor: statusMap[status] === 'Want to Read' ? colors.softPurple : colors.green }]}>
                 <Text style={[styles.status, { color: statusMap[status] === 'Want to Read' ? colors.primary : colors.greenText }]}>{statusMap[status]}</Text>
@@ -48,23 +47,24 @@ const styles = StyleSheet.create({
     },
     card: {
         gap: 12,
-        padding: 15,
-        width: '100%'
+        padding: 15, 
+        width: '100%', 
+        backgroundColor: colors.surface
     },
     statusCtn: {
         alignSelf: 'flex-start',
         paddingHorizontal: 9,
         paddingVertical: 5,
         borderRadius: 12,
-        marginTop: 9
+        marginTop: 9,  
     },
     author: {
-        color: colors.text,
+        color: colors.muted,
         fontSize: 10,
         marginTop: 3
     },
     title: {
-        color: colors.text,
+        color: colors.muted,
         fontWeight: '800',
         fontSize: 8,
         marginTop: 10,
@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     },
     status: {
         fontSize: 10,
-        fontWeight: '700'
+        fontWeight: '700',
     },
     titleStarsContainer: {
         flexDirection: 'row',

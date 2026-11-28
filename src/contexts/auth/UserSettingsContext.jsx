@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { UserSettingsContext } from "./UserSettingsContext.js";
-// import i18n from './localization/i18n.js';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import i18n from "../../localization/i18n.js";
 import { Alert } from "react-native";
+import * as NavigationBar from 'expo-navigation-bar';
+import { colors, darkColors } from "../../../theme.js";
 
 export default function UserSettingsProvider({ children }) {
     const [settings, setSettings] = useState({
@@ -11,6 +12,19 @@ export default function UserSettingsProvider({ children }) {
         darkMode: false,
         notifications: false
     })
+    let colors;
+
+    // useEffect(() => {
+    //     const updateNavigationBar = async () => {
+
+    //         colors = settings.darkMode ? darkColors : lightColors;
+
+    //         await NavigationBar.setBackgroundColorAsync(colors.background);
+
+    //         await NavigationBar.setButtonStyleAsync(settings.darkMode ? 'light' : 'dark');
+    //     }
+    //     updateNavigationBar()
+    // }, [settings.darkMode])
 
     useEffect(() => {
         const loadSettings = async () => {
@@ -53,7 +67,8 @@ export default function UserSettingsProvider({ children }) {
 
     const contextValues = {
         saveSettings,
-        settings
+        settings,
+        colors
     }
 
     return (

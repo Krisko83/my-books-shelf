@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.surface,
     fontSize: 15,
     fontWeight: '700'
   },
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#EFEEF6',
+    borderColor: colors.border,
   },
   image: {
     width: 94,
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
     height: 155,
     borderRadius: 80,
     borderWidth: 3,
-    borderColor: '#5944D6',
+    borderColor: colors.primary,
     padding: 4,
   },
   profileImage: {

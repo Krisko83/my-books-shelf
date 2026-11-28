@@ -176,11 +176,11 @@ export default function BookDetailsScreen({ navigation, route }) {
 
               {favorite ?
                 <Pressable onPress={removeFromFavoriteHandler}>
-                  <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart" size={36} style={{ color: 'red' }} /></Text>
+                  <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart" size={36} style={{ color: colors.redText }} /></Text>
                 </Pressable>
                 :
                 <Pressable onPress={addToFavoriteHandler} >
-                  <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart-outline" size={36} style={{ color: 'red' }} /></Text>
+                  <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart-outline" size={36} style={{ color: colors.redText}} /></Text>
                 </Pressable>
               }
 
@@ -266,7 +266,7 @@ const styles = StyleSheet.create({
     paddingVertical: 15
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.surface,
     fontSize: 15,
     fontWeight: '700',
     textAlign: 'center'
@@ -276,14 +276,14 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#EFEEF6',
+    borderColor: colors.border,
     marginTop: 25
   },
   imgContainer: {
     position: 'relative',
     width: '95%',
     height: 300,
-    backgroundColor: '#D98B43',
+    backgroundColor: colors.gold,
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',

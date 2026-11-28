@@ -30,8 +30,8 @@ export default function SettingsScreen() {
 
 
   const changeLanguageHandler = async (value) => {
-     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
-     
+    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
+
     const updatedData = {
       ...userSettings,
       language: value
@@ -56,8 +56,8 @@ export default function SettingsScreen() {
               <Text style={{ color: colors.text, fontSize: 18, fontWeight: '600', flex: 1 }}>{t('notifications')}</Text>
 
               <Switch
-                trackColor={{ false: '#767577', true: colors.primary }}
-                thumbColor={userSettings ? 'white' : '#f1ecf1'}
+                trackColor={{ false: colors.muted, true: colors.primary }}
+                thumbColor={userSettings ? colors.surface : colors.softPurple}
                 onValueChange={() => toggleSwitch('notifications')}
                 value={userSettings.notifications}
               />
@@ -73,8 +73,8 @@ export default function SettingsScreen() {
               <Text style={{ color: colors.text, fontSize: 18, fontWeight: '600', flex: 1 }}>{t('darkMode')}</Text>
 
               <Switch
-                trackColor={{ false: '#767577', true: colors.primary }}
-                thumbColor={userSettings ? 'white' : '#f1ecf1'}
+                trackColor={{ false: colors.muted, true: colors.primary }}
+                thumbColor={userSettings ? colors.surface : colors.softPurple}
                 onValueChange={() => toggleSwitch('darkMode')}
                 value={userSettings.darkMode}
               />
@@ -107,21 +107,6 @@ export default function SettingsScreen() {
 
           </View>
 
-          {/* <View style={[styles.card, { paddingVertical: 3 }]}>
-            {settings.map(([icon, label, value], i) => (
-              <View key={label} style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', borderBottomWidth: i === settings.length - 1 ? 0 : 1, borderBottomColor: colors.border }}>
-                <Text style={{ width: 38, fontSize: 20, color: colors.primary }}>{icon}</Text>
-                <Text style={{ color: colors.text, fontSize: 14, fontWeight: '600', flex: 1 }}>{label}</Text>
-                {i < 2 ? (
-                  <View style={{ width: 43, height: 25, borderRadius: 15, backgroundColor: value === 'On' ? colors.primary : '#DADAE5', justifyContent: 'center', padding: 3, alignItems: value === 'On' ? 'flex-end' : 'flex-start' }}>
-                    <View style={{ width: 19, height: 19, borderRadius: 10, backgroundColor: '#FFF' }} />
-                  </View>
-                ) : <Text style={{ color: colors.muted, fontSize: 13 }}>{value}</Text>}
-              </View>
-            ))}
-          </View> */}
-
-          {/* <View style={[styles.button, { marginTop: 28 }]}><Text style={styles.buttonText}>Save Settings</Text></View> */}
         </ScrollView>
       </View>
     </>
@@ -159,7 +144,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 18,
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.surface,
     fontSize: 15,
     fontWeight: '700'
   },
@@ -174,20 +159,20 @@ export const styles = StyleSheet.create({
     borderRadius: 18,
     paddingHorizontal: 16,
     borderWidth: 1,
-    borderColor: '#EFEEF6',
+    borderColor: colors.border,
   },
   pickerContainer: {
     height: 55,
     width: '50%',
-    backgroundColor: '#FFFFFF',
-    borderColor: '#E5DDD4',
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
     borderWidth: 0,
   },
 
   picker: {
     height: 60,
     width: '100%',
-    color: '#3E3026',
+    color: colors.picker,
     marginTop: -2,
   },
 });

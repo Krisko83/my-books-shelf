@@ -79,7 +79,7 @@ export default function MyFavoritesScreen({ navigation }) {
                 <ActivityItem />
                 :
 
-                <View style={{ marginBottom: 60, paddingBottom: 120 }} >
+                <View style={{ marginBottom: 60, paddingBottom: 130 , backgroundColor: colors.background}} >
 
                     {books.length > 0
                         ?
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
         marginTop: 15,
         marginBottom: 10,
         textAlign: 'center',
-        backgroundColor: 'white',
+        backgroundColor: colors.surface,
         elevation: 15,
         width: '85%'
     },

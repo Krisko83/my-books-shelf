@@ -116,7 +116,7 @@ export default function MyBookScreen({ navigation, route }) {
             {loading ?
                 <ActivityItem />
                 :
-                <View style={{ marginBottom: 128, paddingBottom: 150 }} >
+                <View style={{ marginBottom: 128, paddingBottom: 150, backgroundColor: colors.background }} >
 
                     <View style={{ paddingHorizontal: 15 }} >
                         <Controller
@@ -228,7 +228,7 @@ const styles = StyleSheet.create({
         marginTop: 15,
         marginBottom: 10,
         textAlign: 'center',
-        backgroundColor: 'white',
+        backgroundColor: colors.surface,
         elevation: 15,
         width: '85%'
     },

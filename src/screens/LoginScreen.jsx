@@ -70,7 +70,7 @@ export default function LoginScreen({ navigation, route }) {
       scrollViewRef.current,
       (x, y) => {
         scrollViewRef.current?.scrollTo({
-          y: y + 200,
+          y: y -60,
           animated: true
         });
       },
@@ -267,7 +267,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.surface,
     fontSize: 15,
     fontWeight: '700'
 

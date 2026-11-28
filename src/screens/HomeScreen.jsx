@@ -1,7 +1,7 @@
 import { View, Text, ScrollView, StyleSheet, Alert, RefreshControl, FlatList, Pressable, TouchableOpacity } from 'react-native';
 import { colors } from '../../theme.js';
 import { useFocusEffect } from '@react-navigation/native';
-import { useCallback, useState } from 'react';
+import { use, useCallback, useState } from 'react';
 import { bookApi, userApi } from '../api';
 import BookItem from '../components/BookItem.jsx';
 import ActivityItem from '../components/ActivityItem.jsx';
@@ -9,6 +9,7 @@ import Header from '../components/Header.jsx';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 
 
 export default function HomeScreen({ navigation }) {
@@ -19,6 +20,8 @@ export default function HomeScreen({ navigation }) {
   const { user, logout } = useAuthContext();
   const [userInfo, setUserInfo] = useState('User');
   const { t } = useTranslation();
+  // const { colors } = use(UserSettingsContext)
+// console.log(colors);
 
   useFocusEffect(
 
@@ -73,7 +76,7 @@ export default function HomeScreen({ navigation }) {
   }
 
   const goToOtherUsersBookHandler = () => {
-    navigation.navigate('UsersBooks')
+    navigation.navigate('UsersBooks', { inputPath: 'Home' })
   }
 
   return (
@@ -153,12 +156,12 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     // paddingBottom: 10,
     textAlign: 'center',
-    backgroundColor: 'white',
+    backgroundColor: colors.surface,
     elevation: 5,
     flex: 1,
     width: 187
   },
-  libContainer:{
+  libContainer: {
     marginBottom: 30
   },
   screen: {
@@ -186,7 +189,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.surface,
     fontSize: 15,
     fontWeight: '700'
 

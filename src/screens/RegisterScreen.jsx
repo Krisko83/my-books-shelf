@@ -95,7 +95,7 @@ export default function RegisterScreen({ navigation, route }) {
       scrollViewRef.current,
       (x, y) => {
         scrollViewRef.current?.scrollTo({
-          y: y,
+          y: y - 30,
           animated: true
         });
       },
@@ -325,7 +325,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 18,
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.surface,
     fontSize: 15,
     fontWeight: '700'
   },

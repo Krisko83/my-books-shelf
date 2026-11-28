@@ -27,11 +27,10 @@ export default function OtherUserBookScreen({ navigation, route }) {
     const [loading, setLoading] = useState(false);
     const [isSearched, setIsSearched] = useState(false);
     const [order, setOrder] = useState('desc')
-    const inputPath = route.name;
     const { user } = use(AuthContext);
     const { t } = useTranslation();
-
-
+    const inputPath = route.params?.inputPath;
+ 
     useFocusEffect(
         useCallback(() => {
             const getMybook = async () => {
@@ -118,14 +117,14 @@ export default function OtherUserBookScreen({ navigation, route }) {
         const sortData = getValues();
         submitSortHandler(sortData, newOrder)
     }
-
+   
     return (
         <>
             <Header screenName={t('allUsersBooks')} />
             {loading ?
                 <ActivityItem />
                 :
-                <View style={{ marginBottom: 128, paddingBottom: 150 }} >
+                <View style={{ marginBottom: inputPath === 'Home' ? 50 : 100, paddingBottom: inputPath === 'Home' ? 240 : 200, backgroundColor: colors.background }} >
 
                     <View style={{ paddingHorizontal: 15 }} >
                         <Controller
@@ -161,7 +160,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
                                     /> */}
 
                                     <Pressable onPress={swithOrder} style={{ width: 30, backgroundColor: colors.primary, borderRadius: 5, justifyContent: 'center', alignItems: 'center' }}>
-                                        <Text style={{ fontSize: 20, color: 'white' }}>{order === 'desc' ? '↓' : '↑'}</Text>
+                                        <Text style={{ fontSize: 20, color: colors.surface }}>{order === 'desc' ? '↓' : '↑'}</Text>
                                     </Pressable>
 
 
@@ -211,7 +210,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
                             data={books}
                             keyExtractor={(item) => item.id}
                             numColumns={1}
-                            contentContainerStyle={{ paddingBottom: inputPath === 'MainMyBooks' ? 65 : 15 }}
+                            contentContainerStyle={{ paddingBottom: inputPath === 'Home' ? 65 : 15 }}
                             vertical
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                             renderItem={({ item }) => (
@@ -248,7 +247,7 @@ const styles = StyleSheet.create({
         marginTop: 15,
         marginBottom: 10,
         textAlign: 'center',
-        backgroundColor: 'white',
+        backgroundColor: colors.surface,
         elevation: 15,
         width: '85%'
     },
