@@ -11,7 +11,7 @@ export default function AboutAppScreen() {
                 <Text style={styles.logo}>&#128214;</Text>
             </View>
             <View style={styles.item}>
-                <Text >App version: 1.0.12</Text>
+                <Text >App version: 1.0.0</Text>
             </View>
 
         </>

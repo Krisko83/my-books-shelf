@@ -198,7 +198,7 @@ export default function MyBookScreen({ navigation, route }) {
 
                                 < View style={styles.container}>
 
-                                    <Pressable onPress={() => pressHandler(item.id)} screen='Details' >
+                                    <Pressable onPress={() => pressHandler(item.id)} >
                                         <BookItem {...item} inputPath='myBooks' />
                                     </Pressable>
 
@@ -211,7 +211,7 @@ export default function MyBookScreen({ navigation, route }) {
                             contentContainerStyle={{ height: 300, justifyContent: 'center', alignItems: 'center' }}
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                         >
-                            <Text style={{ fontWeight: 'bold', fontSize: 20 }}>{isSearched ? 'No results found!' : 'Your Library is Empty!'}</Text>
+                            <Text style={{ fontWeight: 'bold', fontSize: 20 }}>{isSearched ? `${t('noResultsFound')}!` : `${t('yourLibraryIsEmpty')}!`}</Text>
                         </ScrollView>
                     }
 

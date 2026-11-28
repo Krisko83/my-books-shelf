@@ -2,7 +2,7 @@ import { View, Text, ScrollView, StyleSheet, Pressable, Alert, Image, RefreshCon
 import { colors } from '../../theme.js';
 import ProfileButton from '../components/ProfileButton.jsx';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
-import { useCallback,  useState } from 'react';
+import { useCallback, useState } from 'react';
 import { authApi, userApi } from '../api/index.js';
 import { useFocusEffect } from '@react-navigation/native';
 import ActivityItem from '../components/ActivityItem.jsx';
@@ -112,6 +112,8 @@ export default function ProfileScreen({ navigation }) {
               <ProfileButton icon='🏛️' name={t('myLibrary')} onPress={() => pressHandler('MainMyBooks')} />
 
               <ProfileButton icon='📝' name={t('editProfile')} onPress={() => pressHandler('EditProfile', userInfo)} />
+
+              <ProfileButton icon='❤️' name={t('favorites')} onPress={() => pressHandler('Favorites')} />
 
               <ProfileButton icon='🛠' name={t('settings')} onPress={() => pressHandler('Settings')} />
 

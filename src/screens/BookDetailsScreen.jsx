@@ -9,7 +9,7 @@ import * as Haptics from 'expo-haptics';
 import Header from '../components/Header.jsx';
 import { AuthContext } from '../contexts/auth/AuthContext.js';
 import { useTranslation } from 'react-i18next';
-
+import { Ionicons } from "@expo/vector-icons";
 
 export default function BookDetailsScreen({ navigation, route }) {
   const [book, setBook] = useState({})
@@ -18,16 +18,17 @@ export default function BookDetailsScreen({ navigation, route }) {
   const bookId = route.params.bookId;
   const { user } = use(AuthContext);
   const { t } = useTranslation();
-  
+  const [favorite, setFavorite] = useState(false);
+
   const isOwner = book.user_id === user.id;
-  
+
   const statusMap = {
     'want-to-read': `${t('wantToRead')}`,
     'read': `${t('read')}`,
     'reading': `${t('reading')}`
   }
 
-  
+
   useFocusEffect(
     useCallback(() => {
       const getBookDetails = async () => {
@@ -35,6 +36,10 @@ export default function BookDetailsScreen({ navigation, route }) {
 
         try {
           const result = await bookApi.getBookById(bookId)
+
+          const favorites = await bookApi.getFavorites(user.id);
+          const favBook = !!favorites.find(book => book.book_id === bookId && book.user_id === user.id)
+          setFavorite(favBook)
 
           setBook(result[0])
         } catch (err) {
@@ -56,14 +61,18 @@ export default function BookDetailsScreen({ navigation, route }) {
 
   const ratingStars = '★'.repeat(book?.rating);
 
+
   const refreshHandler = async () => {
     setRefreshing(true);
 
     try {
-      const data = await bookApi.getBookById(bookId);
+      const result = await bookApi.getBookById(bookId)
 
-      setBook(data[0]);
+      const favorites = await bookApi.getFavorites(user.id);
+      const favBook = !!favorites.find(book => book.book_id === bookId && book.user_id === user.id)
+      setFavorite(favBook)
 
+      setBook(result[0])
     } catch (err) {
       Alert.alert(err)
     } finally {
@@ -114,6 +123,28 @@ export default function BookDetailsScreen({ navigation, route }) {
     navigation.navigate('AddEdit', { bookId, inputPath: 'Edit' })
   }
 
+  const addToFavoriteHandler = async () => {
+
+    try {
+      await bookApi.addToFavorite(bookId)
+
+      setFavorite(true)
+
+    } catch (err) {
+      Alert.alert(err.message)
+    }
+  }
+
+  const removeFromFavoriteHandler = async () => {
+
+    try {
+      await bookApi.removeFromFavorite(user.id, bookId)
+      setFavorite(false)
+    } catch (err) {
+      Alert.alert(err)
+    }
+
+  }
 
   return (
     <View style={styles.screen}>
@@ -122,13 +153,25 @@ export default function BookDetailsScreen({ navigation, route }) {
         contentContainerStyle={styles.content}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
       >
-        {/* <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 22 }}> */}
-        {/* <Text style={{ fontSize: 22, color: colors.text }}>♡</Text> */}
-        {/* </View> */}
+
+
         <View style={{ alignItems: 'center' }}>
 
           <View style={styles.imgContainer}>
             <Image source={{ uri: book.imageUrl }} style={styles.img} />
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 22, position: 'absolute', top: 10, right: 10 }}>
+
+              {favorite ?
+                <Pressable onPress={removeFromFavoriteHandler}>
+                  <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart" size={36} style={{ color: 'red' }} /></Text>
+                </Pressable>
+                :
+                <Pressable onPress={addToFavoriteHandler} >
+                  <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart-outline" size={36} style={{ color: 'red' }} /></Text>
+                </Pressable>
+              }
+
+            </View>
           </View>
 
           <Text style={styles.title}>{book.title}</Text>
@@ -224,8 +267,9 @@ const styles = StyleSheet.create({
     marginTop: 25
   },
   imgContainer: {
-    width: 280,
-    height: 270,
+    position: 'relative',
+    width: '95%',
+    height: 300,
     backgroundColor: '#D98B43',
     borderRadius: 12,
     alignItems: 'center',

@@ -25,6 +25,17 @@ export async function getAllBooks(user_id) {
     }
 }
 
+export async function getFavoriteBooks(params) {
+    try {
+        const response = await api.get(`/books`, params)
+
+        return response.data;
+    } catch (err) {
+        throw new Error(getErrorMessage(err))
+
+    }
+}
+
 export async function getLastFourBooks(user_id) {
     try {
         const response = await api.get(`/books?user_id=eq.${user_id}&order=created_at.desc&limit=5`)
@@ -121,3 +132,35 @@ export async function searchUsersBook(user_id, word, sortBy) {
 }
 
 
+export async function addToFavorite(book_id) {
+
+    try {
+        const result = await api.post('/favorites', { book_id })
+
+        return result.data
+    } catch (err) {
+        throw new Error(getErrorMessage(err))
+    }
+}
+
+export async function removeFromFavorite(user_id, book_id) {
+
+    try {
+        const result = await api.delete(`/favorites?user_id=eq.${user_id}&book_id=eq.${book_id}`)
+
+        return result.data
+    } catch (err) {
+        throw new Error(getErrorMessage(err))
+    }
+}
+
+export async function getFavorites(user_id) {
+
+    try {
+        const result = await api.get(`/favorites?user_id=eq.${user_id}`)
+
+        return result.data
+    } catch (err) {
+        throw new Error(getErrorMessage(err))
+    }
+}

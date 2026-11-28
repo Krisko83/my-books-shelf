@@ -107,5 +107,8 @@
     "goToSettings": "Go to settings",
     "inOrderToTakeAictureYouNeedToAllowAccessToYourCamera": "In order to take a picture you need to allow access to your camera",
     "inOrderToTakeAPictureYouNeedToAllowAccessPermissionToYourCameraInPhoneSettingsMenu": "In order to take a picture you need to allow access permission to your camera in phone settings menu",
-     "notification": "Notification"
+     "notification": "Notification",
+     "favorites": "Favorites",
+     "yourFavoriteListIsEmpty": "Your favorite list is Empty",
+     "noResultsFound": "No results found"
 }

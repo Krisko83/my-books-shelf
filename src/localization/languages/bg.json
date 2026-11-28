@@ -116,5 +116,8 @@
    "goToSettings": "Отиди в настройки",
    "inOrderToTakeAictureYouNeedToAllowAccessToYourCamera": "За да направите снимка трябва да разрешите достъпа до камерата",
    "inOrderToTakeAPictureYouNeedToAllowAccessPermissionToYourCameraInPhoneSettingsMenu": "За да направите снимка трябва да разрешите достъпа до камерата в менюто със настройки на вашия телефон",
-   "notification": "Известие"
+   "notification": "Известие",
+   "favorites": "Любими",
+    "yourFavoriteListIsEmpty": "Списъка с любими е празен",
+    "noResultsFound": "Няма намерени резултати"
 }

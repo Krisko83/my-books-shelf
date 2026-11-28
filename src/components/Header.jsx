@@ -1,8 +1,12 @@
-import { Image, Platform, Pressable, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, Platform, Pressable, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { colors } from '../../theme.js';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
+import { Ionicons } from '@expo/vector-icons';
+import { useCallback, useEffect, useState } from 'react';
+import { bookApi } from '../api/index.js';
+import { useAuthContext } from '../contexts/auth/AuthContext.js';
 
 export default function Header({
     username,
@@ -10,8 +14,31 @@ export default function Header({
     imageUrl,
     screenName,
 }) {
+    const [favCount, setFavCount] = useState(0)
     const navigation = useNavigation();
     const { t } = useTranslation();
+    const { user } = useAuthContext()
+
+
+    useFocusEffect(
+        useCallback(() => {
+            const getFavCount = async () => {
+                if (screenName !== 'Home') return;
+
+                try {
+                    const res = await bookApi.getFavorites(user.id)
+
+                    setFavCount(res.length)
+                } catch (err) {
+                    Alert.alert(err.message)
+                }
+            }
+
+            getFavCount()
+        }, [])
+    )
+
+
     const goBack = () => {
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
         navigation.goBack()
@@ -22,6 +49,10 @@ export default function Header({
         navigation.navigate('ProfileTab')
     }
 
+    const goToFavorites = () => {
+        navigation.navigate('Favorites')
+    }
+
     return (
         <View style={styles.header}>
             {screenName === 'Home'
@@ -29,14 +60,29 @@ export default function Header({
                 <View style={styles.userRow}>
                     <Pressable onPress={() => goToProfile()}>
                         <View style={styles.imageContainer}>
-                            <Image source={{ uri: imageUrl || null }} style={styles.image} />
-
+                            {imageUrl
+                                ?
+                                <Image source={{ uri: imageUrl || null }} style={styles.image} />
+                                :
+                                <Text style={{ fontSize: 30, textAlign: 'center', alignContent: 'center', marginTop: 8 }}>👤</Text>
+                            }
                         </View>
                     </Pressable>
 
                     <View style={styles.userInfo}>
                         <Text style={styles.greeting}>{t('welcomeBack')},</Text>
                         <Text style={styles.username} numberOfLines={1}>{username || 'User'}</Text>
+                    </View>
+
+                    <View style={{ marginRight: 20, position: 'relative' }}>
+                        <Pressable onPress={() => goToFavorites()}>
+                            <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart" size={32} style={{ color: 'white' }} /></Text>
+                        </Pressable>
+                        {favCount > 0 &&
+                            <View style={{ position: 'absolute', right: -3, top: -15 }}>
+                                <Text style={{ color: 'red', fontWeight: 'bold', fontSize: 25 }}>{favCount}</Text>
+                            </View>
+                        }
                     </View>
 
                     <TouchableOpacity style={styles.logoutButton} activeOpacity={0.7} onPress={onLogout}>
@@ -127,8 +173,8 @@ const styles = StyleSheet.create({
         height: 60,
         marginRight: 14,
         borderWidth: 1,
-          borderRadius: 100,
-          borderColor: colors.primaryDark
+        borderRadius: 100,
+        borderColor: colors.primaryDark
     },
     image: {
         width: '100%',

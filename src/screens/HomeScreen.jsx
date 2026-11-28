@@ -135,7 +135,7 @@ export default function HomeScreen({ navigation }) {
                 style={styles.button}
                 onPress={goToOtherUsersBookHandler}
               >
-                <Text style={styles.buttonText}>{t('findOutWhatOtherUsersRead')}.</Text>
+                <Text style={styles.buttonText}>{t('findOutWhatOtherUsersRead')}</Text>
               </TouchableOpacity>
             </View>
 
