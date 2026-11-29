@@ -1,5 +1,4 @@
-import { StyleSheet, Text, TouchableOpacity } from "react-native";
-// import { colors } from "../../theme.js";
+import { StyleSheet, Text, TouchableOpacity } from "react-native"; 
 import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
 import { use } from "react";
 

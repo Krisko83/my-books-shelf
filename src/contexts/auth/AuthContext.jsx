@@ -1,5 +1,6 @@
 import { AuthContext } from "./AuthContext.js";
 import useSecureAuth from "../../hooks/useSecureState.js";
+import { authApi } from "../../api/index.js";
 
 export default function AuthProvider({ children }) {
     const [user, saveUser, removeUser] = useSecureAuth('auth', null)
@@ -13,7 +14,14 @@ export default function AuthProvider({ children }) {
     };
 
     const logout = async () => {
-        await removeUser();
+        try {
+            await authApi.logout();
+
+        } catch (err) {
+            Alert.alert(err.message)
+        } finally {
+            await removeUser();
+        }
     };
 
 

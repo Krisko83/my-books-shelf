@@ -137,7 +137,7 @@ export default function HomeScreen({ navigation }) {
                 style={[styles.button, { backgroundColor: colors.primary }]}
                 onPress={goToOtherUsersBookHandler}
               >
-                <Text style={[styles.buttonText, { color: colors.surface }]}>{t('findOutWhatOtherUsersRead')}</Text>
+                <Text style={[styles.buttonText, { color: colors.buttonText }]}>{t('findOutWhatOtherUsersRead')}</Text>
               </TouchableOpacity>
             </View>
 

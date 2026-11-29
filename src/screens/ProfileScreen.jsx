@@ -50,18 +50,21 @@ const { colors } = use(UserSettingsContext);
   }
 
   const logoutHandler = async () => {
+    
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
+    setLoading(true)
+    logout()
+    setLoading(false)
+    // try {
+    //   await authApi.logout();
+    //   // logout();
 
-    try {
-      await authApi.logout();
-      // logout();
+    // } catch (err) {
 
-    } catch (err) {
-
-      Alert.alert(err.message)
-    } finally {
-      logout();
-    }
+    //   Alert.alert(err.message)
+    // } finally {
+    //   logout();
+    // }
   }
 
   const refreshHandler = async () => {

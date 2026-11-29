@@ -25,23 +25,23 @@ export default function WelcomeScreen({ navigation }) {
 
       <View style={styles.overlay}>
 
-        <View>
+        {/* <View>
           <Text style={styles.logo}></Text>
-        </View>
+        </View> */}
 
         <View style={styles.brand}>
           <Text style={[styles.title, { color: colors.primaryDark }]}>My BookShelf</Text>
-          <Text style={[styles.subtitle, { color: colors.surface }]}>{t('yourPersonalLibrary')},{"\n"}{t('alwaysWithYou')}.</Text>
+          <Text style={[styles.subtitle, { color: colors.subtitle }]}>{t('yourPersonalLibrary')}{"\n"}{t('alwaysWithYou')}.</Text>
         </View>
 
-        <View style={{ width: '100%', paddingBottom: 60, justifyContent: 'center' }}>
+        <View style={{ width: '100%', paddingBottom: 20, justifyContent: 'center' }}>
 
           <TouchableOpacity activeOpacity={0.95} style={[styles.button, { backgroundColor: colors.primary }]} onPress={() => submitHandler('Register')}>
-            <Text style={[styles.buttonText, { color: colors.border }]}>{t('getStarted')}</Text>
+            <Text style={[styles.buttonText, { color: colors.buttonText }]}>{t('getStarted')}</Text>
           </TouchableOpacity>
 
           <Pressable onPress={() => submitHandler('Login')} style={{ marginTop: 15 }} >
-            <Text style={[styles.signIn, { color: colors.surface }]}>{`${t('youHaveAnAccount')}?`}
+            <Text style={[styles.signIn, { color: colors.muted }]}>{`${t('youHaveAnAccount')}?`}
               <Text style={{ color: colors.primary, fontWeight: '700' }}> {t('signIn')}</Text>
             </Text>
           </Pressable>
@@ -56,10 +56,10 @@ export default function WelcomeScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: {
-
     flex: 1,
     position: 'relative',
     height: '100%',
+    paddingBottom: 40
   },
   image: {
     position: 'absolute',
@@ -73,25 +73,26 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-
   overlay: {
     height: '100%',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
   title: {
-    fontSize: 45,
+    fontSize: 52,
     fontWeight: 'bold',
-    textAlign: "center"
+    textAlign: "center",
+    marginBottom: 50
   },
   subtitle: {
-    fontSize: 27,
+    fontSize: 32,
     fontWeight: 'bold',
     textAlign: 'center',
     marginTop: 20,
   },
   brand: {
-    marginBottom: 60
+    // marginBottom: 100,
+    marginTop: 140
   },
   button: {
     minHeight: 52,
@@ -100,7 +101,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 18,
     width: '80%',
-    margin: 'auto'
+    margin: 'auto',
+  
   },
   buttonText: {
     fontWeight: 'bold',
@@ -112,7 +114,6 @@ const styles = StyleSheet.create({
   signIn: {
     textAlign: 'center',
     fontSize: 13,
-
   },
 });
 

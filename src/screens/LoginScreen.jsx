@@ -194,7 +194,7 @@ export default function LoginScreen({ navigation, route }) {
                 style={[styles.button, { backgroundColor: colors.primary }]}
                 onPress={handleSubmit(submitHandler)}
                 disabled={isSubmitting}>
-                <Text style={[styles.buttonText, { color: colors.surface }]}>{isSubmitting ? `${t('signing')}...` : `${t('signIn')}`}</Text>
+                <Text style={[styles.buttonText, { color: colors.buttonText }]}>{isSubmitting ? `${t('signing')}...` : `${t('signIn')}`}</Text>
               </TouchableOpacity>
             </View>
 

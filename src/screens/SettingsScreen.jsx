@@ -122,19 +122,19 @@ export const styles = StyleSheet.create({
     gap: 10
   },
   card: {
-    height: 60,
+    height: 65,
     borderRadius: 18,
     paddingHorizontal: 16,
     borderWidth: 1,
   },
   pickerContainer: {
-    height: 50,
+    height: 57,
     width: '50%',
     borderWidth: 0,
   },
 
   picker: {
-    height: 52,
+    height: 57,
     width: '100%',
     marginTop: -2,
   },

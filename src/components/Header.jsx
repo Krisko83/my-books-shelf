@@ -82,27 +82,27 @@ const { colors } = use(UserSettingsContext);
                         </Pressable>
 
                         <View style={styles.userInfo}>
-                            <Text style={[styles.greeting, { color: colors.surface }]}>{t('welcomeBack')},</Text>
-                            <Text style={[styles.username, { color: colors.surface }]} numberOfLines={1}>{username || 'User'}</Text>
+                            <Text style={[styles.greeting, { color: colors.buttonText }]}>{t('welcomeBack')},</Text>
+                            <Text style={[styles.username, { color: colors.buttonText }]} numberOfLines={1}>{username || 'User'}</Text>
                         </View>
 
                         <View style={styles.favoriteContainer}>
                             <Pressable onPress={() => goToFavorites()} disabled={isDisabled}>
-                                <Text style={[styles.iconContainer, { color: colors.text }]}><Ionicons name="heart" size={32} style={{ color: colors.surface }} /></Text>
+                                <Text style={[styles.iconContainer, { color: colors.text }]}><Ionicons name="heart" size={32} style={{ color: colors.heart }} /></Text>
                             </Pressable>
 
                             {favCount > 0
                                 &&
                                 <View style={[styles.countContainer, { backgroundColor: colors.error }]}>
-                                    <Text style={[styles.counter, { color: colors.surface }]}>{favCount}</Text>
+                                    <Text style={[styles.counter, { color: colors.buttonText }]}>{favCount}</Text>
                                 </View>
                             }
 
                         </View>
 
                         <TouchableOpacity style={[styles.logoutButton, { backgroundColor: colors.muted }]} activeOpacity={0.7} onPress={onLogout} disabled={isDisabled}>
-                            <Text style={[styles.logoutIcon, { color: colors.surface }]}>⎋</Text>
-                            <Text style={[styles.logoutText, { color: colors.surface }]}>{t('logout')}</Text>
+                            <Text style={[styles.logoutIcon, { color: colors.buttonText }]}>⎋</Text>
+                            <Text style={[styles.logoutText, { color: colors.buttonText }]}>{t('logout')}</Text>
                         </TouchableOpacity>
                     </View>
 
@@ -112,11 +112,11 @@ const { colors } = use(UserSettingsContext);
                         {screenName !== 'Welcome'
                             &&
                             <Pressable onPress={() => goBack()} disabled={isDisabled}>
-                                <Text style={[styles.backArrow, { color: colors.surface }]}>↩</Text>
+                                <Text style={[styles.backArrow, { color: colors.buttonText }]}>↩</Text>
                             </Pressable>
                         }
 
-                        <Text style={[styles.screenName, { color: colors.surface }]}>{screenName}</Text>
+                        <Text style={[styles.screenName, { color: colors.buttonText }]}>{screenName}</Text>
 
                     </View>
                 }

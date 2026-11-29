@@ -254,7 +254,7 @@ const { colors } = use(UserSettingsContext);
               }
 
               <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={handleSubmit(submitHandler)}>
-                <Text style={[styles.buttonText, { color: colors.surface }]}>{isSubmitting ? `${t('creatingAccount')}...` : `${t('createAccount')}`}</Text>
+                <Text style={[styles.buttonText, { color: colors.buttonText }]}>{isSubmitting ? `${t('creatingAccount')}...` : `${t('createAccount')}`}</Text>
               </TouchableOpacity>
 
               <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: 3 }}>

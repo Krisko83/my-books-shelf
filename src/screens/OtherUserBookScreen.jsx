@@ -98,6 +98,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
         const searchWord = data.search;
         const sortParam = data.sort;
 
+
         if (getValues().sort !== '') {
             setValue('sort', 'all')
         }
@@ -114,9 +115,12 @@ export default function OtherUserBookScreen({ navigation, route }) {
 
     const swithOrder = () => {
         const newOrder = order === 'desc' ? 'asc' : 'desc'
-        setOrder(newOrder)
 
         const sortData = getValues();
+        setOrder(newOrder)
+
+        if (sortData.sort === 'all') return;
+
         submitSortHandler(sortData, newOrder)
     }
 
@@ -151,15 +155,6 @@ export default function OtherUserBookScreen({ navigation, route }) {
                             name='sort'
                             render={({ field: { onChange, value } }) => (
                                 <View style={{ flexDirection: 'row', gap: 5, marginBottom: 10 }}>
-                                    {/* <RadioButton
-                                        label={t('all')}
-                                        selected={value === 'all'}
-                                        onPress={async () => {
-                                            await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
-                                            onChange('all')
-                                            submitSortHandler({ sort: 'all' })
-                                        }}
-                                    /> */}
 
                                     <Pressable onPress={swithOrder} style={{ width: 30, backgroundColor: colors.primary, borderRadius: 5, justifyContent: 'center', alignItems: 'center' }}>
                                         <Text style={{ fontSize: 20, color: colors.surface }}>{order === 'desc' ? '↓' : '↑'}</Text>
