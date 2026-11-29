@@ -4,13 +4,14 @@ import BookItem from "../components/BookItem.jsx";
 import { use, useCallback, useEffect, useState } from "react";
 import { bookApi } from "../api/index.js";
 import { Controller, set, useForm } from "react-hook-form";
-import { colors } from "../../theme.js";
+// import { colors } from "../../theme.js";
 import RadioButton from "../components/RadioButton.jsx";
 import ActivityItem from "../components/ActivityItem.jsx";
 import * as Haptics from 'expo-haptics';
 import Header from "../components/Header.jsx";
 import { useTranslation } from "react-i18next";
 import { AuthContext } from "../contexts/auth/AuthContext.js";
+import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
 
 export default function MyBookScreen({ navigation, route }) {
     const { getValues, control, reset, setValue, handleSubmit } = useForm({
@@ -21,7 +22,7 @@ export default function MyBookScreen({ navigation, route }) {
             sort: 'all'
         }
     });
-    
+
     const [books, setBooks] = useState([]);
     const [refreshing, setRefreshing] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -29,7 +30,7 @@ export default function MyBookScreen({ navigation, route }) {
     const inputPath = route.name;
     const { user } = use(AuthContext);
     const [isSearched, setIsSearched] = useState(false);
-
+const { colors } = use(UserSettingsContext);
 
     useFocusEffect(
         useCallback(() => {
@@ -73,9 +74,9 @@ export default function MyBookScreen({ navigation, route }) {
 
     const submitSortHandler = async (data) => {
         const sortStatus = data.sort;
- 
 
-        if(getValues().sort === 'all') {
+
+        if (getValues().sort === 'all') {
             return refreshHandler()
         }
 
@@ -124,7 +125,7 @@ export default function MyBookScreen({ navigation, route }) {
                             name='search'
                             render={({ field: { onChange, value } }) => (
                                 <TextInput
-                                    style={[styles.input, { marginTop: 18, marginBottom: 15 }]}
+                                    style={[styles.input, { color: colors.text, backgroundColor: colors.surface, borderColor: colors.border }]}
                                     placeholder={`⌕ ${t('searchBooks')}...`}
                                     placeholderTextColor={colors.muted}
                                     onSubmitEditing={handleSubmit(submitSearchHandler)}
@@ -196,7 +197,7 @@ export default function MyBookScreen({ navigation, route }) {
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                             renderItem={({ item }) => (
 
-                                < View style={styles.container}>
+                                < View style={[styles.container, { backgroundColor: colors.surface }]}>
 
                                     <Pressable onPress={() => pressHandler(item.id)} >
                                         <BookItem {...item} inputPath='myBooks' />
@@ -227,20 +228,17 @@ const styles = StyleSheet.create({
         marginHorizontal: 'auto',
         marginTop: 15,
         marginBottom: 10,
-        textAlign: 'center',
-        backgroundColor: colors.surface,
+        textAlign: 'center', 
         elevation: 15,
         width: '85%'
     },
     input: {
         minHeight: 50,
-        borderWidth: 1,
-        borderColor: colors.border,
+        borderWidth: 1, 
         borderRadius: 13,
-        paddingHorizontal: 15,
-        backgroundColor: colors.surface,
-        color: colors.text,
+        paddingHorizontal: 15, 
         fontSize: 14,
-        marginBottom: 17,
+        marginTop: 18,
+        marginBottom: 15,
     },
 })

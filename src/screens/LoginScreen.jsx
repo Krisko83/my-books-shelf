@@ -1,7 +1,7 @@
 import { View, Text, TextInput, ScrollView, StyleSheet, KeyboardAvoidingView, Pressable, Alert, Keyboard, TouchableOpacity } from 'react-native';
-import { colors } from '../../theme.js';
+// import { colors } from '../../theme.js';
 import { Controller, useForm } from 'react-hook-form';
-import { useRef, useState } from 'react';
+import { use, useRef, useState } from 'react';
 import EyeIcon from '../components/EyeIcon.jsx';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
@@ -10,6 +10,7 @@ import ActivityItem from '../components/ActivityItem.jsx';
 import * as Haptics from 'expo-haptics';
 import Header from '../components/Header.jsx';
 import { useTranslation } from 'react-i18next';
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 
 export default function LoginScreen({ navigation, route }) {
   const { handleSubmit, control, reset, formState: { errors, isSubmitting } } = useForm({
@@ -29,6 +30,7 @@ export default function LoginScreen({ navigation, route }) {
   const emailInputRef = useRef(null);
   const inputPath = route?.params.inputPath;
   const { t } = useTranslation()
+  const { colors } = use(UserSettingsContext);
 
   if (loading) {
     return (
@@ -70,7 +72,7 @@ export default function LoginScreen({ navigation, route }) {
       scrollViewRef.current,
       (x, y) => {
         scrollViewRef.current?.scrollTo({
-          y: y -60,
+          y: y - 60,
           animated: true
         });
       },
@@ -91,7 +93,7 @@ export default function LoginScreen({ navigation, route }) {
 
     <>
       <Header screenName='Login' />
-      <View style={styles.screen}>
+      <View style={[styles.screen, { backgroundColor: colors.background }]}>
         <KeyboardAvoidingView behavior='padding' style={{ flex: 1 }}>
 
           <ScrollView
@@ -105,13 +107,13 @@ export default function LoginScreen({ navigation, route }) {
               <Text style={{ fontSize: 23, fontWeight: '900', color: colors.text }}>My BookShelf</Text>
             </View>
 
-            <Text style={styles.heading}>{t('welcomeBack')}</Text>
+            <Text style={[styles.heading, { color: colors.text }]}>{t('welcomeBack')}</Text>
 
-            <Text style={styles.subheading}>{t('signInToYourAccount')}</Text>
+            <Text style={[styles.subheading, { color: colors.muted }]}>{t('signInToYourAccount')}</Text>
 
             <View onFocus={handleFirstFocus}>
 
-              <Text style={styles.label}>{t('emailAddress')}</Text>
+              <Text style={[styles.label, { color: colors.text, }]}>{t('emailAddress')}</Text>
 
               <Controller
                 control={control}
@@ -127,7 +129,7 @@ export default function LoginScreen({ navigation, route }) {
                   <TextInput
                     ref={emailInputRef}
                     submitBehavior="submit"
-                    style={styles.input}
+                    style={[styles.input, { borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
                     placeholder="you@example.com"
                     placeholderTextColor={colors.muted}
                     onBlur={onBlur}
@@ -142,10 +144,10 @@ export default function LoginScreen({ navigation, route }) {
               />
 
               {errors.email &&
-                <Text style={styles.error}>{errors.email.message}</Text>
+                <Text style={[styles.error, { color: colors.error }]}>{errors.email.message}</Text>
               }
 
-              <Text style={styles.label}>{t('password')}</Text>
+              <Text style={[styles.label, { color: colors.text, }]}>{t('password')}</Text>
 
               <Controller
                 control={control}
@@ -162,7 +164,7 @@ export default function LoginScreen({ navigation, route }) {
                     <TextInput
                       ref={secondInputRef}
                       submitBehavior="submit"
-                      style={[styles.input, { flex: 1 }]}
+                      style={[styles.input, { flex: 1, borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
                       value={value}
                       onBlur={onBlur}
                       onChangeText={onChange}
@@ -184,15 +186,15 @@ export default function LoginScreen({ navigation, route }) {
               />
 
               {errors.password &&
-                <Text style={styles.error}>{errors.password.message}</Text>
+                <Text style={[styles.error, { color: colors.error }]}>{errors.password.message}</Text>
               }
 
               <TouchableOpacity
                 activeOpacity={0.8}
-                style={styles.button}
+                style={[styles.button, { backgroundColor: colors.primary }]}
                 onPress={handleSubmit(submitHandler)}
                 disabled={isSubmitting}>
-                <Text style={styles.buttonText}>{isSubmitting ? `${t('signing')}...` : `${t('signIn')}`}</Text>
+                <Text style={[styles.buttonText, { color: colors.surface }]}>{isSubmitting ? `${t('signing')}...` : `${t('signIn')}`}</Text>
               </TouchableOpacity>
             </View>
 
@@ -218,7 +220,6 @@ export default function LoginScreen({ navigation, route }) {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: colors.background,
     width: '100%',
   },
   content: {
@@ -229,19 +230,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   heading: {
-    color: colors.text,
     fontSize: 27,
     fontWeight: '800'
   },
   subheading: {
-    color: colors.muted,
     fontSize: 14,
     marginTop: 6,
     marginBottom: 28,
     lineHeight: 21
   },
   label: {
-    color: colors.text,
     fontSize: 13,
     fontWeight: '700',
     marginBottom: 8
@@ -249,31 +247,24 @@ const styles = StyleSheet.create({
   input: {
     minHeight: 50,
     borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: 13,
     paddingHorizontal: 15,
-    backgroundColor: colors.surface,
-    color: colors.text,
     fontSize: 14,
     marginBottom: 20,
   },
   button: {
     minHeight: 52,
     borderRadius: 16,
-    backgroundColor:
-      colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 18,
   },
   buttonText: {
-    color: colors.surface,
     fontSize: 15,
     fontWeight: '700'
 
   },
   error: {
-    color: 'red',
     marginBottom: 12,
   },
   inputContainer: {

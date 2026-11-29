@@ -1,14 +1,15 @@
 import { View, Text, ScrollView, StyleSheet, Pressable, Alert, Image, RefreshControl, TouchableOpacity } from 'react-native';
-import { colors } from '../../theme.js';
+// import { colors } from '../../theme.js';
 import ProfileButton from '../components/ProfileButton.jsx';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
-import { useCallback, useState } from 'react';
+import { use, useCallback, useState } from 'react';
 import { authApi, userApi } from '../api/index.js';
 import { useFocusEffect } from '@react-navigation/native';
 import ActivityItem from '../components/ActivityItem.jsx';
 import * as Haptics from 'expo-haptics';
 import Header from '../components/Header.jsx';
 import { useTranslation } from 'react-i18next';
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 
 export default function ProfileScreen({ navigation }) {
   const { logout, user } = useAuthContext();
@@ -16,7 +17,7 @@ export default function ProfileScreen({ navigation }) {
   const [userInfo, setUserInfo] = useState({});
   const [loading, setLoading] = useState(false)
   const userId = user.id;
-
+const { colors } = use(UserSettingsContext);
 
   useFocusEffect(
     useCallback(() => {
@@ -83,7 +84,7 @@ export default function ProfileScreen({ navigation }) {
       {loading ?
         <ActivityItem />
         :
-        <View style={styles.screen}>
+        <View style={[styles.screen, { backgroundColor: colors.background }]}>
           <ScrollView
             contentContainerStyle={styles.content}
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
@@ -93,7 +94,7 @@ export default function ProfileScreen({ navigation }) {
 
               <View>
 
-                <View style={styles.imageWrapper}>
+                <View style={[styles.imageWrapper, { borderColor: colors.primary }]}>
                   {userInfo?.imageUrl !== '' ?
                     <Image source={{ uri: userInfo?.imageUrl }} style={styles.profileImage} />
                     :
@@ -102,13 +103,13 @@ export default function ProfileScreen({ navigation }) {
                 </View>
               </View>
 
-              <Text style={styles.name}>{t('name')}: {userInfo?.fullName || 'user'}</Text>
-              <Text style={styles.username}>{t('username')}: {userInfo?.username || 'user'}</Text>
-              <Text style={styles.email}>{t('email')}: {user.email}</Text>
+              <Text style={[styles.name, { color: colors.text }]}>{t('name')}: {userInfo?.fullName || 'user'}</Text>
+              <Text style={[styles.username, { color: colors.text }]}>{t('username')}: {userInfo?.username || 'user'}</Text>
+              <Text style={[styles.email, { color: colors.muted }]}>{t('email')}: {user.email}</Text>
 
             </View>
 
-            <View style={[styles.card, { paddingVertical: 4 }]}>
+            <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
               <ProfileButton icon='🏛️' name={t('myLibrary')} onPress={() => pressHandler('MainMyBooks')} />
 
               <ProfileButton icon='📝' name={t('editProfile')} onPress={() => pressHandler('EditProfile', userInfo)} />
@@ -120,8 +121,8 @@ export default function ProfileScreen({ navigation }) {
               <ProfileButton icon='ⓘ' name={t('aboutMyBookShelf')} onPress={() => pressHandler('AboutApp')} noBorder={true} />
             </View>
 
-            <TouchableOpacity activeOpacity={0.8} style={styles.outlineButton} onPress={logoutHandler}>
-              <Text style={styles.outlineButtonText}>➜]  {t('logout')}</Text>
+            <TouchableOpacity activeOpacity={0.8} style={[styles.outlineButton, { borderColor: colors.primary }]} onPress={logoutHandler}>
+              <Text style={[styles.outlineButtonText, { color: colors.primary }]}>➜]  {t('logout')}</Text>
             </TouchableOpacity>
 
           </ScrollView>
@@ -135,73 +136,43 @@ export default function ProfileScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   screen: {
-    flex: 1,
-    backgroundColor: colors.background,
+    flex: 1, 
     width: '100%'
   },
   content: {
     paddingHorizontal: 16,
     paddingBottom: 36
   },
-  button: {
-    minHeight: 52,
-    borderRadius: 16,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 18,
-  },
-  buttonText: {
-    color: colors.surface,
-    fontSize: 15,
-    fontWeight: '700'
-  },
   outlineButton: {
     minHeight: 50,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 16,
     marginTop: 24
   },
   outlineButtonText: {
-    color: colors.primary,
     fontSize: 14,
     fontWeight: '700'
   },
   card: {
-    backgroundColor: colors.surface,
     borderRadius: 18,
     padding: 16,
     borderWidth: 1,
-    borderColor: colors.border,
+    paddingVertical: 4,
   },
-  image: {
-    width: 94,
-    height: 94,
-    borderRadius: 47,
-    backgroundColor: colors.softPurple,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 3,
-    borderColor: colors.primary
-  },
+
   name: {
-    color: colors.text,
     fontSize: 22,
     fontWeight: '900',
     marginTop: 13
   },
   username: {
-    color: colors.text,
     fontSize: 15,
     fontWeight: '700',
-    // marginTop: 13
   },
   email: {
-    color: colors.muted,
     fontSize: 13,
     marginTop: 4
   },
@@ -215,7 +186,6 @@ const styles = StyleSheet.create({
     height: 155,
     borderRadius: 80,
     borderWidth: 3,
-    borderColor: colors.primary,
     padding: 4,
   },
   profileImage: {

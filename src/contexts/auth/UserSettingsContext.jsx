@@ -4,7 +4,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import i18n from "../../localization/i18n.js";
 import { Alert } from "react-native";
 import * as NavigationBar from 'expo-navigation-bar';
-import { colors, darkColors } from "../../../theme.js";
+import { darkColors, lightColors } from "../../../theme.js";
 
 export default function UserSettingsProvider({ children }) {
     const [settings, setSettings] = useState({
@@ -12,19 +12,21 @@ export default function UserSettingsProvider({ children }) {
         darkMode: false,
         notifications: false
     })
-    let colors;
+
+    const [isDarkMode, setIsDarkMode] = useState(false)
+
 
     // useEffect(() => {
-    //     const updateNavigationBar = async () => {
+    //     // const updateNavigationBar = async () => {
 
-    //         colors = settings.darkMode ? darkColors : lightColors;
+    //          settings.darkMode ? setColors(darkColors) : setColors(lightColors);
 
-    //         await NavigationBar.setBackgroundColorAsync(colors.background);
+    //         // await NavigationBar.setBackgroundColorAsync(colors2?.background);
 
-    //         await NavigationBar.setButtonStyleAsync(settings.darkMode ? 'light' : 'dark');
-    //     }
-    //     updateNavigationBar()
-    // }, [settings.darkMode])
+    //         // await NavigationBar.setButtonStyleAsync(settings.darkMode ? 'light' : 'dark');
+    //     // }
+    //     // updateNavigationBar()
+    // }, [])
 
     useEffect(() => {
         const loadSettings = async () => {
@@ -36,9 +38,10 @@ export default function UserSettingsProvider({ children }) {
                     const data = JSON.parse(savedSettings)
 
                     await i18n.changeLanguage(settings.language)
+
+                    setIsDarkMode(data.darkMode);
                     setSettings(data)
                 }
-
             } catch (err) {
 
                 Alert.alert(err.message)
@@ -54,6 +57,14 @@ export default function UserSettingsProvider({ children }) {
         }
     }, [settings.language])
 
+    useEffect(() => {
+        if (settings.darkMode !== isDarkMode) {
+            setIsDarkMode(prevState => !prevState);
+        }
+
+    }, [settings.darkMode])
+
+
     const saveSettings = async (userSettings) => {
         try {
             await AsyncStorage.setItem('appSettings', JSON.stringify(userSettings))
@@ -68,7 +79,8 @@ export default function UserSettingsProvider({ children }) {
     const contextValues = {
         saveSettings,
         settings,
-        colors
+        isDarkMode,
+        colors: isDarkMode ? darkColors : lightColors
     }
 
     return (

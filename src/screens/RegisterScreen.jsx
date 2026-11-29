@@ -1,7 +1,7 @@
 import { View, Text, TextInput, ScrollView, StyleSheet, KeyboardAvoidingView, Pressable, Keyboard, Alert, TouchableOpacity } from 'react-native';
-import { colors } from '../../theme.js';
+// import { colors } from '../../theme.js';
 import { useForm, Controller } from 'react-hook-form';
-import { useState, useRef } from 'react';
+import { useState, useRef, use } from 'react';
 import EyeIcon from '../components/EyeIcon.jsx';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
@@ -10,6 +10,7 @@ import ActivityItem from '../components/ActivityItem.jsx';
 import * as Haptics from 'expo-haptics';
 import Header from '../components/Header.jsx';
 import { useTranslation } from 'react-i18next';
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 
 export default function RegisterScreen({ navigation, route }) {
   const { control, reset, handleSubmit, getValues, formState: { errors, isSubmitting } } = useForm({
@@ -31,7 +32,7 @@ export default function RegisterScreen({ navigation, route }) {
   const thirdInputRef = useRef(null);
   const emailInputRef = useRef(null);
   const { t } = useTranslation();
-
+const { colors } = use(UserSettingsContext);
   const inputPath = route?.params.inputPath;
 
 
@@ -106,11 +107,11 @@ export default function RegisterScreen({ navigation, route }) {
   return (
     <>
       <Header screenName='Register' />
-      <View style={styles.screen}>
+      <View style={[styles.screen, { backgroundColor: colors.background }]}>
         <KeyboardAvoidingView behavior='padding' contentContainerStyle={{ flex: 1 }} >
 
           <ScrollView
-            contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 65 }]}
+            contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 65, backgroundColor: colors.background }]}
             keyboardShouldPersistTaps="handled"
             ref={scrollViewRef}>
 
@@ -119,20 +120,20 @@ export default function RegisterScreen({ navigation, route }) {
               <Text style={{ fontSize: 23, fontWeight: '900', color: colors.text }}>My BookShelf</Text>
             </View>
 
-            <Text style={styles.heading}>{t('createAccount')}</Text>
+            <Text style={[styles.heading, { color: colors.text }]}>{t('createAccount')}</Text>
 
             {/* <Text style={styles.subheading}>Start building your personal library</Text> */}
 
             <View onFocus={handleFirstFocus}>
 
-              <Text style={styles.label}>{t('emailAddress')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('emailAddress')}</Text>
 
               <Controller
                 control={control}
                 name='email'
                 rules={{
                   required: `${t('emailIsRequired')}`,
-                   pattern: {
+                  pattern: {
                     value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
                     message: `${t('invalidEmailAddress')}`
                   }
@@ -141,7 +142,7 @@ export default function RegisterScreen({ navigation, route }) {
                   <TextInput
                     ref={emailInputRef}
                     submitBehavior="submit"
-                    style={styles.input}
+                    style={[styles.input, { borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
                     placeholder="you@example.com"
                     placeholderTextColor={colors.muted}
                     onBlur={onBlur}
@@ -156,10 +157,10 @@ export default function RegisterScreen({ navigation, route }) {
               />
 
               {errors.email &&
-                <Text style={styles.error}>{errors.email.message}</Text>
+                <Text style={[styles.error, { color: colors.error }]}>{errors.email.message}</Text>
               }
 
-              <Text style={styles.label}>{t('password')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('password')}</Text>
 
               <Controller
                 control={control}
@@ -184,7 +185,7 @@ export default function RegisterScreen({ navigation, route }) {
                     <TextInput
                       ref={secondInputRef}
                       submitBehavior="submit"
-                      style={styles.input}
+                      style={[styles.input, { borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
                       value={value}
                       onBlur={onBlur}
                       onChangeText={onChange}
@@ -208,10 +209,10 @@ export default function RegisterScreen({ navigation, route }) {
               />
 
               {errors.password &&
-                <Text style={styles.error}>{errors.password.message}</Text>
+                <Text style={[styles.error, { color: colors.error }]}>{errors.password.message}</Text>
               }
 
-              <Text style={styles.label}>{t('confirmPassword')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('confirmPassword')}</Text>
 
               <Controller
                 control={control}
@@ -226,7 +227,7 @@ export default function RegisterScreen({ navigation, route }) {
                     <TextInput
                       ref={thirdInputRef}
                       submitBehavior="submit"
-                      style={styles.input}
+                      style={[styles.input, { borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
                       value={value}
                       onBlur={onBlur}
                       onChangeText={onChange}
@@ -249,11 +250,11 @@ export default function RegisterScreen({ navigation, route }) {
               />
 
               {errors.confirmPassword &&
-                <Text style={styles.error}>{errors.confirmPassword.message}</Text>
+                <Text style={[styles.error, { color: colors.error }]}>{errors.confirmPassword.message}</Text>
               }
 
-              <TouchableOpacity activeOpacity={0.8} style={styles.button} onPress={handleSubmit(submitHandler)}>
-                <Text style={styles.buttonText}>{isSubmitting ? `${t('creatingAccount')}...` : `${t('createAccount')}` }</Text>
+              <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={handleSubmit(submitHandler)}>
+                <Text style={[styles.buttonText, { color: colors.surface }]}>{isSubmitting ? `${t('creatingAccount')}...` : `${t('createAccount')}`}</Text>
               </TouchableOpacity>
 
               <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: 3 }}>
@@ -275,31 +276,20 @@ export default function RegisterScreen({ navigation, route }) {
 export const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: colors.background,
     width: '100%',
 
   },
   content: {
     flexGrow: 1,
-    backgroundColor: colors.background,
     paddingLeft: 22,
     paddingRight: 22,
   },
   heading: {
-    color: colors.text,
     fontSize: 27,
     fontWeight: 800,
     marginBottom: 15
   },
-  subheading: {
-    color: colors.muted,
-    fontSize: 14,
-    marginTop: 6,
-    marginBottom: 26,
-    lineHeight: 21
-  },
   label: {
-    color: colors.text,
     fontSize: 13,
     fontWeight: '700',
     marginBottom: 8
@@ -308,40 +298,32 @@ export const styles = StyleSheet.create({
     flex: 1,
     minHeight: 50,
     borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: 13,
     paddingHorizontal: 15,
-    backgroundColor: colors.surface,
-    color: colors.text,
     fontSize: 14,
     marginBottom: 20,
   },
   button: {
     minHeight: 52,
     borderRadius: 16,
-    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 18,
   },
   buttonText: {
-    color: colors.surface,
     fontSize: 15,
     fontWeight: '700'
   },
   error: {
-    color: 'red',
     marginBottom: 8,
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
   },
-
   inputEye: {
     flex: 1,
   },
-
   eyeIcon: {
     position: 'absolute',
     right: 15,

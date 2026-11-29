@@ -6,19 +6,20 @@ import AuthNavigator from './navigation/AuthNavigator.jsx';
 import AuthProvider from './contexts/auth/AuthContext.jsx';
 import UserSettingsProvider from './contexts/auth/UserSettingsContext.jsx';
 import './localization/i18n.js';
+import { UserSettingsContext } from './contexts/auth/UserSettingsContext.js';
 
 
 
 export default function App() {
 
+
   return (
     <>
-      <StatusBar barStyle="auto" />
       <UserSettingsProvider>
-        <NavigationContainer>
-          <AuthProvider>
-
-            <AuthContext.Consumer>
+        <StatusBar barStyle="auto" />
+        <AuthProvider>
+          <NavigationContainer>
+            <AuthContext.Consumer >
               {({ isAuthenticated }) =>
                 isAuthenticated
                   ?
@@ -27,9 +28,8 @@ export default function App() {
                   <AuthNavigator />
               }
             </AuthContext.Consumer>
-
-          </AuthProvider>
-        </NavigationContainer>
+          </NavigationContainer>
+        </AuthProvider>
       </UserSettingsProvider>
     </>
   );

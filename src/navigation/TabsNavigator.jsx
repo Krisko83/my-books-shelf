@@ -8,13 +8,16 @@ import * as Haptics from 'expo-haptics';
 import OtherUserBookScreen from "../screens/OtherUserBookScreen.jsx";
 import UsersBooksNavigator from "./UsersBooksNavigator.jsx";
 import { useTranslation } from "react-i18next";
-import { colors } from "../../theme.js";
+import { use } from "react";
+import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
+// import { colors } from "../../theme.js";
 
 
 const Tab = createBottomTabNavigator();
 
 export default function TabsNavigator() {
     const { t } = useTranslation();
+    const { colors} = use(UserSettingsContext);
 
     return (
         <Tab.Navigator screenListeners={{

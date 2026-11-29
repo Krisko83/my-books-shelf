@@ -6,7 +6,7 @@ import RegisterScreen from "../screens/RegisterScreen.jsx";
 const Stack = createStackNavigator();
 
 export default function AuthNavigator() {
-
+    
     return (
         <Stack.Navigator screenOptions={{headerShown: false}}>
             <Stack.Screen name="Welcome" component={WelcomeScreen}  />

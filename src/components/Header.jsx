@@ -1,12 +1,13 @@
 import { Alert, Image, Platform, Pressable, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { colors } from '../../theme.js';
+// import { colors } from '../../theme.js';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
-import { useCallback, useEffect, useState } from 'react';
+import { use, useCallback, useEffect, useState } from 'react';
 import { bookApi } from '../api/index.js';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 
 export default function Header({
     username,
@@ -19,7 +20,7 @@ export default function Header({
     const navigation = useNavigation();
     const { t } = useTranslation();
     const { user } = useAuthContext()
-
+const { colors } = use(UserSettingsContext);
 
     useFocusEffect(
         useCallback(() => {
@@ -63,14 +64,14 @@ export default function Header({
     }
 
     return (
-        <View style={{backgroundColor: colors.background}}>
-            <View style={styles.header}>
+        <View style={{ backgroundColor: colors.background }}>
+            <View style={[styles.header, { backgroundColor: colors.primary }]}>
                 {screenName === 'Home'
                     ?
 
                     <View style={styles.userRow}>
                         <Pressable onPress={() => goToProfile()} disabled={isDisabled}  >
-                            <View style={styles.imageContainer}>
+                            <View style={[styles.imageContainer, { borderColor: colors.primaryDark }]}>
                                 {imageUrl
                                     ?
                                     <Image source={{ uri: imageUrl || null }} style={styles.image} />
@@ -81,27 +82,27 @@ export default function Header({
                         </Pressable>
 
                         <View style={styles.userInfo}>
-                            <Text style={styles.greeting}>{t('welcomeBack')},</Text>
-                            <Text style={styles.username} numberOfLines={1}>{username || 'User'}</Text>
+                            <Text style={[styles.greeting, { color: colors.surface }]}>{t('welcomeBack')},</Text>
+                            <Text style={[styles.username, { color: colors.surface }]} numberOfLines={1}>{username || 'User'}</Text>
                         </View>
 
                         <View style={styles.favoriteContainer}>
                             <Pressable onPress={() => goToFavorites()} disabled={isDisabled}>
-                                <Text style={styles.iconContainer}><Ionicons name="heart" size={32} style={styles.icon} /></Text>
+                                <Text style={[styles.iconContainer, { color: colors.text }]}><Ionicons name="heart" size={32} style={{ color: colors.surface }} /></Text>
                             </Pressable>
 
                             {favCount > 0
                                 &&
-                                <View style={styles.countContainer}>
-                                    <Text style={styles.counter}>{favCount}</Text>
+                                <View style={[styles.countContainer, { backgroundColor: colors.error }]}>
+                                    <Text style={[styles.counter, { color: colors.surface }]}>{favCount}</Text>
                                 </View>
                             }
 
                         </View>
 
-                        <TouchableOpacity style={styles.logoutButton} activeOpacity={0.7} onPress={onLogout} disabled={isDisabled}>
-                            <Text style={styles.logoutIcon}>⎋</Text>
-                            <Text style={styles.logoutText}>{t('logout')}</Text>
+                        <TouchableOpacity style={[styles.logoutButton, { backgroundColor: colors.muted }]} activeOpacity={0.7} onPress={onLogout} disabled={isDisabled}>
+                            <Text style={[styles.logoutIcon, { color: colors.surface }]}>⎋</Text>
+                            <Text style={[styles.logoutText, { color: colors.surface }]}>{t('logout')}</Text>
                         </TouchableOpacity>
                     </View>
 
@@ -111,11 +112,11 @@ export default function Header({
                         {screenName !== 'Welcome'
                             &&
                             <Pressable onPress={() => goBack()} disabled={isDisabled}>
-                                <Text style={styles.backArrow}>↩</Text>
+                                <Text style={[styles.backArrow, { color: colors.surface }]}>↩</Text>
                             </Pressable>
                         }
 
-                        <Text style={styles.sceenName}>{screenName}</Text>
+                        <Text style={[styles.screenName, { color: colors.surface }]}>{screenName}</Text>
 
                     </View>
                 }
@@ -125,8 +126,7 @@ export default function Header({
 }
 
 const styles = StyleSheet.create({
-    header: {
-        backgroundColor: colors.primary,
+    header: { 
         paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 10 : 60,
         paddingBottom: 24,
         paddingHorizontal: 20,
@@ -150,19 +150,15 @@ const styles = StyleSheet.create({
         gap: 25,
     },
     greeting: {
-        fontSize: 13,
-        color: 'white',
+        fontSize: 14, 
     },
     username: {
-        fontSize: 12,
-        fontWeight: '700',
-        color: 'white',
-
+        fontSize: 14,
+        fontWeight: '700',  
     },
     logoutButton: {
         flexDirection: 'row',
-        alignItems: 'center',
-        backgroundColor: 'rgba(255, 255, 255, 0.75)',
+        alignItems: 'center', 
         paddingVertical: 8,
         paddingHorizontal: 12,
         borderRadius: 20,
@@ -170,22 +166,19 @@ const styles = StyleSheet.create({
         alignSelf: 'flex-start'
     },
     logoutIcon: {
-        fontSize: 11,
-        color: colors.white,
+        fontSize: 11, 
         marginRight: 4,
     },
     logoutText: {
         fontSize: 11,
-        fontWeight: '600',
-        color: colors.white,
+        fontWeight: '600', 
     },
     imageContainer: {
         width: 60,
         height: 60,
         marginRight: 14,
         borderWidth: 1,
-        borderRadius: 100,
-        borderColor: colors.primaryDark
+        borderRadius: 100, 
     },
     image: {
         width: '100%',
@@ -195,28 +188,25 @@ const styles = StyleSheet.create({
     countContainer: {
         position: 'absolute',
         right: -10,
-        top: -8,
-        backgroundColor: 'red',
+        top: -8, 
         width: 22,
         height: 22,
-        borderRadius: 50,
-        alignItems: 'center',    
+        borderRadius: 100,
+        alignItems: 'center',
+        justifyContent: 'center'
     },
-    counter: {
-        color: 'white',
+    counter: { 
         fontWeight: 'bold',
         fontSize: 12
     },
-    backArrow: {
-        color: 'white',
+    backArrow: { 
         fontSize: 50
     },
     backArrowContainer: {
         flexDirection: 'row',
         alignItems: 'center'
     },
-    sceenName: {
-        color: 'white',
+    screenName: { 
         fontSize: 22,
         paddingLeft: 15
     },
@@ -227,11 +217,6 @@ const styles = StyleSheet.create({
         height: 50
     },
     iconContainer: {
-        fontSize: 22,
-        color: colors.text
-    },
-    icon: {
-        color: 'white'
-    }
-
+        fontSize: 22, 
+    },   
 });

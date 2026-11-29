@@ -1,5 +1,5 @@
 import { useFocusEffect } from "@react-navigation/native";
-import { useCallback, useState } from "react";
+import { use, useCallback, useState } from "react";
 import { bookApi } from "../api/index.js";
 import { useAuthContext } from "../contexts/auth/AuthContext.js";
 import { Alert, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -9,6 +9,7 @@ import BookItem from "../components/BookItem.jsx";
 import * as Haptics from 'expo-haptics';
 import Header from "../components/Header.jsx";
 import ActivityItem from "../components/ActivityItem.jsx";
+import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
 
 export default function MyFavoritesScreen({ navigation }) {
     const [books, setBooks] = useState([]);
@@ -16,6 +17,7 @@ export default function MyFavoritesScreen({ navigation }) {
     const [isLoading, setIsLoading] = useState(false)
     const { t } = useTranslation()
     const { user } = useAuthContext();
+const { colors } = use(UserSettingsContext);
 
     useFocusEffect(
         useCallback(() => {
@@ -79,7 +81,7 @@ export default function MyFavoritesScreen({ navigation }) {
                 <ActivityItem />
                 :
 
-                <View style={{ marginBottom: 60, paddingBottom: 130 , backgroundColor: colors.background}} >
+                <View style={{ marginBottom: 60, paddingBottom: 130, backgroundColor: colors.background }} >
 
                     {books.length > 0
                         ?
@@ -92,7 +94,7 @@ export default function MyFavoritesScreen({ navigation }) {
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                             renderItem={({ item }) => (
 
-                                < View style={styles.container}>
+                                < View style={[styles.container, { backgroundColor: colors.surface }]}>
 
                                     <Pressable onPress={() => pressHandler(item.id)} >
                                         <BookItem {...item} inputPath='myBooks' />
@@ -126,20 +128,8 @@ const styles = StyleSheet.create({
         marginHorizontal: 'auto',
         marginTop: 15,
         marginBottom: 10,
-        textAlign: 'center',
-        backgroundColor: colors.surface,
+        textAlign: 'center', 
         elevation: 15,
         width: '85%'
-    },
-    input: {
-        minHeight: 50,
-        borderWidth: 1,
-        borderColor: colors.border,
-        borderRadius: 13,
-        paddingHorizontal: 15,
-        backgroundColor: colors.surface,
-        color: colors.text,
-        fontSize: 14,
-        marginBottom: 17,
     },
 })

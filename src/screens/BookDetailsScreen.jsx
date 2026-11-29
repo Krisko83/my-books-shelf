@@ -1,5 +1,5 @@
 import { View, Text, ScrollView, StyleSheet, Image, RefreshControl, Alert, Pressable, TouchableOpacity } from 'react-native';
-import { colors } from '../../theme.js';
+// import { colors } from '../../theme.js';
 import { Link, useFocusEffect } from '@react-navigation/native';
 import { use, useCallback, useEffect, useState } from 'react';
 import { bookApi } from '../api';
@@ -10,6 +10,7 @@ import Header from '../components/Header.jsx';
 import { AuthContext } from '../contexts/auth/AuthContext.js';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from "@expo/vector-icons";
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 
 export default function BookDetailsScreen({ navigation, route }) {
   const [book, setBook] = useState({})
@@ -19,6 +20,7 @@ export default function BookDetailsScreen({ navigation, route }) {
   const { user } = use(AuthContext);
   const { t } = useTranslation();
   const [favorite, setFavorite] = useState(false);
+  const { colors } = use(UserSettingsContext);
 
   const isOwner = book.user_id === user.id;
 
@@ -160,7 +162,7 @@ export default function BookDetailsScreen({ navigation, route }) {
   }
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <Header screenName={t('details')} />
       <ScrollView
         contentContainerStyle={styles.content}
@@ -170,7 +172,7 @@ export default function BookDetailsScreen({ navigation, route }) {
 
         <View style={{ alignItems: 'center' }}>
 
-          <View style={styles.imgContainer}>
+          <View style={[styles.imgContainer, { backgroundColor: colors.gold }]}>
             <Image source={{ uri: book.imageUrl }} style={styles.img} />
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 22, position: 'absolute', top: 10, right: 10 }}>
 
@@ -180,37 +182,37 @@ export default function BookDetailsScreen({ navigation, route }) {
                 </Pressable>
                 :
                 <Pressable onPress={addToFavoriteHandler} >
-                  <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart-outline" size={36} style={{ color: colors.redText}} /></Text>
+                  <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart-outline" size={36} style={{ color: colors.redText }} /></Text>
                 </Pressable>
               }
 
             </View>
           </View>
 
-          <Text style={styles.title}>{book.title}</Text>
+          <Text style={[styles.title, { color: colors.text }]}>{book.title}</Text>
 
-          <Text>{t('author')}: <Text style={styles.author}>{book.author}</Text></Text>
+          <Text>{t('author')}: <Text style={[styles.author, { color: colors.muted }]}>{book.author}</Text></Text>
 
-          <Text>{t('rating')}: <Text style={styles.stars}>{ratingStars}</Text></Text>
+          <Text>{t('rating')}: <Text style={[styles.stars, { color: colors.gold }]}>{ratingStars}</Text></Text>
 
 
-          <View style={styles.statusContainer}>
-            <Text style={styles.status}>✓ {statusMap[book.status]}</Text>
+          <View style={[styles.statusContainer, { backgroundColor: colors.green }]}>
+            <Text style={[styles.status, { color: colors.greenText }]}>✓ {statusMap[book.status]}</Text>
           </View>
 
         </View>
 
-        <View style={styles.card}>
+        <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
 
-          <Text style={styles.about}>{t('description')}: </Text>
-          <Text style={styles.description}>{book.description}</Text>
+          <Text style={[styles.about, { color: colors.text }]}>{t('description')}: </Text>
+          <Text style={[styles.description, { color: colors.muted }]}>{book.description}</Text>
 
           <View style={styles.genreContainer}>
-            <Text style={styles.genre}>{t('genre')}</Text><Text style={styles.genreText}>{genreMap[book.genre]}</Text>
+            <Text style={[styles.genre, { color: colors.text }]}>{t('genre')}</Text><Text style={[styles.genreText, { color: colors.muted }]}>{genreMap[book.genre]}</Text>
           </View>
 
           <View style={styles.dateContainer}>
-            <Text style={styles.date}>{t('dateAdded')}</Text><Text style={styles.dateText}>{convertDate(book.created_at)}</Text>
+            <Text style={[styles.date, { color: colors.text }]}>{t('dateAdded')}</Text><Text style={[styles.dateText, { color: colors.muted }]}>{convertDate(book.created_at)}</Text>
           </View>
 
         </View>
@@ -219,8 +221,8 @@ export default function BookDetailsScreen({ navigation, route }) {
 
           {isOwner &&
             <>
-              <TouchableOpacity activeOpacity={0.8} style={styles.button} onPress={editHandler} >
-                <Text style={styles.buttonText}>✎  {t('edit')}</Text>
+              <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={editHandler} >
+                <Text style={[styles.buttonText, { color: colors.surface }]}>✎  {t('edit')}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.red }]} onPress={() => deleteHandler(bookId)}>
@@ -239,51 +241,34 @@ export default function BookDetailsScreen({ navigation, route }) {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: colors.background,
     paddingBottom: 30
   },
   content: {
     padding: 22,
     paddingBottom: 36
   },
-  input: {
-    minHeight: 50,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 13,
-    paddingHorizontal: 15,
-    backgroundColor: colors.surface,
-    color: colors.text,
-    fontSize: 14,
-    marginBottom: 17,
-  },
   button: {
     flex: 1,
     minHeight: 52,
     borderRadius: 16,
-    backgroundColor: colors.primary,
     textAlign: 'center',
     paddingVertical: 15
   },
   buttonText: {
-    color: colors.surface,
     fontSize: 15,
     fontWeight: '700',
     textAlign: 'center'
   },
   card: {
-    backgroundColor: colors.surface,
     borderRadius: 18,
     padding: 16,
     borderWidth: 1,
-    borderColor: colors.border,
     marginTop: 25
   },
   imgContainer: {
     position: 'relative',
     width: '95%',
     height: 300,
-    backgroundColor: colors.gold,
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
@@ -294,40 +279,33 @@ const styles = StyleSheet.create({
     height: '100%'
   },
   title: {
-    color: colors.text,
     fontSize: 25,
     fontWeight: '900',
     marginTop: 22,
     justifyContent: 'center'
   },
   author: {
-    color: colors.muted,
     marginTop: 5
   },
   stars: {
-    color: colors.gold,
     fontSize: 20, marginTop: 13
   },
   statusContainer: {
-    backgroundColor: colors.green,
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingVertical: 7,
     marginTop: 13
   },
   status: {
-    color: colors.greenText,
     fontSize: 12,
     fontWeight: '700'
   },
   about: {
-    color: colors.text,
     fontSize: 17,
     fontWeight: '800',
     marginBottom: 9
   },
   description: {
-    color: colors.muted,
     lineHeight: 23,
     fontSize: 14
   },
@@ -337,11 +315,9 @@ const styles = StyleSheet.create({
     marginTop: 20
   },
   genreText: {
-    color: colors.muted,
     fontSize: 12
   },
   genre: {
-    color: colors.text,
     fontWeight: '700',
     fontSize: 12
   },
@@ -351,11 +327,9 @@ const styles = StyleSheet.create({
     marginTop: 12
   },
   dateText: {
-    color: colors.muted,
     fontSize: 12
   },
   date: {
-    color: colors.text,
     fontWeight: '700',
     fontSize: 12
   }

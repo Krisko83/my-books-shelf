@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { use, useState } from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-
-import { colors } from '../constants/colors';
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+ 
 
 export default function PhotoPicker({ onChange }) {
     const [imageUri, setImageUri] = useState(null);
-
+const { colors } = use(UserSettingsContext);
     if (imageUri) {
         return (
             <View style={styles.previewContainer}>

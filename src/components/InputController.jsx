@@ -1,9 +1,23 @@
 import { Controller } from "react-hook-form";
 import { StyleSheet, TextInput } from "react-native";
-import { colors } from "../../theme.js";
+import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
+import { use } from "react";
+// import { colors } from "../../theme.js";
 
-export default function InputController({ control, name, rules, placeholder, handleSubmit, capitalize = 'sentences', keyboardType = 'default', returnKeyType = "next", ref }) {
+export default function InputController({
+    control,
+    name,
+    rules,
+    placeholder,
+    handleSubmit,
+    capitalize = 'sentences',
+    keyboardType = 'default',
+    returnKeyType = "next",
+    ref
+}) {
 
+    const { colors } = use(UserSettingsContext);
+    
     return (
         <Controller
             name={name}
@@ -12,7 +26,7 @@ export default function InputController({ control, name, rules, placeholder, han
             render={({ field: { onBlur, onChange, value } }) => (
                 <TextInput
                     ref={ref}
-                    style={styles.input}
+                    style={[styles.input, { borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
                     placeholder={placeholder}
                     placeholderTextColor={colors.muted}
                     onBlur={onBlur}
@@ -34,11 +48,8 @@ const styles = StyleSheet.create({
     input: {
         minHeight: 50,
         borderWidth: 1,
-        borderColor: colors.border,
         borderRadius: 13,
         paddingHorizontal: 15,
-        backgroundColor: colors.surface,
-        color: colors.text,
         fontSize: 14,
         marginBottom: 17,
     },

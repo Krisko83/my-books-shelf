@@ -1,5 +1,4 @@
-import { View, Text, ScrollView, StyleSheet, Alert, RefreshControl, FlatList, Pressable, TouchableOpacity } from 'react-native';
-import { colors } from '../../theme.js';
+import { View, Text, ScrollView, StyleSheet, Alert, RefreshControl, FlatList, Pressable, TouchableOpacity } from 'react-native'; 
 import { useFocusEffect } from '@react-navigation/native';
 import { use, useCallback, useState } from 'react';
 import { bookApi, userApi } from '../api';
@@ -20,8 +19,8 @@ export default function HomeScreen({ navigation }) {
   const { user, logout } = useAuthContext();
   const [userInfo, setUserInfo] = useState('User');
   const { t } = useTranslation();
-  // const { colors } = use(UserSettingsContext)
-// console.log(colors);
+  const { colors } = use(UserSettingsContext);
+
 
   useFocusEffect(
 
@@ -85,7 +84,7 @@ export default function HomeScreen({ navigation }) {
       {loading ?
         <ActivityItem />
         :
-        <View style={styles.screen}>
+        <View style={[styles.screen, { backgroundColor: colors.background }]}>
 
 
           <ScrollView
@@ -115,7 +114,7 @@ export default function HomeScreen({ navigation }) {
                   horizontal
                   contentContainerStyle={{ gap: 10, paddingHorizontal: 10 }}
                   renderItem={({ item }) => (
-                    <View key={item.id} style={styles.cart}>
+                    <View key={item.id} style={[styles.cart, { backgroundColor: colors.surface }]}>
                       <Pressable onPress={() => pressHandler(item.id)} >
                         <BookItem {...item} />
                       </Pressable>
@@ -135,10 +134,10 @@ export default function HomeScreen({ navigation }) {
             <View>
               <TouchableOpacity
                 activeOpacity={0.8}
-                style={styles.button}
+                style={[styles.button, { backgroundColor: colors.primary }]}
                 onPress={goToOtherUsersBookHandler}
               >
-                <Text style={styles.buttonText}>{t('findOutWhatOtherUsersRead')}</Text>
+                <Text style={[styles.buttonText, { color: colors.surface }]}>{t('findOutWhatOtherUsersRead')}</Text>
               </TouchableOpacity>
             </View>
 
@@ -156,7 +155,6 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     // paddingBottom: 10,
     textAlign: 'center',
-    backgroundColor: colors.surface,
     elevation: 5,
     flex: 1,
     width: 187
@@ -166,32 +164,16 @@ const styles = StyleSheet.create({
   },
   screen: {
     flex: 1,
-    backgroundColor: colors.background
-  },
-  input: {
-    minHeight: 50,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 13,
-    paddingHorizontal: 15,
-    backgroundColor: colors.surface,
-    color: colors.text,
-    fontSize: 14,
-    marginBottom: 17,
   },
   button: {
     minHeight: 52,
     borderRadius: 16,
-    backgroundColor:
-      colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 18,
   },
   buttonText: {
-    color: colors.surface,
     fontSize: 15,
     fontWeight: '700'
-
   },
 })

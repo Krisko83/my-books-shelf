@@ -8,5 +8,6 @@ export const UserSettingsContext = createContext({
         'darkMode': false,
         'notifications': false
     },
-    colors: {}
+    colors: {},
+    isDarkMode: false
 })

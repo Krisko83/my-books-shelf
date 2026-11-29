@@ -4,8 +4,8 @@ import { Picker } from '@react-native-picker/picker';
 import RadioButton from '../components/RadioButton.jsx';
 import InputController from '../components/InputController.jsx';
 import StarRating from '../components/StarRating.jsx';
-import { colors } from '../../theme.js';
-import { useEffect, useRef, useState } from 'react';
+// import { colors } from '../../theme.js';
+import { use, useEffect, useRef, useState } from 'react';
 import { bookApi, userApi } from '../api';
 import ActivityItem from '../components/ActivityItem.jsx';
 import useImageUrl from '../hooks/useImageUrl.js';
@@ -14,6 +14,7 @@ import { uuid } from 'expo'
 import * as Haptics from 'expo-haptics';
 import Header from '../components/Header.jsx';
 import { useTranslation } from 'react-i18next';
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 
 export default function AddBookScreen({ navigation, route }) {
   const { handleSubmit, control, setValues, reset, clearErrors, formState: { errors, isSubmitting } } = useForm({
@@ -39,6 +40,8 @@ export default function AddBookScreen({ navigation, route }) {
   const authorInputRef = useRef(null);
   const descriptionInputRef = useRef(null);
   const { t } = useTranslation();
+  const { colors } = use(UserSettingsContext);
+   
 
   useEffect(() => {
     if (bookId) {
@@ -161,7 +164,7 @@ export default function AddBookScreen({ navigation, route }) {
 
 
   return (
-    <View style={[styles.screen, { paddingBottom: inputPath === 'Edit' && 40 }]}>
+    <View style={[styles.screen, { paddingBottom: inputPath === 'Edit' && 40, backgroundColor: colors.background }]}>
       <KeyboardAvoidingView behavior='padding'>
         <Header screenName={inputPath === 'Edit' ? `${t('editBook')}` : `${t('addBook')}`} />
         {loading
@@ -175,7 +178,7 @@ export default function AddBookScreen({ navigation, route }) {
               refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
             >
 
-              <View style={styles.imageContainer}>
+              <View style={[styles.imageContainer, { backgroundColor: colors.muted }]}>
 
                 {image ?
                   <View style={styles.imageWrapper}>
@@ -186,19 +189,19 @@ export default function AddBookScreen({ navigation, route }) {
                       style={styles.profileImage}
                     />
                   </View>
-                  : <Text style={styles.cameraButton}>📷</Text>
+                  : <Text style={[styles.cameraButton, { borderColor: colors.background }]}>📷</Text>
                 }
 
               </View>
               <View style={{ marginTop: 10, alignItems: 'center', paddingBottom: 15, flexDirection: 'row', gap: 10 }}>
 
-                <TouchableOpacity activeOpacity={0.8} style={styles.imagePickerBtn} onPress={takePhoto}>
+                <TouchableOpacity activeOpacity={0.8} style={[styles.imagePickerBtn, { backgroundColor: colors.primary }]} onPress={takePhoto}>
                   <Text>📷</Text>
                   <Text style={{ color: colors.surface, fontSize: 13 }} >{t('takeAPhoto')}</Text>
                 </TouchableOpacity>
 
 
-                <TouchableOpacity activeOpacity={0.8} style={styles.imagePickerBtn} onPress={pickImage}>
+                <TouchableOpacity activeOpacity={0.8} style={[styles.imagePickerBtn, { backgroundColor: colors.primary }]} onPress={pickImage}>
                   <Text>🖼️</Text>
                   <Text style={{ color: colors.surface, fontSize: 13 }} >{t('gallery')}</Text>
                 </TouchableOpacity>
@@ -227,7 +230,7 @@ export default function AddBookScreen({ navigation, route }) {
               />
 
               {errors.title &&
-                <Text style={styles.error}>{errors.title.message}</Text>
+                <Text style={[styles.error, { color: colors.redText }]}>{errors.title.message}</Text>
               }
 
 
@@ -252,7 +255,7 @@ export default function AddBookScreen({ navigation, route }) {
               />
 
               {errors.author &&
-                <Text style={styles.error}>{errors.author.message}</Text>
+                <Text style={[styles.error, { color: colors.redText }]}>{errors.author.message}</Text>
               }
 
 
@@ -277,7 +280,7 @@ export default function AddBookScreen({ navigation, route }) {
               />
 
               {errors.description &&
-                <Text style={styles.error}>{errors.description.message}</Text>
+                <Text style={[styles.error, { color: colors.redText }]}>{errors.description.message}</Text>
               }
 
               <View>
@@ -292,7 +295,7 @@ export default function AddBookScreen({ navigation, route }) {
                     <View>
 
                       <Picker
-                        style={styles.input}
+                        style={[styles.input, { borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
                         onValueChange={onChange}
                         selectedValue={value}
                         submitBehavior="submit"
@@ -316,7 +319,7 @@ export default function AddBookScreen({ navigation, route }) {
 
 
                 {errors.genre &&
-                  <Text style={styles.error}>{errors.genre.message}</Text>
+                  <Text style={[styles.error, { color: colors.redText }]}>{errors.genre.message}</Text>
                 }
               </View>
 
@@ -362,10 +365,10 @@ export default function AddBookScreen({ navigation, route }) {
               />
 
               {errors.status &&
-                <Text style={styles.error}>{errors.status.message}</Text>
+                <Text style={[styles.error, { color: colors.redText }]}>{errors.status.message}</Text>
               }
 
-              <Text style={styles.label}>{t('yourRating')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('yourRating')}</Text>
 
               <Controller
                 control={control}
@@ -382,11 +385,11 @@ export default function AddBookScreen({ navigation, route }) {
               />
 
               {errors.rating &&
-                <Text style={styles.error}>{errors.rating.message}</Text>
+                <Text style={[styles.error, { color: colors.redText }]}>{errors.rating.message}</Text>
               }
 
-              <TouchableOpacity activeOpacity={0.8} style={styles.button} onPress={handleSubmit(submitHandler)} disabled={isSubmitting}>
-                <Text style={styles.buttonText}>{inputPath === 'Edit' ? `${t('edit')}` : `${t('save')}`} {t('book')}</Text>
+              <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={handleSubmit(submitHandler)} disabled={isSubmitting}>
+                <Text style={[styles.buttonText, { color: colors.surface }]}>{inputPath === 'Edit' ? `${t('edit')}` : `${t('save')}`} {t('book')}</Text>
               </TouchableOpacity>
 
             </ScrollView>
@@ -402,11 +405,10 @@ const styles = StyleSheet.create({
 
   screen: {
     flex: 1,
-    backgroundColor: colors.background,
     width: '100%'
   },
   content: {
-    padding: 22, 
+    padding: 22,
     paddingBottom: 300,
 
   },
@@ -414,7 +416,6 @@ const styles = StyleSheet.create({
     height: 200,
     width: '100%',
     borderRadius: 18,
-    backgroundColor: colors.muted,
     alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',
@@ -425,7 +426,6 @@ const styles = StyleSheet.create({
     height: '100%',
     borderRadius: 5,
     borderWidth: 1,
-    // borderColor: '#5944D6',
     padding: 4,
   },
   profileImage: {
@@ -434,7 +434,6 @@ const styles = StyleSheet.create({
   },
   cameraButton: {
     position: 'absolute',
-    borderColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
     fontSize: 50
@@ -443,7 +442,6 @@ const styles = StyleSheet.create({
     fontSize: 30,
   },
   label: {
-    color: colors.text,
     fontSize: 13,
     fontWeight: '700',
     marginBottom: 8
@@ -452,29 +450,23 @@ const styles = StyleSheet.create({
     minHeight: 50,
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: 13,
     paddingHorizontal: 15,
-    backgroundColor: colors.surface,
-    color: colors.text,
     fontSize: 14,
     marginBottom: 17,
   },
   button: {
     minHeight: 52,
     borderRadius: 16,
-    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 18,
   },
   buttonText: {
-    color: colors.surface,
     fontSize: 15,
     fontWeight: '700'
   },
   error: {
-    color: colors.redText,
     marginBottom: 12,
   },
   imagePickerBtn: {
@@ -485,7 +477,6 @@ const styles = StyleSheet.create({
     height: 45,
     paddingHorizontal: 15,
     paddingVertical: 9,
-    backgroundColor: colors.primary,
     borderRadius: 15,
     justifyContent: 'space-between',
     alignItems: 'center'

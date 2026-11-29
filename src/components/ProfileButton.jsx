@@ -1,20 +1,43 @@
 import { StyleSheet, Text, TouchableOpacity } from "react-native";
-import { colors } from "../../theme.js";
+import { use } from "react";
+import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
 
-export default function ProfileButton({ icon, name, onPress, noBorder }) {
-     
+export default function ProfileButton({
+    icon,
+    name,
+    onPress,
+    noBorder
+}) {
+
+    const { colors } = use(UserSettingsContext);
+
+
     return (
-        <TouchableOpacity activeOpacity={0.8} style={[styles.button, { borderBottomWidth: noBorder ? 0 : 1 }]} onPress={onPress} >
-            <Text style={styles.icon}>{icon}</Text>
-            <Text style={styles.text}>{name}</Text>
-            <Text style={styles.arrow}>›</Text>
+        <TouchableOpacity activeOpacity={0.8} style={[styles.button, { borderBottomWidth: noBorder ? 0 : 1, borderBottomColor: colors.border }]} onPress={onPress} >
+            <Text style={[styles.icon, { color: colors.primary }]}>{icon}</Text>
+            <Text style={[styles.text, { color: colors.text }]}>{name}</Text>
+            <Text style={[styles.arrow, { color: colors.muted }]}>›</Text>
         </TouchableOpacity>
     );
 }
 
 const styles = StyleSheet.create({
-    button: { minHeight: 55, flexDirection: 'row', alignItems: 'center', borderBottomColor: colors.border, borderBottomWidth: 1 },
-    icon: { color: colors.primary, fontSize: 19, width: 36, },
-    text: { color: colors.text, fontSize: 14, fontWeight: '600', flex: 1 },
-    arrow: { color: colors.muted, fontSize: 22, }
+    button: {
+        minHeight: 55,
+        flexDirection: 'row',
+        alignItems: 'center',
+        borderBottomWidth: 1
+    },
+    icon: {
+        fontSize: 19,
+        width: 36,
+    },
+    text: {
+        fontSize: 14,
+        fontWeight: '600',
+        flex: 1
+    },
+    arrow: {
+        fontSize: 22,
+    }
 })

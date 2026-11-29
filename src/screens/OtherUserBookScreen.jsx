@@ -4,13 +4,14 @@ import BookItem from "../components/BookItem.jsx";
 import { use, useCallback, useEffect, useState } from "react";
 import { bookApi } from "../api/index.js";
 import { Controller, get, set, useForm } from "react-hook-form";
-import { colors } from "../../theme.js";
+// import { colors } from "../../theme.js";
 import RadioButton from "../components/RadioButton.jsx";
 import ActivityItem from "../components/ActivityItem.jsx";
 import Header from "../components/Header.jsx";
 import { useTranslation } from "react-i18next";
 import { AuthContext } from "../contexts/auth/AuthContext.js";
 import * as Haptics from 'expo-haptics';
+import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
 
 export default function OtherUserBookScreen({ navigation, route }) {
     const { getValues, control, reset, setValue, handleSubmit } = useForm({
@@ -30,7 +31,8 @@ export default function OtherUserBookScreen({ navigation, route }) {
     const { user } = use(AuthContext);
     const { t } = useTranslation();
     const inputPath = route.params?.inputPath;
- 
+    const { colors } = use(UserSettingsContext);
+
     useFocusEffect(
         useCallback(() => {
             const getMybook = async () => {
@@ -117,7 +119,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
         const sortData = getValues();
         submitSortHandler(sortData, newOrder)
     }
-   
+
     return (
         <>
             <Header screenName={t('allUsersBooks')} />
@@ -132,7 +134,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
                             name='search'
                             render={({ field: { onChange, value } }) => (
                                 <TextInput
-                                    style={[styles.input, { marginTop: 18, marginBottom: 15 }]}
+                                    style={[styles.input, { borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
                                     placeholder={`⌕ ${t('searchBooks')}...`}
                                     placeholderTextColor={colors.muted}
                                     onSubmitEditing={handleSubmit(submitSearchHandler)}
@@ -215,7 +217,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                             renderItem={({ item }) => (
 
-                                < View style={styles.container}>
+                                < View style={[styles.container, { backgroundColor: colors.surface }]}>
 
                                     <Pressable onPress={() => pressHandler(item.id)} screen='Details' >
                                         <BookItem {...item} inputPath='myBooks' />
@@ -247,19 +249,16 @@ const styles = StyleSheet.create({
         marginTop: 15,
         marginBottom: 10,
         textAlign: 'center',
-        backgroundColor: colors.surface,
         elevation: 15,
         width: '85%'
     },
     input: {
         minHeight: 50,
         borderWidth: 1,
-        borderColor: colors.border,
         borderRadius: 13,
         paddingHorizontal: 15,
-        backgroundColor: colors.surface,
-        color: colors.text,
         fontSize: 14,
-        marginBottom: 17,
+        marginTop: 18,
+        marginBottom: 15,
     },
 })

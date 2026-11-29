@@ -1,8 +1,8 @@
 import { View, Text, TextInput, ScrollView, Image, StyleSheet, Pressable, KeyboardAvoidingView, Alert, RefreshControl, TouchableOpacity, Keyboard } from 'react-native';
-import { colors } from '../../theme.js';
+// import { colors } from '../../theme.js';
 import { CountryPicker } from 'react-native-country-picker-modal';
 import { useForm, Controller } from 'react-hook-form';
-import { useEffect, useRef, useState } from 'react';
+import { use, useEffect, useRef, useState } from 'react';
 import { uuid } from 'expo';
 import { userApi } from '../api';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
@@ -12,6 +12,7 @@ import useImageUrl from '../hooks/useImageUrl.js';
 import * as Haptics from 'expo-haptics';
 import Header from '../components/Header.jsx';
 import { useTranslation } from 'react-i18next';
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 
 const defaultValues = {
     fullName: '',
@@ -37,6 +38,7 @@ export default function EditProfileScreen({ navigation, route }) {
     const scrollViewRef = useRef(null);
     const { control, handleSubmit, setValues, formState: { isSubmitting, errors } } = useForm({ defaultValues });
     const { t } = useTranslation();
+    const { colors } = use(UserSettingsContext);
 
     const userData = {
         fullName: userInfo.fullName,
@@ -134,7 +136,7 @@ export default function EditProfileScreen({ navigation, route }) {
     return (
         <>
             <Header screenName={t('editProfile')} />
-            <KeyboardAvoidingView style={styles.screen} behavior='padding'>
+            <KeyboardAvoidingView style={[styles.screen, { backgroundColor: colors.background }]} behavior='padding'>
                 <View onFocus={handleFirstFocus}>
                     <ScrollView
                         ref={scrollViewRef}
@@ -146,7 +148,7 @@ export default function EditProfileScreen({ navigation, route }) {
 
 
                             <View style={styles.imageContainer}>
-                                <View style={styles.imageWrapper}>
+                                <View style={[styles.imageWrapper, { borderColor: colors.primary }]}>
                                     <Image
                                         source={{
                                             uri: image
@@ -155,13 +157,13 @@ export default function EditProfileScreen({ navigation, route }) {
                                     />
                                 </View>
 
-                                <Pressable style={styles.cameraButton} onPress={takePhoto}>
+                                <Pressable style={[styles.cameraButton, { backgroundColor: colors.primary, borderColor: colors.background }]} onPress={takePhoto}>
                                     <Text style={styles.cameraIcon}>📷</Text>
                                 </Pressable>
 
                             </View>
                             <View style={{ marginTop: 10, alignItems: 'center' }} >
-                                <TouchableOpacity activeOpacity={0.8} style={styles.imagePickerBtn} onPress={pickImage} >
+                                <TouchableOpacity activeOpacity={0.8} style={[styles.imagePickerBtn, { backgroundColor: colors.primary }]} onPress={pickImage} >
                                     <Text style={{ color: 'white' }} >{t('uploadFromGallery')}</Text>
                                     <Text>🖼️</Text>
                                 </TouchableOpacity>
@@ -169,13 +171,13 @@ export default function EditProfileScreen({ navigation, route }) {
                         </View>
 
 
-                        <View style={[styles.field, styles.disabledField]}>
-                            <Text style={styles.fieldIcon}>✉</Text>
+                        <View style={[styles.field, { borderColor: colors.border, backgroundColor: colors.disabledFiels }]}>
+                            <Text style={[styles.fieldIcon, { color: colors.primary }]}>✉</Text>
 
                             <View style={styles.inputContainer}>
-                                <Text style={styles.label}>{t('email')}</Text>
+                                <Text style={[styles.label, { color: colors.muted }]}>{t('email')}</Text>
                                 <TextInput
-                                    style={styles.input}
+                                    style={[styles.input, { color: colors.text }]}
                                     value={user.email}
                                     editable={false}
                                 />
@@ -185,11 +187,11 @@ export default function EditProfileScreen({ navigation, route }) {
                         </View>
 
 
-                        <View style={styles.field}>
-                            <Text style={styles.fieldIcon}>♟</Text>
+                        <View style={[styles.field, { borderColor: colors.border, backgroundColor: colors.surface }]} >
+                            <Text style={[styles.fieldIcon, { color: colors.primary }]}>♟</Text>
 
                             <View style={styles.inputContainer}>
-                                <Text style={styles.label}>{t('fullName')}</Text>
+                                <Text style={[styles.label, { color: colors.muted }]}>{t('fullName')}</Text>
                                 <Controller
                                     control={control}
                                     name='fullName'
@@ -198,7 +200,7 @@ export default function EditProfileScreen({ navigation, route }) {
                                             ref={fullNameInputRef}
                                             value={value}
                                             onChangeText={onChange}
-                                            style={styles.input}
+                                            style={[styles.input, { color: colors.text }]}
                                             placeholder='Full Name'
                                             keyboardType="default"
                                             submitBehavior='submit'
@@ -211,11 +213,11 @@ export default function EditProfileScreen({ navigation, route }) {
                             </View>
                         </View>
 
-                        <View style={styles.field}>
-                            <Text style={styles.fieldIcon}>♟</Text>
+                        <View style={[styles.field, { borderColor: colors.border, backgroundColor: colors.surface }]} >
+                            <Text style={[styles.fieldIcon, { color: colors.primary }]}>♟</Text>
 
                             <View style={styles.inputContainer}>
-                                <Text style={styles.label}>{t('username')}</Text>
+                                <Text style={[styles.label, { color: colors.muted }]}>{t('username')}</Text>
                                 <Controller
                                     control={control}
                                     name='username'
@@ -230,7 +232,7 @@ export default function EditProfileScreen({ navigation, route }) {
                                             ref={usernameInputRef}
                                             value={value}
                                             onChangeText={onChange}
-                                            style={styles.input}
+                                            style={[styles.input, { color: colors.text }]}
                                             placeholder='Username'
                                             keyboardType="default"
                                             returnKeyType='next'
@@ -239,19 +241,17 @@ export default function EditProfileScreen({ navigation, route }) {
                                     )}
                                 />
 
-
                             </View>
                         </View>
                         {errors.username &&
                             <Text style={styles.error}>{errors.username.message}</Text>
                         }
 
-
-                        <View style={styles.field}>
-                            <Text style={styles.fieldIcon}>▦</Text>
+                        <View style={[styles.field, { borderColor: colors.border, backgroundColor: colors.surface }]} >
+                            <Text style={[styles.fieldIcon, { color: colors.primary }]}>▦</Text>
 
                             <View style={styles.inputContainer}>
-                                <Text style={styles.label}>{t('age')}</Text>
+                                <Text style={[styles.label, { color: colors.muted }]}>{t('age')}</Text>
                                 <Controller
                                     control={control}
                                     name='age'
@@ -260,7 +260,7 @@ export default function EditProfileScreen({ navigation, route }) {
                                             ref={ageInputRef}
                                             value={value}
                                             onChangeText={onChange}
-                                            style={styles.input}
+                                            style={[styles.input, { color: colors.text }]}
                                             placeholder="Enter your age"
                                             keyboardType="numeric"
                                             returnKeyType='next'
@@ -272,18 +272,17 @@ export default function EditProfileScreen({ navigation, route }) {
                             </View>
                         </View>
 
-
                         <Controller
                             control={control}
                             name='country'
                             render={({ field: { value, onChange } }) => (
 
-                                <View style={styles.field} >
-                                    <Text style={styles.fieldIcon}>◎</Text>
+                                <View style={[styles.field, { borderColor: colors.border, backgroundColor: colors.surface }]} >
+                                    <Text style={[styles.fieldIcon, { color: colors.primary }]}>◎</Text>
 
                                     <View style={styles.inputContainer}>
-                                        <Text style={styles.label}>{t('country')}</Text>
-                                        <Text style={styles.input}>{value.name}</Text>
+                                        <Text style={[styles.label, { color: colors.muted }]}>{t('country')}</Text>
+                                        <Text style={[styles.input, { color: colors.text }]}>{value.name}</Text>
                                     </View>
 
                                     <CountryPicker
@@ -299,18 +298,16 @@ export default function EditProfileScreen({ navigation, route }) {
                                         }}
 
                                     />
-                                    <Text style={styles.arrow}>⌄</Text>
+                                    <Text style={[styles.arrow, { color: colors.primary }]}>⌄</Text>
                                 </View>
                             )}
                         />
 
-
-
-                        <View style={styles.genderField}>
-                            <Text style={styles.fieldIcon}>⚥</Text>
+                        <View style={[styles.genderField, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+                            <Text style={[styles.fieldIcon, { color: colors.primary }]}>⚥</Text>
 
                             <View style={styles.genderContainer}>
-                                <Text style={styles.genderLabel}>{t('gender')}</Text>
+                                <Text style={[styles.genderLabel, { color: colors.muted }]}>{t('gender')}</Text>
 
 
                                 <View style={styles.genderOptions}>
@@ -319,28 +316,28 @@ export default function EditProfileScreen({ navigation, route }) {
                                         name='gender'
                                         render={({ field: { value, onChange } }) => (
                                             <View style={styles.radioOption}>
-                                                <Text style={styles.radioText}>{t('male')}</Text>
+                                                <Text style={[styles.radioText, { color: colors.text }]}>{t('male')}</Text>
                                                 <Pressable
                                                     name='Male'
-                                                    style={[styles.radioSelected, { backgroundColor: value === 'male' ? colors.primary : colors.border, }]}
+                                                    style={[styles.radioSelected, { backgroundColor: value === 'male' ? colors.primary : colors.border, backgroundColor: colors.primaryDark, borderColor: colors.border }]}
                                                     value={value}
                                                     onPress={() => onChange('male')}
                                                 >
                                                 </Pressable>
 
-                                                <Text style={styles.radioText}>{t('female')}</Text>
+                                                <Text style={[styles.radioText, { color: colors.text }]}>{t('female')}</Text>
                                                 <Pressable
                                                     name='Female'
-                                                    style={[styles.radioSelected, { backgroundColor: value === 'female' ? colors.primary : colors.border, }]}
+                                                    style={[styles.radioSelected, { backgroundColor: value === 'female' ? colors.primary : colors.border, backgroundColor: colors.primaryDark, borderColor: colors.border }]}
                                                     value={value}
                                                     onPress={() => onChange('female')}
                                                 >
                                                 </Pressable>
 
-                                                <Text style={styles.radioText}>{t('other')}</Text>
+                                                <Text style={[styles.radioText, { color: colors.text }]}>{t('other')}</Text>
                                                 <Pressable
                                                     name='Other'
-                                                    style={[styles.radioSelected, { backgroundColor: value === 'other' ? colors.primary : colors.border, }]}
+                                                    style={[styles.radioSelected, { backgroundColor: value === 'other' ? colors.primary : colors.border, backgroundColor: colors.primaryDark, borderColor: colors.border }]}
                                                     value={value}
                                                     onPress={() => onChange('other')}
                                                 >
@@ -349,16 +346,15 @@ export default function EditProfileScreen({ navigation, route }) {
                                         )}
                                     />
 
-
                                 </View>
 
                             </View>
                         </View>
 
 
-                        <TouchableOpacity activeOpacity={0.8} style={styles.button} onPress={handleSubmit(submitHandler)}>
-                            <Text style={styles.buttonIcon}>✎</Text>
-                            <Text style={styles.buttonText}>{isSubmitting ? `${t('updating')}...` : `${t('updateProfile')}`}</Text>
+                        <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={handleSubmit(submitHandler)}>
+                            <Text style={[styles.buttonIcon, { color: colors.surface }]}>✎</Text>
+                            <Text style={[styles.buttonText, { color: colors.surface }]}>{isSubmitting ? `${t('updating')}...` : `${t('updateProfile')}`}</Text>
                         </TouchableOpacity>
 
                     </ScrollView>
@@ -371,7 +367,6 @@ export default function EditProfileScreen({ navigation, route }) {
 const styles = StyleSheet.create({
     screen: {
         flex: 1,
-        backgroundColor: colors.background,
         marginBottom: 50
     },
     content: {
@@ -384,16 +379,6 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         marginBottom: 30,
     },
-    back: {
-        fontSize: 35,
-        color: colors.text,
-        width: 25,
-    },
-    headerTitle: {
-        fontSize: 23,
-        fontWeight: '800',
-        color: colors.text,
-    },
     imageContainer: {
         alignItems: 'center',
         marginBottom: 10,
@@ -404,7 +389,6 @@ const styles = StyleSheet.create({
         height: 155,
         borderRadius: 80,
         borderWidth: 3,
-        borderColor: colors.primary,
         padding: 4,
     },
     profileImage: {
@@ -419,9 +403,7 @@ const styles = StyleSheet.create({
         width: 45,
         height: 45,
         borderRadius: 25,
-        backgroundColor: colors.primary,
         borderWidth: 3,
-        borderColor: colors.background,
         alignItems: 'center',
         justifyContent: 'center',
     },
@@ -433,19 +415,14 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         borderWidth: 1,
-        borderColor: colors.border,
         borderRadius: 16,
         paddingHorizontal: 16,
         marginBottom: 14,
-        backgroundColor: colors.surface,
     },
-    disabledField: {
-        backgroundColor: colors.disabledFiels,
-    },
+
     fieldIcon: {
         width: 42,
         fontSize: 24,
-        color: colors.primary,
         fontWeight: '700',
     },
     inputContainer: {
@@ -454,13 +431,11 @@ const styles = StyleSheet.create({
     },
     label: {
         fontSize: 12,
-        color: colors.muted,
         marginBottom: 3,
         fontWeight: '600',
     },
     input: {
         fontSize: 15,
-        color: colors.text,
         padding: 0,
         minHeight: 24,
     },
@@ -470,7 +445,6 @@ const styles = StyleSheet.create({
     },
     arrow: {
         fontSize: 25,
-        color: colors.primary,
         marginLeft: 8,
     },
     genderField: {
@@ -478,19 +452,16 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         borderWidth: 1,
-        borderColor: colors.border,
         borderRadius: 16,
         paddingHorizontal: 16,
         paddingVertical: 12,
         marginBottom: 25,
-        backgroundColor: colors.surface,
     },
     genderContainer: {
         flex: 1,
     },
     genderLabel: {
         fontSize: 12,
-        color: colors.muted,
         marginBottom: 3,
         fontWeight: '600',
         marginBottom: 12,
@@ -506,30 +477,19 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         gap: 13,
     },
-    radioCircle: {
-        width: 19,
-        height: 19,
-        borderRadius: 10,
-        borderWidth: 2,
-        borderColor: colors.muted,
-    },
     radioSelected: {
         width: 19,
         height: 19,
         borderRadius: 10,
-        backgroundColor: colors.primaryDark,
         borderWidth: 4,
-        borderColor: colors.border,
     },
     radioText: {
         fontSize: 12,
-        color: colors.text,
         fontWeight: '600',
     },
     button: {
         minHeight: 55,
         borderRadius: 16,
-        backgroundColor: colors.primary,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
@@ -537,11 +497,9 @@ const styles = StyleSheet.create({
         marginTop: 5,
     },
     buttonIcon: {
-        color: colors.surface,
         fontSize: 22,
     },
     buttonText: {
-        color: colors.surface,
         fontSize: 16,
         fontWeight: '800',
     },
@@ -551,7 +509,6 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         paddingHorizontal: 20,
         paddingVertical: 10,
-        backgroundColor: colors.primary,
         borderRadius: 15
     },
     error: {
