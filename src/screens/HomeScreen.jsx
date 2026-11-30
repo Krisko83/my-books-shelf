@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, StyleSheet, Alert, RefreshControl, FlatList, Pressable, TouchableOpacity } from 'react-native'; 
+import { View, Text, ScrollView, StyleSheet, Alert, RefreshControl, FlatList, Pressable, TouchableOpacity } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { use, useCallback, useState } from 'react';
 import { bookApi, userApi } from '../api';
@@ -9,6 +9,7 @@ import { useAuthContext } from '../contexts/auth/AuthContext.js';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
 import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import HomeBanner from '../components/HomeBanner.jsx';
 
 
 export default function HomeScreen({ navigation }) {
@@ -81,6 +82,8 @@ export default function HomeScreen({ navigation }) {
   return (
     <>
       <Header {...user} {...userInfo} onLogout={logout} screenName='Home' />
+
+
       {loading ?
         <ActivityItem />
         :
@@ -91,12 +94,13 @@ export default function HomeScreen({ navigation }) {
             contentContainerStyle={{ padding: 20, paddingHorizontal: 10 }}
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
           >
+            <HomeBanner />
 
 
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 13 }}>
               <Text style={{ color: colors.text, fontSize: 19, fontWeight: '800' }}>{t('myLibrary')}</Text>
 
-              {books.length > 4 &&
+              {books.length > 3 &&
                 <Pressable onPress={seeAllHandler} >
                   <Text style={{ color: colors.primary, fontSize: 12, fontWeight: '700' }}>{t('seeAll')}</Text>
                 </Pressable>
@@ -109,7 +113,7 @@ export default function HomeScreen({ navigation }) {
 
               <View style={styles.libContainer}>
                 <FlatList
-                  data={books.slice(0, 4)}
+                  data={books.slice(0, 3)}
                   keyExtractor={item => item.id}
                   horizontal
                   contentContainerStyle={{ gap: 10, paddingHorizontal: 10 }}
@@ -128,7 +132,7 @@ export default function HomeScreen({ navigation }) {
                 contentContainerStyle={{ height: 300, justifyContent: 'center', alignItems: 'center' }}
                 refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
               >
-                <Text style={{ fontWeight: 'bold', fontSize: 20 }}>{t('yourLibraryIsEmpty')}!</Text>
+                <Text style={{ color: colors.text, fontSize: 20 }}>{t('yourLibraryIsEmpty')}!</Text>
               </ScrollView>
             }
             <View>
@@ -164,6 +168,7 @@ const styles = StyleSheet.create({
   },
   screen: {
     flex: 1,
+    // marginTop: 5
   },
   button: {
     minHeight: 52,

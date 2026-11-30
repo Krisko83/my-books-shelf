@@ -191,9 +191,9 @@ export default function BookDetailsScreen({ navigation, route }) {
 
           <Text style={[styles.title, { color: colors.text }]}>{book.title}</Text>
 
-          <Text>{t('author')}: <Text style={[styles.author, { color: colors.muted }]}>{book.author}</Text></Text>
+          <Text style={{color: colors.text, marginBottom: 10,paddingLeft: 10, alignSelf: 'flex-start' }}>{t('author')}:      <Text style={[styles.author, { color: colors.muted }]}>{book.author}</Text></Text>
 
-          <Text>{t('rating')}: <Text style={[styles.stars, { color: colors.gold }]}>{ratingStars}</Text></Text>
+          <Text style={{color: colors.text, marginBottom: 10, paddingLeft: 10, alignSelf: 'flex-start'}}>{t('rating')}:      <Text style={[styles.stars, { color: colors.gold }]}>{ratingStars}</Text></Text>
 
 
           <View style={[styles.statusContainer, { backgroundColor: colors.green }]}>
@@ -208,11 +208,13 @@ export default function BookDetailsScreen({ navigation, route }) {
           <Text style={[styles.description, { color: colors.muted }]}>{book.description}</Text>
 
           <View style={styles.genreContainer}>
-            <Text style={[styles.genre, { color: colors.text }]}>{t('genre')}</Text><Text style={[styles.genreText, { color: colors.muted }]}>{genreMap[book.genre]}</Text>
+            <Text style={[styles.genre, { color: colors.text }]}>{t('genre')} </Text>
+            <Text style={[styles.genreText, { color: colors.muted }]}>{genreMap[book.genre]}</Text>
           </View>
 
           <View style={styles.dateContainer}>
-            <Text style={[styles.date, { color: colors.text }]}>{t('dateAdded')}</Text><Text style={[styles.dateText, { color: colors.muted }]}>{convertDate(book.created_at)}</Text>
+            <Text style={[styles.date, { color: colors.text }]}>{t('dateAdded')}</Text>
+            <Text style={[styles.dateText, { color: colors.muted }]}>{convertDate(book.created_at)}</Text>
           </View>
 
         </View>
@@ -222,11 +224,11 @@ export default function BookDetailsScreen({ navigation, route }) {
           {isOwner &&
             <>
               <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={editHandler} >
-                <Text style={[styles.buttonText, { color: colors.surface }]}>✎  {t('edit')}</Text>
+                <Text style={[styles.buttonText, { color: colors.buttonText }]}>✎  {t('edit')}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.red }]} onPress={() => deleteHandler(bookId)}>
-                <Text style={[styles.buttonText, { color: colors.redText, fontWeight: '700' }]}>▤  {t('delete')}</Text>
+                <Text style={[styles.buttonText, { color: colors.buttonText, fontWeight: '700' }]}>▤  {t('delete')}</Text>
               </TouchableOpacity>
             </>
           }
@@ -282,13 +284,16 @@ const styles = StyleSheet.create({
     fontSize: 25,
     fontWeight: '900',
     marginTop: 22,
+    marginBottom: 20,
     justifyContent: 'center'
   },
   author: {
-    marginTop: 5
+    marginTop: 5, 
+    alignSelf: 'flex-end'
   },
   stars: {
-    fontSize: 20, marginTop: 13
+    fontSize: 20, marginTop: 13,
+    alignSelf: 'flex-end'
   },
   statusContainer: {
     borderRadius: 20,
@@ -319,7 +324,7 @@ const styles = StyleSheet.create({
   },
   genre: {
     fontWeight: '700',
-    fontSize: 12
+    fontSize: 12, 
   },
   dateContainer: {
     flexDirection: 'row',

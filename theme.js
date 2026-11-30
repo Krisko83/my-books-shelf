@@ -26,7 +26,7 @@ export const darkColors = {
   primary: '#8B7CFF',
   primaryDark: '#6D5BEA',
   spinner: 'white',
-  background: '#12111C',
+  background: 'black',
   surface: '#403b5c',
  subtitle: '#F4F2FF',
   text: '#F4F2FF',

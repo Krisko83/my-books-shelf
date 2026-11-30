@@ -130,7 +130,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
             {loading ?
                 <ActivityItem />
                 :
-                <View style={{ marginBottom: inputPath === 'Home' ? 50 : 100, paddingBottom: inputPath === 'Home' ? 240 : 200, backgroundColor: colors.background }} >
+                <View style={{  height: '100%', backgroundColor: colors.background }} >
 
                     <View style={{ paddingHorizontal: 15 }} >
                         <Controller
@@ -149,7 +149,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
                         />
 
 
-                        <Text style={{ marginBottom: 10, fontSize: 12 }} >{t('sortBy')}:</Text>
+                        <Text style={{ marginBottom: 10, fontSize: 12 , color: colors.buttonText}} >{t('sortBy')}:</Text>
                         <Controller
                             control={control}
                             name='sort'
@@ -227,7 +227,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
                             contentContainerStyle={{ height: 300, justifyContent: 'center', alignItems: 'center' }}
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                         >
-                            <Text style={{ fontWeight: 'bold', fontSize: 20 }}>{isSearched ? 'No results found!' : 'Your Library is Empty!'}</Text>
+                            <Text style={{ fontWeight: 'bold', fontSize: 20, color: colors.buttonText }}>{isSearched ? 'No results found!' : 'Your Library is Empty!'}</Text>
                         </ScrollView>
                     }
 

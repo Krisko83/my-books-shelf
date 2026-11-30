@@ -197,19 +197,19 @@ export default function AddBookScreen({ navigation, route }) {
 
                 <TouchableOpacity activeOpacity={0.8} style={[styles.imagePickerBtn, { backgroundColor: colors.primary }]} onPress={takePhoto}>
                   <Text>📷</Text>
-                  <Text style={{ color: colors.surface, fontSize: 13 }} >{t('takeAPhoto')}</Text>
+                  <Text style={{ color: colors.buttonText, fontSize: 20 }} >{t('photo')}</Text>
                 </TouchableOpacity>
 
 
                 <TouchableOpacity activeOpacity={0.8} style={[styles.imagePickerBtn, { backgroundColor: colors.primary }]} onPress={pickImage}>
                   <Text>🖼️</Text>
-                  <Text style={{ color: colors.surface, fontSize: 13 }} >{t('gallery')}</Text>
+                  <Text style={{ color: colors.buttonText, fontSize: 20 }} >{t('gallery')}</Text>
                 </TouchableOpacity>
 
               </View>
 
 
-              <Text style={styles.label}>{t('title')}</Text>
+              <Text style={[styles.label, {color: colors.text}]}>{t('title')}</Text>
               <InputController
                 ref={titleInputRef}
                 name='title'
@@ -234,7 +234,7 @@ export default function AddBookScreen({ navigation, route }) {
               }
 
 
-              <Text style={styles.label}>{t('author')}</Text>
+              <Text style={[styles.label, {color: colors.text}]}>{t('author')}</Text>
               <InputController
                 ref={authorInputRef}
                 name='author'
@@ -259,7 +259,7 @@ export default function AddBookScreen({ navigation, route }) {
               }
 
 
-              <Text style={styles.label}>{t('description')}</Text>
+              <Text style={[styles.label, {color: colors.text}]}>{t('description')}</Text>
               <InputController
                 ref={descriptionInputRef}
                 control={control}
@@ -284,7 +284,7 @@ export default function AddBookScreen({ navigation, route }) {
               }
 
               <View>
-                <Text style={styles.label}>{t('genre')}</Text>
+                <Text style={[styles.label, {color: colors.text}]}>{t('genre')}</Text>
                 <Controller
                   control={control}
                   name='genre'
@@ -324,7 +324,7 @@ export default function AddBookScreen({ navigation, route }) {
               </View>
 
 
-              <Text style={styles.label}>{t('readingStatus')}</Text>
+              <Text style={[styles.label, {color: colors.text}]}>{t('readingStatus')}</Text>
 
               <Controller
                 control={control}
@@ -389,7 +389,7 @@ export default function AddBookScreen({ navigation, route }) {
               }
 
               <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={handleSubmit(submitHandler)} disabled={isSubmitting}>
-                <Text style={[styles.buttonText, { color: colors.surface }]}>{inputPath === 'Edit' ? `${t('edit')}` : `${t('save')}`} {t('book')}</Text>
+                <Text style={[styles.buttonText, { color: colors.buttonText }]}>{inputPath === 'Edit' ? `${t('edit')}` : `${t('save')}`} {t('book')}</Text>
               </TouchableOpacity>
 
             </ScrollView>

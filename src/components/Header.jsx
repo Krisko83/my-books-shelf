@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
         borderBottomLeftRadius: 24,
         borderBottomRightRadius: 24,
-        minHeight: 140,
+        minHeight: 160,
     },
     userRow: {
         flexDirection: 'row',
@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
     },
     userInfo: {
         flex: 1,
-        gap: 25,
+        gap: 15,
     },
     greeting: {
         fontSize: 14, 

@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "Automatic",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true
     },

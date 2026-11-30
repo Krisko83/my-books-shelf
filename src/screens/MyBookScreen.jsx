@@ -117,7 +117,7 @@ const { colors } = use(UserSettingsContext);
             {loading ?
                 <ActivityItem />
                 :
-                <View style={{ marginBottom: 128, paddingBottom: 150, backgroundColor: colors.background }} >
+                <View style={{ height: '100%', backgroundColor: colors.background }} >
 
                     <View style={{ paddingHorizontal: 15 }} >
                         <Controller
@@ -212,7 +212,7 @@ const { colors } = use(UserSettingsContext);
                             contentContainerStyle={{ height: 300, justifyContent: 'center', alignItems: 'center' }}
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                         >
-                            <Text style={{ fontWeight: 'bold', fontSize: 20 }}>{isSearched ? `${t('noResultsFound')}!` : `${t('yourLibraryIsEmpty')}!`}</Text>
+                            <Text style={{ color: colors.text , fontSize: 20 }}>{isSearched ? `${t('noResultsFound')}!` : `${t('yourLibraryIsEmpty')}!`}</Text>
                         </ScrollView>
                     }
 

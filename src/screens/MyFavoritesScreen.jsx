@@ -81,7 +81,7 @@ const { colors } = use(UserSettingsContext);
                 <ActivityItem />
                 :
 
-                <View style={{ marginBottom: 60, paddingBottom: 130, backgroundColor: colors.background }} >
+                <View style={{ height: '100%' , backgroundColor: colors.background }} >
 
                     {books.length > 0
                         ?
@@ -109,7 +109,7 @@ const { colors } = use(UserSettingsContext);
                             contentContainerStyle={{ height: 300, justifyContent: 'center', alignItems: 'center' }}
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                         >
-                            <Text style={{ fontWeight: 'bold', fontSize: 20 }}>{t('yourFavoriteListIsEmpty')}!</Text>
+                            <Text style={{  color: colors.text, fontSize: 20 }}>{t('yourFavoriteListIsEmpty')}!</Text>
                         </ScrollView>
                     }
 

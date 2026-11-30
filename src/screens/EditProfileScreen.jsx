@@ -66,7 +66,8 @@ export default function EditProfileScreen({ navigation, route }) {
     const submitHandler = async (data) => {
         await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
         let imageUrl = userInfo.imageUrl;
-
+        console.log(data.gender);
+        
 
         if (imageUri) {
             try {
@@ -318,8 +319,8 @@ export default function EditProfileScreen({ navigation, route }) {
                                             <View style={styles.radioOption}>
                                                 <Text style={[styles.radioText, { color: colors.text }]}>{t('male')}</Text>
                                                 <Pressable
-                                                    name='Male'
-                                                    style={[styles.radioSelected, { backgroundColor: value === 'male' ? colors.primary : colors.border, backgroundColor: colors.primaryDark, borderColor: colors.border }]}
+                                                    name='male'
+                                                    style={[styles.radioSelected, { backgroundColor: value === 'male' ? colors.primary : colors.border,  borderColor: colors.border }]}
                                                     value={value}
                                                     onPress={() => onChange('male')}
                                                 >
@@ -327,8 +328,8 @@ export default function EditProfileScreen({ navigation, route }) {
 
                                                 <Text style={[styles.radioText, { color: colors.text }]}>{t('female')}</Text>
                                                 <Pressable
-                                                    name='Female'
-                                                    style={[styles.radioSelected, { backgroundColor: value === 'female' ? colors.primary : colors.border, backgroundColor: colors.primaryDark, borderColor: colors.border }]}
+                                                    name='female'
+                                                    style={[styles.radioSelected, { backgroundColor: value === 'female' ? colors.primary : colors.border, borderColor: colors.border }]}
                                                     value={value}
                                                     onPress={() => onChange('female')}
                                                 >
@@ -336,8 +337,8 @@ export default function EditProfileScreen({ navigation, route }) {
 
                                                 <Text style={[styles.radioText, { color: colors.text }]}>{t('other')}</Text>
                                                 <Pressable
-                                                    name='Other'
-                                                    style={[styles.radioSelected, { backgroundColor: value === 'other' ? colors.primary : colors.border, backgroundColor: colors.primaryDark, borderColor: colors.border }]}
+                                                    name='other'
+                                                    style={[styles.radioSelected, { backgroundColor: value === 'other' ? colors.primary : colors.border,  borderColor: colors.border }]}
                                                     value={value}
                                                     onPress={() => onChange('other')}
                                                 >
@@ -367,7 +368,7 @@ export default function EditProfileScreen({ navigation, route }) {
 const styles = StyleSheet.create({
     screen: {
         flex: 1,
-        marginBottom: 50
+        // marginBottom: 50/
     },
     content: {
         paddingHorizontal: 20,

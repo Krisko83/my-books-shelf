@@ -38,7 +38,7 @@ export async function getFavoriteBooks(params) {
 
 export async function getLastFourBooks(user_id) {
     try {
-        const response = await api.get(`/books?user_id=eq.${user_id}&order=created_at.desc&limit=5`)
+        const response = await api.get(`/books?user_id=eq.${user_id}&order=created_at.desc&limit=4`)
 
         return response.data;
     } catch (err) {
