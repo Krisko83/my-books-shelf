@@ -4,6 +4,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import i18n from "../../localization/i18n.js";
 import { Alert } from "react-native";
 import { darkColors, lightColors } from "../../../theme.js";
+ 
 
 export default function UserSettingsProvider({ children }) {
     const [settings, setSettings] = useState({
@@ -12,8 +13,7 @@ export default function UserSettingsProvider({ children }) {
         notifications: false
     })
 
-    const [isDarkMode, setIsDarkMode] = useState(false)
-
+    const [isDarkMode, setIsDarkMode] = useState(false);
 
 
     useEffect(() => {

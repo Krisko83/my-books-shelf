@@ -47,7 +47,7 @@ export default function SettingsScreen() {
 
         <ScrollView contentContainerStyle={styles.content}>
 
-          <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          {/* <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             <View style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.border }}>
 
               <Text style={{ width: 38, fontSize: 20, color: colors.primary }}>🕭</Text>
@@ -62,7 +62,7 @@ export default function SettingsScreen() {
 
             </View>
 
-          </View>
+          </View> */}
 
           <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             <View style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.border }}>
