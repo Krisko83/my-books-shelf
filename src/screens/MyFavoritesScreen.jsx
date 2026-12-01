@@ -17,7 +17,7 @@ export default function MyFavoritesScreen({ navigation }) {
     const [isLoading, setIsLoading] = useState(false)
     const { t } = useTranslation()
     const { user } = useAuthContext();
-const { colors } = use(UserSettingsContext);
+    const { colors } = use(UserSettingsContext);
 
     useFocusEffect(
         useCallback(() => {
@@ -81,7 +81,7 @@ const { colors } = use(UserSettingsContext);
                 <ActivityItem />
                 :
 
-                <View style={{ height: '100%' , backgroundColor: colors.background }} >
+                <View style={{ height: '100%', paddingBottom: 180, backgroundColor: colors.background }} >
 
                     {books.length > 0
                         ?
@@ -109,7 +109,7 @@ const { colors } = use(UserSettingsContext);
                             contentContainerStyle={{ height: 300, justifyContent: 'center', alignItems: 'center' }}
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                         >
-                            <Text style={{  color: colors.text, fontSize: 20 }}>{t('yourFavoriteListIsEmpty')}!</Text>
+                            <Text style={{ color: colors.text, fontSize: 20 }}>{t('yourFavoriteListIsEmpty')}!</Text>
                         </ScrollView>
                     }
 
@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
         marginHorizontal: 'auto',
         marginTop: 15,
         marginBottom: 10,
-        textAlign: 'center', 
+        textAlign: 'center',
         elevation: 15,
         width: '85%'
     },

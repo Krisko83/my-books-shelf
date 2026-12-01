@@ -227,7 +227,7 @@ export default function BookDetailsScreen({ navigation, route }) {
                 <Text style={[styles.buttonText, { color: colors.buttonText }]}>✎  {t('edit')}</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.red }]} onPress={() => deleteHandler(bookId)}>
+              <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.redText }]} onPress={() => deleteHandler(bookId)}>
                 <Text style={[styles.buttonText, { color: colors.buttonText, fontWeight: '700' }]}>▤  {t('delete')}</Text>
               </TouchableOpacity>
             </>

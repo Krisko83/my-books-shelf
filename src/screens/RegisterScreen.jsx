@@ -106,7 +106,7 @@ const { colors } = use(UserSettingsContext);
 
   return (
     <>
-      <Header screenName='Register' />
+      <Header screenName={t('register')}/>
       <View style={[styles.screen, { backgroundColor: colors.background }]}>
         <KeyboardAvoidingView behavior='padding' contentContainerStyle={{ flex: 1 }} >
 

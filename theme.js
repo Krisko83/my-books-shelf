@@ -39,7 +39,7 @@ export const darkColors = {
   greenText: '#62D6AE',
 
   red: '#45252D',
-  redText: '#FF8290',
+  redText: '#D94B5A',
 
   gold: '#F4B740',
   disabledFiels: '#1d1d20',

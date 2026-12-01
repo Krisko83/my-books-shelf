@@ -97,7 +97,7 @@ export default function HomeScreen({ navigation }) {
             <HomeBanner />
 
 
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 13 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 13 ,marginTop:15}}>
               <Text style={{ color: colors.text, fontSize: 19, fontWeight: '800' }}>{t('myLibrary')}</Text>
 
               {books.length > 3 &&

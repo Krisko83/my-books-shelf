@@ -2,14 +2,16 @@ import { StyleSheet, Text, View } from "react-native";
 import Header from "../components/Header.jsx";
 import { use } from "react";
 import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
-// import { colors } from "../../theme.js";
+import { useTranslation } from "react-i18next";
+
 
 export default function AboutAppScreen() {
     const { colors } = use(UserSettingsContext)
-    
+    const { t } = useTranslation();
+
     return (
         <>
-            <Header screenName='About App' />
+            <Header screenName={t('aboutApp')} />
             <View style={{ backgroundColor: colors.background, height: '100%' }}>
 
                 <View style={styles.item}>

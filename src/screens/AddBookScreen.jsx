@@ -3,8 +3,7 @@ import { useForm, Controller } from 'react-hook-form';
 import { Picker } from '@react-native-picker/picker';
 import RadioButton from '../components/RadioButton.jsx';
 import InputController from '../components/InputController.jsx';
-import StarRating from '../components/StarRating.jsx';
-// import { colors } from '../../theme.js';
+import StarRating from '../components/StarRating.jsx'; 
 import { use, useEffect, useRef, useState } from 'react';
 import { bookApi, userApi } from '../api';
 import ActivityItem from '../components/ActivityItem.jsx';
@@ -164,7 +163,7 @@ export default function AddBookScreen({ navigation, route }) {
 
 
   return (
-    <View style={[styles.screen, { paddingBottom: inputPath === 'Edit' && 40, backgroundColor: colors.background }]}>
+    <View style={[styles.screen, { paddingBottom: 60,  backgroundColor: colors.background }]}>
       <KeyboardAvoidingView behavior='padding'>
         <Header screenName={inputPath === 'Edit' ? `${t('editBook')}` : `${t('addBook')}`} />
         {loading
@@ -197,13 +196,13 @@ export default function AddBookScreen({ navigation, route }) {
 
                 <TouchableOpacity activeOpacity={0.8} style={[styles.imagePickerBtn, { backgroundColor: colors.primary }]} onPress={takePhoto}>
                   <Text>📷</Text>
-                  <Text style={{ color: colors.buttonText, fontSize: 20 }} >{t('photo')}</Text>
+                  <Text style={{ color: colors.buttonText, fontSize: 18 }} >{t('photo')}</Text>
                 </TouchableOpacity>
 
 
                 <TouchableOpacity activeOpacity={0.8} style={[styles.imagePickerBtn, { backgroundColor: colors.primary }]} onPress={pickImage}>
                   <Text>🖼️</Text>
-                  <Text style={{ color: colors.buttonText, fontSize: 20 }} >{t('gallery')}</Text>
+                  <Text style={{ color: colors.buttonText, fontSize: 18 }} >{t('gallery')}</Text>
                 </TouchableOpacity>
 
               </View>
@@ -415,7 +414,7 @@ const styles = StyleSheet.create({
   imageContainer: {
     height: 200,
     width: '100%',
-    borderRadius: 18,
+    borderRadius: 13,
     alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',
@@ -423,14 +422,13 @@ const styles = StyleSheet.create({
   },
   imageWrapper: {
     width: '100%',
-    height: '100%',
-    borderRadius: 5,
-    borderWidth: 1,
-    padding: 4,
+    height: '100%', 
+    borderWidth: 1, 
   },
   profileImage: {
     width: '100%',
     height: '100%',
+     borderRadius: 13,
   },
   cameraButton: {
     position: 'absolute',
@@ -474,7 +472,7 @@ const styles = StyleSheet.create({
     gap: 10,
     width: '48%',
     borderWidth: 1,
-    height: 45,
+    height: 50,
     paddingHorizontal: 15,
     paddingVertical: 9,
     borderRadius: 15,

@@ -117,7 +117,7 @@ const { colors } = use(UserSettingsContext);
             {loading ?
                 <ActivityItem />
                 :
-                <View style={{ height: '100%', backgroundColor: colors.background }} >
+                <View style={{ height: '100%',paddingBottom: 150, backgroundColor: colors.background }} >
 
                     <View style={{ paddingHorizontal: 15 }} >
                         <Controller

@@ -1,10 +1,9 @@
 import { useFocusEffect } from "@react-navigation/native";
 import { Alert, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import BookItem from "../components/BookItem.jsx";
-import { use, useCallback, useEffect, useState } from "react";
+import { use, useCallback, useState } from "react";
 import { bookApi } from "../api/index.js";
-import { Controller, get, set, useForm } from "react-hook-form";
-// import { colors } from "../../theme.js";
+import { Controller, useForm } from "react-hook-form"; 
 import RadioButton from "../components/RadioButton.jsx";
 import ActivityItem from "../components/ActivityItem.jsx";
 import Header from "../components/Header.jsx";
@@ -130,7 +129,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
             {loading ?
                 <ActivityItem />
                 :
-                <View style={{  height: '100%', backgroundColor: colors.background }} >
+                <View style={{  height: '100%',paddingBottom: 150, backgroundColor: colors.background }} >
 
                     <View style={{ paddingHorizontal: 15 }} >
                         <Controller
@@ -149,7 +148,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
                         />
 
 
-                        <Text style={{ marginBottom: 10, fontSize: 12 , color: colors.buttonText}} >{t('sortBy')}:</Text>
+                        <Text style={{ marginBottom: 10, fontSize: 12 , color: colors.text}} >{t('sortBy')}:</Text>
                         <Controller
                             control={control}
                             name='sort'

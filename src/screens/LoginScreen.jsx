@@ -92,7 +92,7 @@ export default function LoginScreen({ navigation, route }) {
   return (
 
     <>
-      <Header screenName='Login' />
+      <Header screenName={t('login')} />
       <View style={[styles.screen, { backgroundColor: colors.background }]}>
         <KeyboardAvoidingView behavior='padding' style={{ flex: 1 }}>
 

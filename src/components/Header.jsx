@@ -208,7 +208,8 @@ const styles = StyleSheet.create({
     },
     screenName: { 
         fontSize: 22,
-        paddingLeft: 15
+        paddingLeft: 15,
+        paddingRight: 25
     },
     favoriteContainer: {
         marginRight: 10,
