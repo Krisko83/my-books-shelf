@@ -32,7 +32,7 @@ export default function RegisterScreen({ navigation, route }) {
   const thirdInputRef = useRef(null);
   const emailInputRef = useRef(null);
   const { t } = useTranslation();
-const { colors } = use(UserSettingsContext);
+  const { colors } = use(UserSettingsContext);
   const inputPath = route?.params.inputPath;
 
 
@@ -106,7 +106,7 @@ const { colors } = use(UserSettingsContext);
 
   return (
     <>
-      <Header screenName={t('register')}/>
+      <Header screenName={t('register')} />
       <View style={[styles.screen, { backgroundColor: colors.background }]}>
         <KeyboardAvoidingView behavior='padding' contentContainerStyle={{ flex: 1 }} >
 
@@ -121,8 +121,7 @@ const { colors } = use(UserSettingsContext);
             </View>
 
             <Text style={[styles.heading, { color: colors.text }]}>{t('createAccount')}</Text>
-
-            {/* <Text style={styles.subheading}>Start building your personal library</Text> */}
+ 
 
             <View onFocus={handleFirstFocus}>
 

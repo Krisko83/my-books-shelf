@@ -355,8 +355,8 @@ export default function EditProfileScreen({ navigation, route }) {
 
 
                         <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={handleSubmit(submitHandler)}>
-                            <Text style={[styles.buttonIcon, { color: colors.surface }]}>✎</Text>
-                            <Text style={[styles.buttonText, { color: colors.surface }]}>{isSubmitting ? `${t('updating')}...` : `${t('updateProfile')}`}</Text>
+                            <Text style={[styles.buttonIcon, { color: colors.buttonText }]}>✎</Text>
+                            <Text style={[styles.buttonText, { color: colors.buttonText }]}>{isSubmitting ? `${t('updating')}...` : `${t('updateProfile')}`}</Text>
                         </TouchableOpacity>
 
                     </ScrollView>

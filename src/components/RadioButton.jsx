@@ -4,6 +4,7 @@ import { use } from "react";
 
 export default function RadioButton({ label, onPress, selected}) {
     const { colors } = use(UserSettingsContext);
+    
     return (
         <TouchableOpacity activeOpacity={0.8} onPress={onPress} style={[styles.btn, { backgroundColor: selected ? colors.primary : colors.softPurple, }]}>
             <Text style={[styles.btnText, { color: selected ? colors.surface : colors.text }]}>{label}</Text>
