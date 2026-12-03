@@ -10,6 +10,7 @@ import * as Haptics from 'expo-haptics';
 import Header from '../components/Header.jsx';
 import { useTranslation } from 'react-i18next';
 import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import { toast } from 'react-native-toastify-expo';
 
 export default function RegisterScreen({ navigation, route }) {
   const { control, reset, handleSubmit, getValues, formState: { errors, isSubmitting } } = useForm({
@@ -59,10 +60,12 @@ export default function RegisterScreen({ navigation, route }) {
         imageUrl: '',
       });
 
+        toast.success((t`${'successfulRegistration'}`))
+
       reset();
     } catch (err) {
-
-      Alert.alert(err.message)
+      toast.error(err.message)
+      // Alert.alert(err.message)
     } finally {
       setLoading(false)
     }

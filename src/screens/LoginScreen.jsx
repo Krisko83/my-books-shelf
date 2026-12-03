@@ -11,6 +11,7 @@ import * as Haptics from 'expo-haptics';
 import Header from '../components/Header.jsx';
 import { useTranslation } from 'react-i18next';
 import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import { toast } from 'react-native-toastify-expo';
 
 export default function LoginScreen({ navigation, route }) {
   const { handleSubmit, control, reset, formState: { errors, isSubmitting } } = useForm({
@@ -48,10 +49,12 @@ export default function LoginScreen({ navigation, route }) {
       const userData = await authApi.login(data)
 
       login(userData);
-
+// toast.success((t`${'successfulRegistration'}`))
+      toast.success(`${t('successfullogin')}!`)
       reset()
     } catch (err) {
-      Alert.alert(err.message)
+      toast.error(err.message)
+      // Alert.alert(err.message)
     } finally {
       setLoading(false);
     }

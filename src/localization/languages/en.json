@@ -123,5 +123,7 @@
     "crime": "Crime",
       "aboutApp": "About My BookShelf",
       "everyBookHasAStory": "Every book has a story", 
-  "discover,OrganizeAndKeepTrackOfTheBooks, youLove.YourReadingJourneyStartsHere": "Discover, organize and keep track of the books, you love. Your reading journey starts here"
+  "discover,OrganizeAndKeepTrackOfTheBooks, youLove.YourReadingJourneyStartsHere": "Discover, organize and keep track of the books, you love. Your reading journey starts here",
+  "successfullRegistration": "Successful Registration",
+  "successfullogin": "Successful login"
 }

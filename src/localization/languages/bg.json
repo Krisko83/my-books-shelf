@@ -122,5 +122,7 @@
     "noResultsFound": "Няма намерени резултати",
     "aboutApp": "За My BookShelf",
     "everyBookHasAStory": "Всяка книга има своята история", 
-    "discover,OrganizeAndKeepTrackOfTheBooks, youLove.YourReadingJourneyStartsHere": "Откривайте, организирайте и следете книгите, които обичате. Вашето читателско пътешествие започва тук"
+    "discover,OrganizeAndKeepTrackOfTheBooks, youLove.YourReadingJourneyStartsHere": "Откривайте, организирайте и следете книгите, които обичате. Вашето читателско пътешествие започва тук",
+     "successfullRegistration": "Успешна регистрация",
+     "successfullogin": "Успешен вход"
 }
