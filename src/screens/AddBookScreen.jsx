@@ -270,8 +270,8 @@ export default function AddBookScreen({ navigation, route }) {
                     message: `${t('descriptionShouldBeAtLeast10CharactersLong')}!`
                   },
                   maxLength: {
-                    value: 50,
-                    message: `${t('descriptionShouldBeNoMoreThen50CharactersLong')}!`
+                    value: 100,
+                    message: `${t('descriptionShouldBeNoMoreThen100CharactersLong')}!`
                   }
                 }}
                 placeholder={t('writeAShortDescription')}

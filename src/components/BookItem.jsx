@@ -1,5 +1,4 @@
-import { Image, StyleSheet, Text, View } from "react-native";
-// import { colors } from "../../theme.js";
+import { Image, StyleSheet, Text, View } from "react-native"; 
 import { useTranslation } from "react-i18next";
 import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
 import { use } from "react";
@@ -16,7 +15,7 @@ export default function BookItem({
 }) {
     const stars = '⭐'.repeat(rating);
     const { t, i18n } = useTranslation()
-const { colors } = use(UserSettingsContext);
+    const { colors } = use(UserSettingsContext);
 
     const statusMap = {
         'want-to-read': `${t('wantToRead')}`,

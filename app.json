@@ -2,11 +2,12 @@
   "expo": {
     "name": "My BookShelf",
     "slug": "my-books-shelf",
-    "version": "1.0.0",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "android": {
+      "versionCode": 1,
       "adaptiveIcon": {
         "softwareKeyboardLayoutMode": "resize",
         "backgroundColor": "#E6F4FE",

@@ -3,11 +3,14 @@ import Header from "../components/Header.jsx";
 import { use } from "react";
 import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
 import { useTranslation } from "react-i18next";
+import Constants from 'expo-constants';
 
+const appVersion = Constants.expoConfig.version;
 
 export default function AboutAppScreen() {
     const { colors } = use(UserSettingsContext)
     const { t } = useTranslation();
+
 
     return (
         <>
@@ -18,7 +21,7 @@ export default function AboutAppScreen() {
                     <Text style={styles.logo}>&#128214;</Text>
                 </View>
                 <View style={styles.item}>
-                    <Text style={{ color: colors.text }}>App version: 1.0.0</Text>
+                    <Text selectable style={{ color: colors.text }}>App version: {appVersion}</Text>
                 </View>
             </View>
 

@@ -22,7 +22,7 @@ export default function BookDetailsScreen({ navigation, route }) {
   const [favorite, setFavorite] = useState(false);
   const { colors } = use(UserSettingsContext);
 
-  const isOwner = book.user_id === user.id;
+  const isOwner = book?.user_id === user.id;
 
   const statusMap = {
     'want-to-read': `${t('wantToRead')}`,
@@ -67,12 +67,6 @@ export default function BookDetailsScreen({ navigation, route }) {
       getBookDetails();
     }, [])
   )
-
-
-
-  if (loading) {
-    return <ActivityItem />
-  }
 
   const ratingStars = '★'.repeat(book?.rating);
 
@@ -164,77 +158,81 @@ export default function BookDetailsScreen({ navigation, route }) {
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <Header screenName={t('details')} />
-      <ScrollView
-        contentContainerStyle={styles.content}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
-      >
+      {loading ?
+        <ActivityItem />
+        :
+        <ScrollView
+          contentContainerStyle={styles.content}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
+        >
 
 
-        <View style={{ alignItems: 'center' }}>
+          <View style={{ alignItems: 'center' }}>
 
-          <View style={[styles.imgContainer, { backgroundColor: colors.gold }]}>
-            <Image source={{ uri: book.imageUrl }} style={styles.img} />
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 22, position: 'absolute', top: 10, right: 10 }}>
+            <View style={[styles.imgContainer, { backgroundColor: colors.gold }]}>
+              <Image source={{ uri: book.imageUrl }} style={styles.img} />
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 22, position: 'absolute', top: 10, right: 10 }}>
 
-              {favorite ?
-                <Pressable onPress={removeFromFavoriteHandler}>
-                  <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart" size={36} style={{ color: colors.redText }} /></Text>
-                </Pressable>
-                :
-                <Pressable onPress={addToFavoriteHandler} >
-                  <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart-outline" size={36} style={{ color: colors.redText }} /></Text>
-                </Pressable>
-              }
+                {favorite ?
+                  <Pressable onPress={removeFromFavoriteHandler}>
+                    <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart" size={36} style={{ color: colors.redText }} /></Text>
+                  </Pressable>
+                  :
+                  <Pressable onPress={addToFavoriteHandler} >
+                    <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart-outline" size={36} style={{ color: colors.redText }} /></Text>
+                  </Pressable>
+                }
 
+              </View>
             </View>
+
+            <Text selectable style={[styles.title, { color: colors.text }]}>{book.title}</Text>
+
+            <Text selectable style={{ color: colors.text, marginBottom: 10, paddingLeft: 10, alignSelf: 'flex-start' }}>{t('author')}:      <Text style={[styles.author, { color: colors.muted }]}>{book.author}</Text></Text>
+
+            <Text style={{ color: colors.text, marginBottom: 10, paddingLeft: 10, alignSelf: 'flex-start' }}>{t('rating')}:      <Text style={[styles.stars, { color: colors.gold }]}>{ratingStars}</Text></Text>
+
+
+            <View style={[styles.statusContainer, { backgroundColor: colors.green }]}>
+              <Text style={[styles.status, { color: colors.greenText }]}>✓ {statusMap[book.status]}</Text>
+            </View>
+
           </View>
 
-          <Text style={[styles.title, { color: colors.text }]}>{book.title}</Text>
+          <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
 
-          <Text style={{color: colors.text, marginBottom: 10,paddingLeft: 10, alignSelf: 'flex-start' }}>{t('author')}:      <Text style={[styles.author, { color: colors.muted }]}>{book.author}</Text></Text>
+            <Text style={[styles.about, { color: colors.text }]}>{t('description')}: </Text>
+            <Text selectable style={[styles.description, { color: colors.muted }]}>{book.description}</Text>
 
-          <Text style={{color: colors.text, marginBottom: 10, paddingLeft: 10, alignSelf: 'flex-start'}}>{t('rating')}:      <Text style={[styles.stars, { color: colors.gold }]}>{ratingStars}</Text></Text>
+            <View style={styles.genreContainer}>
+              <Text style={[styles.genre, { color: colors.text }]}>{t('genre')} </Text>
+              <Text selectable style={[styles.genreText, { color: colors.muted }]}>{genreMap[book.genre]}</Text>
+            </View>
 
+            <View style={styles.dateContainer}>
+              <Text style={[styles.date, { color: colors.text }]}>{t('dateAdded')}</Text>
+              <Text selectable style={[styles.dateText, { color: colors.muted }]}>{convertDate(book.created_at)}</Text>
+            </View>
 
-          <View style={[styles.statusContainer, { backgroundColor: colors.green }]}>
-            <Text style={[styles.status, { color: colors.greenText }]}>✓ {statusMap[book.status]}</Text>
           </View>
 
-        </View>
+          <View style={{ flexDirection: 'row', gap: 10, marginTop: 22 }}>
 
-        <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            {isOwner &&
+              <>
+                <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={editHandler} >
+                  <Text style={[styles.buttonText, { color: colors.buttonText }]}>✎  {t('edit')}</Text>
+                </TouchableOpacity>
 
-          <Text style={[styles.about, { color: colors.text }]}>{t('description')}: </Text>
-          <Text style={[styles.description, { color: colors.muted }]}>{book.description}</Text>
+                <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.redText }]} onPress={() => deleteHandler(bookId)}>
+                  <Text style={[styles.buttonText, { color: colors.buttonText, fontWeight: '700' }]}>▤  {t('delete')}</Text>
+                </TouchableOpacity>
+              </>
+            }
 
-          <View style={styles.genreContainer}>
-            <Text style={[styles.genre, { color: colors.text }]}>{t('genre')} </Text>
-            <Text style={[styles.genreText, { color: colors.muted }]}>{genreMap[book.genre]}</Text>
           </View>
-
-          <View style={styles.dateContainer}>
-            <Text style={[styles.date, { color: colors.text }]}>{t('dateAdded')}</Text>
-            <Text style={[styles.dateText, { color: colors.muted }]}>{convertDate(book.created_at)}</Text>
-          </View>
-
-        </View>
-
-        <View style={{ flexDirection: 'row', gap: 10, marginTop: 22 }}>
-
-          {isOwner &&
-            <>
-              <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={editHandler} >
-                <Text style={[styles.buttonText, { color: colors.buttonText }]}>✎  {t('edit')}</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.redText }]} onPress={() => deleteHandler(bookId)}>
-                <Text style={[styles.buttonText, { color: colors.buttonText, fontWeight: '700' }]}>▤  {t('delete')}</Text>
-              </TouchableOpacity>
-            </>
-          }
-
-        </View>
-      </ScrollView>
+        </ScrollView>
+      }
     </View>
   );
 }
@@ -288,7 +286,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center'
   },
   author: {
-    marginTop: 5, 
+    marginTop: 5,
     alignSelf: 'flex-end'
   },
   stars: {
@@ -324,7 +322,7 @@ const styles = StyleSheet.create({
   },
   genre: {
     fontWeight: '700',
-    fontSize: 12, 
+    fontSize: 12,
   },
   dateContainer: {
     flexDirection: 'row',

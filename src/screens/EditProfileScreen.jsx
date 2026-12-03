@@ -244,6 +244,7 @@ export default function EditProfileScreen({ navigation, route }) {
 
                             </View>
                         </View>
+
                         {errors.username &&
                             <Text style={styles.error}>{errors.username.message}</Text>
                         }
@@ -367,12 +368,11 @@ export default function EditProfileScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
     screen: {
-        flex: 1,
-        // marginBottom: 50/
+        flex: 1, 
     },
     content: {
         paddingHorizontal: 20,
-        paddingBottom: 35,
+        paddingBottom: 60,
     },
     header: {
         flexDirection: 'row',

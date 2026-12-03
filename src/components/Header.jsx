@@ -1,10 +1,9 @@
 import { Alert, Image, Platform, Pressable, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-// import { colors } from '../../theme.js';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
-import { use, useCallback, useEffect, useState } from 'react';
+import { use, useCallback, useState } from 'react';
 import { bookApi } from '../api/index.js';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
 import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
@@ -15,12 +14,13 @@ export default function Header({
     imageUrl,
     screenName,
 }) {
+
     const [favCount, setFavCount] = useState(0)
     const [isDisabled, setIsDisabled] = useState(false)
     const navigation = useNavigation();
     const { t } = useTranslation();
     const { user } = useAuthContext()
-const { colors } = use(UserSettingsContext);
+    const { colors } = use(UserSettingsContext);
 
     useFocusEffect(
         useCallback(() => {
@@ -126,7 +126,7 @@ const { colors } = use(UserSettingsContext);
 }
 
 const styles = StyleSheet.create({
-    header: { 
+    header: {
         paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 10 : 60,
         paddingBottom: 24,
         paddingHorizontal: 20,
@@ -150,15 +150,15 @@ const styles = StyleSheet.create({
         gap: 15,
     },
     greeting: {
-        fontSize: 14, 
+        fontSize: 14,
     },
     username: {
         fontSize: 14,
-        fontWeight: '700',  
+        fontWeight: '700',
     },
     logoutButton: {
         flexDirection: 'row',
-        alignItems: 'center', 
+        alignItems: 'center',
         paddingVertical: 8,
         paddingHorizontal: 12,
         borderRadius: 20,
@@ -166,19 +166,19 @@ const styles = StyleSheet.create({
         alignSelf: 'flex-start'
     },
     logoutIcon: {
-        fontSize: 11, 
+        fontSize: 11,
         marginRight: 4,
     },
     logoutText: {
         fontSize: 11,
-        fontWeight: '600', 
+        fontWeight: '600',
     },
     imageContainer: {
         width: 60,
         height: 60,
         marginRight: 14,
         borderWidth: 1,
-        borderRadius: 100, 
+        borderRadius: 100,
     },
     image: {
         width: '100%',
@@ -188,25 +188,25 @@ const styles = StyleSheet.create({
     countContainer: {
         position: 'absolute',
         right: -10,
-        top: -8, 
+        top: -8,
         width: 22,
         height: 22,
         borderRadius: 100,
         alignItems: 'center',
         justifyContent: 'center'
     },
-    counter: { 
+    counter: {
         fontWeight: 'bold',
         fontSize: 12
     },
-    backArrow: { 
+    backArrow: {
         fontSize: 50
     },
     backArrowContainer: {
         flexDirection: 'row',
         alignItems: 'center'
     },
-    screenName: { 
+    screenName: {
         fontSize: 22,
         paddingLeft: 15,
         paddingRight: 25
@@ -218,6 +218,6 @@ const styles = StyleSheet.create({
         height: 50
     },
     iconContainer: {
-        fontSize: 22, 
-    },   
+        fontSize: 22,
+    },
 });

@@ -91,7 +91,7 @@ export default function HomeScreen({ navigation }) {
 
 
           <ScrollView
-            contentContainerStyle={{ padding: 20, paddingHorizontal: 10 }}
+            contentContainerStyle={{ padding: 20, paddingHorizontal: 10, paddingBottom: 50 }}
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
           >
             <HomeBanner />
