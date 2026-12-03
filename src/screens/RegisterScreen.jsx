@@ -1,5 +1,4 @@
 import { View, Text, TextInput, ScrollView, StyleSheet, KeyboardAvoidingView, Pressable, Keyboard, Alert, TouchableOpacity } from 'react-native';
-// import { colors } from '../../theme.js';
 import { useForm, Controller } from 'react-hook-form';
 import { useState, useRef, use } from 'react';
 import EyeIcon from '../components/EyeIcon.jsx';
@@ -62,7 +61,6 @@ export default function RegisterScreen({ navigation, route }) {
 
       reset();
     } catch (err) {
-      console.log(err.message);
 
       Alert.alert(err.message)
     } finally {
@@ -121,7 +119,7 @@ export default function RegisterScreen({ navigation, route }) {
             </View>
 
             <Text style={[styles.heading, { color: colors.text }]}>{t('createAccount')}</Text>
- 
+
 
             <View onFocus={handleFirstFocus}>
 

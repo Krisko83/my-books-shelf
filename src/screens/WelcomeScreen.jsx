@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Image, Pressable, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, Image, Pressable, TouchableOpacity, StatusBar } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
 import { use } from 'react';
@@ -15,42 +15,43 @@ export default function WelcomeScreen({ navigation }) {
   }
 
   return (
+    <>
+    <StatusBar barStyle='dark-content' />
+          <View style={[styles.container, { backgroundColor: colors.background }]}>
+        {isDarkMode ?
+          <Image source={require('../assets/dark.png')} style={styles.image} />
+          :
+          <Image source={require('../assets/light.png')} style={styles.image} />
+        }
 
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      {isDarkMode ?
-        <Image source={require('../assets/dark.png')} style={styles.image} />
-        :
-        <Image source={require('../assets/light.png')} style={styles.image} />
-      }
+        <View style={styles.overlay}>
 
-      <View style={styles.overlay}>
-
-        {/* <View>
+          {/* <View>
           <Text style={styles.logo}></Text>
         </View> */}
 
-        <View style={styles.brand}>
-          <Text style={[styles.title, { color: colors.primaryDark }]}>My BookShelf</Text>
-          <Text style={[styles.subtitle, { color: colors.subtitle }]}>{t('yourPersonalLibrary')}{"\n"}{t('alwaysWithYou')}.</Text>
+          <View style={styles.brand}>
+            <Text style={[styles.title, { color: colors.primaryDark }]}>My BookShelf</Text>
+            <Text style={[styles.subtitle, { color: colors.subtitle }]}>{t('yourPersonalLibrary')}{"\n"}{t('alwaysWithYou')}.</Text>
+          </View>
+
+          <View style={{ width: '100%', paddingBottom: 20, justifyContent: 'center' }}>
+
+            <TouchableOpacity activeOpacity={0.95} style={[styles.button, { backgroundColor: colors.primary }]} onPress={() => submitHandler('Register')}>
+              <Text style={[styles.buttonText, { color: colors.buttonText }]}>{t('getStarted')}</Text>
+            </TouchableOpacity>
+
+            <Pressable onPress={() => submitHandler('Login')} style={{ marginTop: 15 }} >
+              <Text style={[styles.signIn, { color: colors.muted }]}>{`${t('youHaveAnAccount')}?`}
+                <Text style={{ color: colors.primary, fontWeight: '700' }}> {t('signIn')}</Text>
+              </Text>
+            </Pressable>
+
+          </View>
+
         </View>
-
-        <View style={{ width: '100%', paddingBottom: 20, justifyContent: 'center' }}>
-
-          <TouchableOpacity activeOpacity={0.95} style={[styles.button, { backgroundColor: colors.primary }]} onPress={() => submitHandler('Register')}>
-            <Text style={[styles.buttonText, { color: colors.buttonText }]}>{t('getStarted')}</Text>
-          </TouchableOpacity>
-
-          <Pressable onPress={() => submitHandler('Login')} style={{ marginTop: 15 }} >
-            <Text style={[styles.signIn, { color: colors.muted }]}>{`${t('youHaveAnAccount')}?`}
-              <Text style={{ color: colors.primary, fontWeight: '700' }}> {t('signIn')}</Text>
-            </Text>
-          </Pressable>
-
-        </View>
-
       </View>
-    </View>
-
+    </>
   );
 }
 
@@ -102,7 +103,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     width: '80%',
     margin: 'auto',
-  
+
   },
   buttonText: {
     fontWeight: 'bold',

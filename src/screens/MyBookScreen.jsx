@@ -195,18 +195,18 @@ export default function MyBookScreen({ navigation, route }) {
                             keyExtractor={(item) => item.id}
                             numColumns={1}
                             // contentContainerStyle={{ paddingBottom: inputPath === 'MainMyBooks' ? 65 : 15 }}
-                            contentContainerStyle={{ paddingBottom: inputPath === 'MainMyBooks' ? 65 : 15 , gap: 20, width: '90%', marginHorizontal: 'auto', marginTop:20}}
+                            contentContainerStyle={[styles.card ,{ paddingBottom: inputPath === 'MainMyBooks' ? 65 : 15}]}
                             vertical
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                             renderItem={({ item }) => (
-              
-                                    <SwipeableBook
-                                        item={item}
-                                        inputPath='myBooks'
-                                        pressHandler={pressHandler}
-                                        setLoading={setLoading}
-                                    />
-                     
+
+                                <SwipeableBook
+                                    item={item}
+                                    inputPath='myBooks'
+                                    pressHandler={pressHandler}
+                                    setLoading={setLoading}
+                                />
+
                                 // < View style={[styles.container, { backgroundColor: colors.surface }]}>
 
                                 //     <Pressable onPress={() => pressHandler(item.id)} >
@@ -251,4 +251,11 @@ const styles = StyleSheet.create({
         marginTop: 18,
         marginBottom: 15,
     },
+    card: {
+        gap: 20,
+        width: '90%',
+        marginHorizontal: 'auto',
+        marginTop: 20,
+        borderRadius: 15,
+    }
 })

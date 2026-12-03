@@ -156,12 +156,12 @@ export default function HomeScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   cart: {
-    marginBottom: 10,
-    // paddingBottom: 10,
+    marginBottom: 10, 
     textAlign: 'center',
     elevation: 5,
     flex: 1,
-    width: 187
+    width: 187,
+    borderRadius: 15
   },
   libContainer: {
     marginBottom: 30

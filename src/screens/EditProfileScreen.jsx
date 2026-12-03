@@ -66,9 +66,7 @@ export default function EditProfileScreen({ navigation, route }) {
     const submitHandler = async (data) => {
         await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
         let imageUrl = userInfo.imageUrl;
-        console.log(data.gender);
-        
-
+    
         if (imageUri) {
             try {
                 setLoading(true);

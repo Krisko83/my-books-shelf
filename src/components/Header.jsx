@@ -64,64 +64,68 @@ export default function Header({
     }
 
     return (
-        <View style={{ backgroundColor: colors.background }}>
-            <View style={[styles.header, { backgroundColor: colors.primary }]}>
-                {screenName === 'Home'
-                    ?
 
-                    <View style={styles.userRow}>
-                        <Pressable onPress={() => goToProfile()} disabled={isDisabled}  >
-                            <View style={[styles.imageContainer, { borderColor: colors.primaryDark }]}>
-                                {imageUrl
-                                    ?
-                                    <Image source={{ uri: imageUrl || null }} style={styles.image} />
-                                    :
-                                    <Text style={styles.avatar}>👤</Text>
-                                }
-                            </View>
-                        </Pressable>
+        <>
+            <StatusBar barStyle='light-content' />
+            <View style={{ backgroundColor: colors.background }}>
+                <View style={[styles.header, { backgroundColor: colors.primary }]}>
+                    {screenName === 'Home'
+                        ?
 
-                        <View style={styles.userInfo}>
-                            <Text style={[styles.greeting, { color: colors.buttonText }]}>{t('welcomeBack')},</Text>
-                            <Text style={[styles.username, { color: colors.buttonText }]} numberOfLines={1}>{username || 'User'}</Text>
-                        </View>
-
-                        <View style={styles.favoriteContainer}>
-                            <Pressable onPress={() => goToFavorites()} disabled={isDisabled}>
-                                <Text style={[styles.iconContainer, { color: colors.text }]}><Ionicons name="heart" size={32} style={{ color: colors.heart }} /></Text>
+                        <View style={styles.userRow}>
+                            <Pressable onPress={() => goToProfile()} disabled={isDisabled}  >
+                                <View style={[styles.imageContainer, { borderColor: colors.primaryDark }]}>
+                                    {imageUrl
+                                        ?
+                                        <Image source={{ uri: imageUrl || null }} style={styles.image} />
+                                        :
+                                        <Text style={styles.avatar}>👤</Text>
+                                    }
+                                </View>
                             </Pressable>
 
-                            {favCount > 0
+                            <View style={styles.userInfo}>
+                                <Text style={[styles.greeting, { color: colors.buttonText }]}>{t('welcomeBack')},</Text>
+                                <Text style={[styles.username, { color: colors.buttonText }]} numberOfLines={1}>{username || 'User'}</Text>
+                            </View>
+
+                            <View style={styles.favoriteContainer}>
+                                <Pressable onPress={() => goToFavorites()} disabled={isDisabled}>
+                                    <Text style={[styles.iconContainer, { color: colors.text }]}><Ionicons name="heart" size={32} style={{ color: colors.heart }} /></Text>
+                                </Pressable>
+
+                                {favCount > 0
+                                    &&
+                                    <View style={[styles.countContainer, { backgroundColor: colors.error }]}>
+                                        <Text style={[styles.counter, { color: colors.buttonText }]}>{favCount}</Text>
+                                    </View>
+                                }
+
+                            </View>
+
+                            <TouchableOpacity style={[styles.logoutButton, { backgroundColor: colors.muted }]} activeOpacity={0.7} onPress={onLogout} disabled={isDisabled}>
+                                <Text style={[styles.logoutIcon, { color: colors.buttonText }]}>⎋</Text>
+                                <Text style={[styles.logoutText, { color: colors.buttonText }]}>{t('logout')}</Text>
+                            </TouchableOpacity>
+                        </View>
+
+                        :
+                        <View style={styles.backArrowContainer}>
+
+                            {screenName !== 'Welcome'
                                 &&
-                                <View style={[styles.countContainer, { backgroundColor: colors.error }]}>
-                                    <Text style={[styles.counter, { color: colors.buttonText }]}>{favCount}</Text>
-                                </View>
+                                <Pressable onPress={() => goBack()} disabled={isDisabled}>
+                                    <Text style={[styles.backArrow, { color: colors.buttonText }]}>↩</Text>
+                                </Pressable>
                             }
 
+                            <Text style={[styles.screenName, { color: colors.buttonText }]}>{screenName}</Text>
+
                         </View>
-
-                        <TouchableOpacity style={[styles.logoutButton, { backgroundColor: colors.muted }]} activeOpacity={0.7} onPress={onLogout} disabled={isDisabled}>
-                            <Text style={[styles.logoutIcon, { color: colors.buttonText }]}>⎋</Text>
-                            <Text style={[styles.logoutText, { color: colors.buttonText }]}>{t('logout')}</Text>
-                        </TouchableOpacity>
-                    </View>
-
-                    :
-                    <View style={styles.backArrowContainer}>
-
-                        {screenName !== 'Welcome'
-                            &&
-                            <Pressable onPress={() => goBack()} disabled={isDisabled}>
-                                <Text style={[styles.backArrow, { color: colors.buttonText }]}>↩</Text>
-                            </Pressable>
-                        }
-
-                        <Text style={[styles.screenName, { color: colors.buttonText }]}>{screenName}</Text>
-
-                    </View>
-                }
+                    }
+                </View>
             </View>
-        </View>
+        </>
     );
 }
 

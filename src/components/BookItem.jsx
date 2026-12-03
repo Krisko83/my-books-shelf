@@ -2,6 +2,7 @@ import { Image, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
 import { use } from "react";
+import useMapping from "../hooks/useGenre.js";
 
 
 
@@ -16,14 +17,9 @@ export default function BookItem({
     const stars = '⭐'.repeat(rating);
     const { t, i18n } = useTranslation()
     const { colors } = use(UserSettingsContext);
+    const {statusMap} = useMapping()
 
-    const statusMap = {
-        'want-to-read': `${t('wantToRead')}`,
-        'read': `${t('read')}`,
-        'reading': `${t('reading')}`
-    }
-
-
+ 
     return (
         <View style={[styles.card, { paddingBottom: i18n.language === 'bg' && 30, backgroundColor: colors.surface }]} >
             <Image source={{ uri: imageUrl }} style={styles.image} />
@@ -51,6 +47,7 @@ const styles = StyleSheet.create({
         gap: 12,
         padding: 15,
         width: '100%',
+        borderRadius: 15,
     },
     statusCtn: {
         alignSelf: 'flex-start',

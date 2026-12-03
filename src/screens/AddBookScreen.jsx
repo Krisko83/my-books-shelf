@@ -13,7 +13,8 @@ import { uuid } from 'expo'
 import * as Haptics from 'expo-haptics';
 import Header from '../components/Header.jsx';
 import { useTranslation } from 'react-i18next';
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js'; 
+import useMapping from '../hooks/useGenre.js';
 
 export default function AddBookScreen({ navigation, route }) {
   const { handleSubmit, control, setValues, reset, clearErrors, formState: { errors, isSubmitting } } = useForm({
@@ -40,7 +41,7 @@ export default function AddBookScreen({ navigation, route }) {
   const descriptionInputRef = useRef(null);
   const { t } = useTranslation();
   const { colors } = use(UserSettingsContext);
-   
+   const {genreToBg} = useMapping()
 
   useEffect(() => {
     if (bookId) {
@@ -117,8 +118,10 @@ export default function AddBookScreen({ navigation, route }) {
 
       const bookData = {
         ...data,
+        genreBg: genreToBg[data.genre],
         imageUrl: photo
       }
+ 
 
       if (inputPath === 'Edit') {
         await bookApi.updateBook(bookId, bookData);

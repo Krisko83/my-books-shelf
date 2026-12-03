@@ -82,7 +82,7 @@ export async function deleteBook(bookId) {
 
 export async function searchBook(user_id, word) {
     try {
-        const response = await api.get(`/books?user_id=eq.${user_id}&or=(title.ilike.*${word}*,author.ilike.*${word}*,genre.ilike.*${word}*)&order=created_at.desc`)
+        const response = await api.get(`/books?user_id=eq.${user_id}&or=(title.ilike.*${word}*,author.ilike.*${word}*,genre.ilike.*${word}*,genreBg.ilike.*${word}*)&order=created_at.desc`)
 
         return response.data;
     } catch (err) {
@@ -117,7 +117,7 @@ export async function getAllUsersBooks(user_id) {
 export async function searchUsersBook(user_id, word, sortBy, order) {
   
     try {
-        const response = await api.get(`/books?user_id=neq.${user_id}&or=(title.ilike.*${word}*,author.ilike.*${word}*,genre.ilike.*${word}*)${sortBy !== '' ? `&order=${sortBy}.${order}` : null}`)
+        const response = await api.get(`/books?user_id=neq.${user_id}&or=(title.ilike.*${word}*,author.ilike.*${word}*,genre.ilike.*${word}*,genreBg.ilike.*${word}*)${sortBy !== '' ? `&order=${sortBy}.${order}` : null}`)
 
         return response.data;
     } catch (err) {

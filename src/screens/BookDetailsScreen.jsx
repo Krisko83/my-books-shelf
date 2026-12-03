@@ -12,6 +12,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 import { GestureDetector, usePinchGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import useMapping from '../hooks/useGenre.js';
 
 export default function BookDetailsScreen({ navigation, route }) {
   const [book, setBook] = useState({})
@@ -24,26 +25,8 @@ export default function BookDetailsScreen({ navigation, route }) {
   const { colors } = use(UserSettingsContext);
   const isOwner = book.user_id === user.id;
   const scale = useSharedValue(1)
+  const { genreMap, statusMap } = useMapping()
 
-  const statusMap = {
-    'want-to-read': `${t('wantToRead')}`,
-    'read': `${t('read')}`,
-    'reading': `${t('reading')}`
-  }
-
-
-  const genreMap = {
-    'action': `${t('action')}`,
-    'comedy': `${t('comedy')}`,
-    'drama': `${t('drama')}`,
-    'horror': `${t('horror')}`,
-    'romance': `${t('romance')}`,
-    'fantasy': `${t('fantasy')}`,
-    'science-fiction': `${t('scienceFiction')}`,
-    'mystery': `${t('mystery')}`,
-    'crime': `${t('crime')}`,
-    'other': `${t('other')}`
-  }
 
   useFocusEffect(
     useCallback(() => {

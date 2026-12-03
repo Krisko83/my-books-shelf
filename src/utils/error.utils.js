@@ -1,11 +1,3 @@
-/**
- * Extracts a human-readable error message (always a string) from an error.
- * Handles Axios errors (incl. Supabase response shapes) and plain errors.
- *
- * @param {unknown} error
- * @param {string} [fallback]
- * @returns {string}
- */
 export function getErrorMessage(error, fallback = 'Something went wrong. Please try again.') {
     if (!error) {
         return fallback;

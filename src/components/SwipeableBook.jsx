@@ -14,27 +14,7 @@ export default function SwipeableBook({ item, pressHandler, inputPath, setLoadin
     const { colors } = use(UserSettingsContext);
     const { t } = useTranslation();
     const bookId = item.id
-    const navigation = useNavigation() 
-    // const translateX = useSharedValue(0);
-    // const startX = useSharedValue(0);
-
-    // const panGesture = usePanGesture({
-    //     onBegin(options) {
-    //         startX.value = translateX.value
-    //     },
-    //     onUpdate: (options) => {
-    //         translateX.value = Math.min(options.translationX, 0)
-    //     },
-
-    //     onFinalize: () => {
-    //         translateX.value = withTiming( -100, { duration: 100 })
-    //     }
-
-    // })
-
-    // const animatedStyle = useAnimatedStyle(() => ({
-    //     transform: [{ translateX: translateX.value }]
-    // }))
+    const navigation = useNavigation()
 
     const editHandler = async () => {
         await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
@@ -80,7 +60,7 @@ export default function SwipeableBook({ item, pressHandler, inputPath, setLoadin
 
     const renderRightActions = () => {
         return (
-            <View style={{ flexDirection: 'column' }}>
+            <View style={{ flexDirection: 'column'}}>
 
                 <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={editHandler} >
                     <Text style={[styles.buttonText, { color: colors.buttonText }]}>✎  {t('edit')}</Text>

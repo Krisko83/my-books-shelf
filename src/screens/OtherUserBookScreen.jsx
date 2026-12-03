@@ -94,8 +94,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
     }
 
     const submitSearchHandler = async (data) => {
-        const searchWord = data.search;
-        const sortParam = data.sort;
+        const searchWord = data.search; 
 
 
         if (getValues().sort !== '') {
@@ -206,7 +205,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
                             data={books}
                             keyExtractor={(item) => item.id}
                             numColumns={1}
-                            contentContainerStyle={{ paddingBottom: inputPath === 'Home' ? 65 : 15 }}
+                            contentContainerStyle={{ paddingBottom: inputPath === 'Home' ? 65 : 15, borderRadius: 15 }}
                             vertical
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                             renderItem={({ item }) => (
