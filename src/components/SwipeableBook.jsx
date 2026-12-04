@@ -22,7 +22,7 @@ export default function SwipeableBook({ item, pressHandler, inputPath }) {
         }))
 
         return (
-            <Animated.View style={[{ flexDirection: 'column', gap: 10 }, animatedStyle]}>
+            <Animated.View style={[{ flexDirection: 'column', gap: 10}, animatedStyle]}>
 
                 <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={editHandler} >
                     <Ionicons name="create-sharp" size={20} color={colors.buttonText} style={{ alignSelf: 'center' }} />

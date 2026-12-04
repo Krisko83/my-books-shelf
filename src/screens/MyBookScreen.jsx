@@ -119,7 +119,7 @@ export default function MyBookScreen({ navigation, route }) {
             {loading ?
                 <ActivityItem />
                 :
-                <Animated.View style={{ flex: 1,     paddingBottom: 150, backgroundColor: colors.background }} >
+                <Animated.View style={{ height:'100%', paddingBottom: 150, marginBottom: 50, backgroundColor: colors.background }} >
 
                     <View style={{ paddingHorizontal: 15 }} >
                         <Controller
@@ -194,8 +194,7 @@ export default function MyBookScreen({ navigation, route }) {
                             data={books}
                             keyExtractor={(item) => item.id}
                             numColumns={1}
-                            // contentContainerStyle={{ paddingBottom: inputPath === 'MainMyBooks' ? 65 : 15 }}
-                            contentContainerStyle={[styles.card, { paddingBottom: inputPath === 'MainMyBooks' ? 65 : 15 }]} 
+                            contentContainerStyle={[styles.card, { paddingBottom: inputPath === 'MainMyBooks' ? 65 : 45 }]} 
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                             renderItem={({ item }) => (
 
@@ -256,6 +255,6 @@ const styles = StyleSheet.create({
         marginHorizontal: 'auto',
         marginTop: 20,
         borderRadius: 15,
-        flexGrow: 1
+        // flexGrow: 1 
     }
 })

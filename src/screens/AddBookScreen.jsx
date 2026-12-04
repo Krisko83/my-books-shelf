@@ -131,7 +131,7 @@ export default function AddBookScreen({ navigation, route }) {
         await bookApi.updateBook(bookId, bookData);
         successfulMessage = `${t('bookIsUpdatedSuccessfully')}!`
       } else {
-        successfulMessage = `${t('bookIsSuccessfullyCreated!')}!`
+        successfulMessage = `${t('bookIsSuccessfullyCreated')}!`
 
         await bookApi.createBook(bookData);
       }
