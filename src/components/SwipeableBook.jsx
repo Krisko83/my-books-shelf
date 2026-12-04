@@ -1,82 +1,46 @@
-import { Alert, Pressable, StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import { Pressable, StyleSheet, Text, TouchableOpacity, View } from "react-native"; 
+import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import BookItem from "./BookItem.jsx";
-import { use, useState } from "react";
+import { use } from "react";
 import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { useTranslation } from "react-i18next";
-import * as Haptics from 'expo-haptics';
-import { useNavigation } from "@react-navigation/native";
-import { bookApi } from "../api/index.js";
+ 
+import { Ionicons } from "@expo/vector-icons";
+import useDeleteEdit from "../hooks/useDeleteEdit.js";
 
-export default function SwipeableBook({ item, pressHandler, inputPath, setLoading }) {
+export default function SwipeableBook({ item, pressHandler, inputPath }) {
     const { colors } = use(UserSettingsContext);
     const { t } = useTranslation();
-    const bookId = item.id
-    const navigation = useNavigation()
+    const bookId = item.id;
+    const { editHandler, deleteHandler } = useDeleteEdit({ bookId })
 
-    const editHandler = async () => {
-        await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
-        navigation.navigate('AddEdit', { bookId, inputPath: 'Edit' })
-    }
 
-    const deleteHandler = async (bookId) => {
-        await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
+    const renderRightActions = (progress) => {
+        const animatedStyle = useAnimatedStyle(() => ({
+            transform: [{ scale: progress.value }],
+        }))
 
-        Alert.alert(
-            `${t('confirmation')}`,
-            `${t('areYouSureYouWantToDeleteThisBook')}?`,
-            [
-                {
-                    text: `${t('cancel')}`,
-                    style: 'cancel',
-                    onPress: async () => {
-                        await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
-                    }
-                },
-                {
-                    text: `${t('yes')}`,
-                    style: 'destructive',
-                    onPress: async () => {
-                        await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
-                        try {
-                            setLoading(true);
-
-                            await bookApi.deleteBook(bookId)
-
-                            navigation.navigate('MainMyBooks')
-                        } catch (err) {
-                            Alert.alert(err.message)
-                        } finally {
-                            setLoading(false)
-                        }
-                    },
-                },
-            ]
-        );
-
-    };
-
-    const renderRightActions = () => {
         return (
-            <View style={{ flexDirection: 'column'}}>
+            <Animated.View style={[{ flexDirection: 'column', gap: 10 }, animatedStyle]}>
 
                 <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={editHandler} >
-                    <Text style={[styles.buttonText, { color: colors.buttonText }]}>✎  {t('edit')}</Text>
+                    <Ionicons name="create-sharp" size={20} color={colors.buttonText} style={{ alignSelf: 'center' }} />
+                    <Text style={[styles.buttonText, { color: colors.buttonText }]}>{t('edit')}</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.redText }]} onPress={() => deleteHandler(bookId)}>
-                    <Text style={[styles.buttonText, { color: colors.buttonText, fontWeight: '700' }]}>▤  {t('delete')}</Text>
+                    <Ionicons name="trash-outline" size={20} color={colors.buttonText} style={{ alignSelf: 'center' }} />
+                    <Text style={[styles.buttonText, { color: colors.buttonText, fontWeight: '700' }]}>{t('delete')}</Text>
                 </TouchableOpacity>
 
-            </View>
+            </Animated.View>
         )
     }
 
     return (
 
-        <Swipeable renderRightActions={renderRightActions}>
+        <Swipeable renderRightActions={renderRightActions} overshootRight={false}>
 
             <Pressable onPress={() => pressHandler(item.id)} >
                 <BookItem {...item} inputPath={inputPath} />
@@ -102,7 +66,8 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         paddingVertical: 15,
         width: 100,
-        justifyContent: 'center'
+        justifyContent: 'center',
+        gap: 10
     },
     buttonText: {
         fontSize: 15,

@@ -1,5 +1,4 @@
-import { View, Text, TextInput, ScrollView, Image, StyleSheet, Pressable, KeyboardAvoidingView, Alert, RefreshControl, TouchableOpacity, Keyboard } from 'react-native';
-// import { colors } from '../../theme.js';
+import { View, Text, TextInput, ScrollView, Image, StyleSheet, Pressable, KeyboardAvoidingView, RefreshControl, TouchableOpacity, Keyboard } from 'react-native'; 
 import { CountryPicker } from 'react-native-country-picker-modal';
 import { useForm, Controller } from 'react-hook-form';
 import { use, useEffect, useRef, useState } from 'react';
@@ -13,6 +12,7 @@ import * as Haptics from 'expo-haptics';
 import Header from '../components/Header.jsx';
 import { useTranslation } from 'react-i18next';
 import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import { toast } from 'react-native-toastify-expo';
 
 const defaultValues = {
     fullName: '',
@@ -79,9 +79,9 @@ export default function EditProfileScreen({ navigation, route }) {
                 imageUrl = `https://jekwxfohagnknpkqdgdo.supabase.co/storage/v1/object/public/avatars/${fileName}`;
 
                 setImageUrl(imageUrl);
-
+                toast.success('Profile updated successfully!')
             } catch (err) {
-                Alert.alert(err.message)
+                toast.error(err.message)
             } finally {
                 setLoading(false)
             }
@@ -105,7 +105,7 @@ export default function EditProfileScreen({ navigation, route }) {
             navigation.goBack();
 
         } catch (err) {
-            Alert.alert(err.message)
+            toast.error(err.message)
         }
     };
 
@@ -223,7 +223,7 @@ export default function EditProfileScreen({ navigation, route }) {
                                     rules={{
                                         maxLength: {
                                             value: 15,
-                                            message: `${t('usernameMustBeNoMoreThen15CharactersLong!')}`
+                                            message: `${t('usernameMustBeNoMoreThen15CharactersLong')}!`
                                         }
                                     }}
                                     render={({ field: { value, onChange } }) => (

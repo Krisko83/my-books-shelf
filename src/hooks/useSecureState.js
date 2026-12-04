@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
-import * as SecureStore from 'expo-secure-store';
-import { Alert } from "react-native";
+import * as SecureStore from 'expo-secure-store'; 
+import { toast } from "react-native-toastify-expo";
 
 export default function useSecureAuth(key, initialValues) {
-    const [state, setState] = useState(initialValues);
-    const [loading, setLoading] = useState(false)
+    const [state, setState] = useState(initialValues); 
 
 
     useEffect(() => {
@@ -27,14 +26,13 @@ export default function useSecureAuth(key, initialValues) {
             setState(userInfo);
 
         } catch (error) {
-            alert('Cannot save in storage!')
+           toast.error('Cannot save in storage!')
         }
     }
 
     const loadUser = async () => {
 
-        try {
-            setLoading(true)
+        try { 
             const user = await SecureStore.getItemAsync(key);
 
             if (user !== null) {
@@ -43,11 +41,8 @@ export default function useSecureAuth(key, initialValues) {
 
             return null
         } catch (err) {
-            Alert.alert(err.message)
-        } finally {
-            setLoading(false)
-
-        }
+            toast.error(err.message)
+        }  
     }
 
     const removeUser = async () => {
@@ -57,7 +52,7 @@ export default function useSecureAuth(key, initialValues) {
             setState(null)
 
         } catch (error) {
-            alert('Cannot save in storage!')
+            toast.error('Cannot save in storage!')
         }
     }
 

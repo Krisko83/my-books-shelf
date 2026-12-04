@@ -1,15 +1,15 @@
-import { View, Text, ScrollView, StyleSheet, Pressable, Alert, Image, RefreshControl, TouchableOpacity } from 'react-native';
-// import { colors } from '../../theme.js';
-import ProfileButton from '../components/ProfileButton.jsx';
+import { View, Text, ScrollView, StyleSheet, Image, RefreshControl, TouchableOpacity } from 'react-native';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
 import { use, useCallback, useState } from 'react';
-import { authApi, userApi } from '../api/index.js';
+import { userApi } from '../api/index.js';
 import { useFocusEffect } from '@react-navigation/native';
-import ActivityItem from '../components/ActivityItem.jsx';
-import * as Haptics from 'expo-haptics';
-import Header from '../components/Header.jsx';
 import { useTranslation } from 'react-i18next';
 import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import { toast } from 'react-native-toastify-expo';
+import ActivityItem from '../components/ActivityItem.jsx';
+import Header from '../components/Header.jsx';
+import ProfileButton from '../components/ProfileButton.jsx';
+import * as Haptics from 'expo-haptics';
 
 export default function ProfileScreen({ navigation }) {
   const { logout, user } = useAuthContext();
@@ -17,7 +17,7 @@ export default function ProfileScreen({ navigation }) {
   const [userInfo, setUserInfo] = useState({});
   const [loading, setLoading] = useState(false)
   const userId = user.id;
-const { colors } = use(UserSettingsContext);
+  const { colors } = use(UserSettingsContext);
 
   useFocusEffect(
     useCallback(() => {
@@ -31,7 +31,7 @@ const { colors } = use(UserSettingsContext);
           setUserInfo(data[0])
 
         } catch (err) {
-          Alert.alert(err.message)
+          toast.error(err.message)
         } finally {
           setLoading(false)
         }
@@ -50,21 +50,12 @@ const { colors } = use(UserSettingsContext);
   }
 
   const logoutHandler = async () => {
-    
+
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
     setLoading(true)
     logout()
     setLoading(false)
-    // try {
-    //   await authApi.logout();
-    //   // logout();
 
-    // } catch (err) {
-
-    //   Alert.alert(err.message)
-    // } finally {
-    //   logout();
-    // }
   }
 
   const refreshHandler = async () => {
@@ -75,7 +66,7 @@ const { colors } = use(UserSettingsContext);
       setUserInfo(data[0]);
 
     } catch (err) {
-      Alert.alert(err.message)
+      toast.error(err.message)
     } finally {
       setRefreshing(false)
     }
@@ -139,7 +130,7 @@ const { colors } = use(UserSettingsContext);
 
 const styles = StyleSheet.create({
   screen: {
-    flex: 1, 
+    flex: 1,
     width: '100%'
   },
   content: {

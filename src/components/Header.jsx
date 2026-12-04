@@ -1,12 +1,13 @@
-import { Alert, Image, Platform, Pressable, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, Platform, Pressable, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import { use, useCallback, useState } from 'react';
 import { bookApi } from '../api/index.js';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
 import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import { toast } from 'react-native-toastify-expo';
+import * as Haptics from 'expo-haptics';
 
 export default function Header({
     username,
@@ -34,7 +35,7 @@ export default function Header({
 
                     setFavCount(res.length)
                 } catch (err) {
-                    Alert.alert(err.message)
+                    toast.error(err.message)
                 }
             }
 

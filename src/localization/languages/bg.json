@@ -124,5 +124,9 @@
     "everyBookHasAStory": "Всяка книга има своята история", 
     "discover,OrganizeAndKeepTrackOfTheBooks, youLove.YourReadingJourneyStartsHere": "Откривайте, организирайте и следете книгите, които обичате. Вашето читателско пътешествие започва тук",
      "successfullRegistration": "Успешна регистрация",
-     "successfullogin": "Успешен вход"
+     "successfullogin": "Успешен вход",
+     "yourLibraryIsEmpty": "Вашата библиотека е празна",
+     "noBooksFound": "Не са намерени книги",
+     "bookIsUpdatedSuccessfully": "Книгата е актуализирана успешно",
+      "bookIsSuccessfullyCreated":"Книгата е довавена успешно"
 }

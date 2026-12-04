@@ -2,9 +2,8 @@ import { useFocusEffect } from "@react-navigation/native";
 import { use, useCallback, useState } from "react";
 import { bookApi } from "../api/index.js";
 import { useAuthContext } from "../contexts/auth/AuthContext.js";
-import { Alert, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useTranslation } from "react-i18next";
-import { colors } from "../../theme.js";
+import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useTranslation } from "react-i18next"; 
 import BookItem from "../components/BookItem.jsx";
 import * as Haptics from 'expo-haptics';
 import Header from "../components/Header.jsx";
@@ -36,7 +35,7 @@ export default function MyFavoritesScreen({ navigation }) {
 
                     setBooks(favBooks)
                 } catch (err) {
-                    Alert.alert(err.message)
+                    toast.error(err.message)
                 } finally {
                     setIsLoading(false)
                 }
@@ -61,7 +60,7 @@ export default function MyFavoritesScreen({ navigation }) {
 
             setBooks(favBooks)
         } catch (err) {
-            Alert.alert(err.message)
+            toast.error(err.message)
         } finally {
             setRefreshing(false)
         }

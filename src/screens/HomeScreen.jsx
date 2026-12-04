@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, StyleSheet, Alert, RefreshControl, FlatList, Pressable, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, RefreshControl, FlatList, Pressable, TouchableOpacity } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { use, useCallback, useState } from 'react';
 import { bookApi, userApi } from '../api';
@@ -10,6 +10,7 @@ import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
 import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 import HomeBanner from '../components/HomeBanner.jsx';
+import { toast } from 'react-native-toastify-expo';
 
 
 export default function HomeScreen({ navigation }) {
@@ -38,7 +39,7 @@ export default function HomeScreen({ navigation }) {
           setUserInfo(userInfo[0]);
 
         } catch (err) {
-          Alert.alert(err.message)
+          toast.error(err.message)
         } finally {
           setLoading(false)
         }
@@ -63,7 +64,7 @@ export default function HomeScreen({ navigation }) {
       const data = await bookApi.getLastFourBooks(user.id);
       setBooks(data)
     } catch (err) {
-      Alert.alert(err)
+      toast.error(err.message)
     } finally {
       setRefreshing(false)
     }
@@ -97,7 +98,7 @@ export default function HomeScreen({ navigation }) {
             <HomeBanner />
 
 
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 13 ,marginTop:15}}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 13, marginTop: 15 }}>
               <Text style={{ color: colors.text, fontSize: 19, fontWeight: '800' }}>{t('myLibrary')}</Text>
 
               {books.length > 3 &&
@@ -156,7 +157,7 @@ export default function HomeScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   cart: {
-    marginBottom: 10, 
+    marginBottom: 10,
     textAlign: 'center',
     elevation: 5,
     flex: 1,
@@ -168,7 +169,6 @@ const styles = StyleSheet.create({
   },
   screen: {
     flex: 1,
-    // marginTop: 5
   },
   button: {
     minHeight: 52,

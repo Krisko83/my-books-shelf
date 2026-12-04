@@ -1,18 +1,18 @@
 import { useFocusEffect } from "@react-navigation/native";
-import { Alert, Animated, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import BookItem from "../components/BookItem.jsx";
-import { use, useCallback, useEffect, useState } from "react";
+import { FlatList, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { use, useCallback, useState } from "react";
 import { bookApi } from "../api/index.js";
-import { Controller, set, useForm } from "react-hook-form";
-// import { colors } from "../../theme.js";
+import { Controller, useForm } from "react-hook-form";
 import RadioButton from "../components/RadioButton.jsx";
 import ActivityItem from "../components/ActivityItem.jsx";
-import * as Haptics from 'expo-haptics';
-import Header from "../components/Header.jsx";
 import { useTranslation } from "react-i18next";
 import { AuthContext } from "../contexts/auth/AuthContext.js";
 import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
 import SwipeableBook from "../components/SwipeableBook.jsx";
+import * as Haptics from 'expo-haptics';
+import Header from "../components/Header.jsx";
+import Animated from "react-native-reanimated";
+import { toast } from "react-native-toastify-expo";
 
 export default function MyBookScreen({ navigation, route }) {
     const { getValues, control, reset, setValue, handleSubmit } = useForm({
@@ -44,7 +44,7 @@ export default function MyBookScreen({ navigation, route }) {
 
                     setBooks(allBooks)
                 } catch (err) {
-                    Alert.alert(err.message)
+                    toast.error(err.message)
                 } finally {
                     setLoading(false)
                 }
@@ -68,7 +68,7 @@ export default function MyBookScreen({ navigation, route }) {
             const data = await bookApi.getAllBooks(user.id)
             setBooks(data)
         } catch (err) {
-            Alert.alert(err.message)
+            toast.error(err.message)
         } finally {
             setRefreshing(false)
         }
@@ -91,7 +91,7 @@ export default function MyBookScreen({ navigation, route }) {
 
             setBooks(data)
         } catch (err) {
-            Alert.alert(err.message)
+            toast.error(err.message)
         }
 
     }
@@ -108,7 +108,7 @@ export default function MyBookScreen({ navigation, route }) {
 
             setBooks(data)
         } catch (err) {
-            Alert.alert(err.message)
+            toast.error(err.message)
         }
 
     }
@@ -119,7 +119,7 @@ export default function MyBookScreen({ navigation, route }) {
             {loading ?
                 <ActivityItem />
                 :
-                <View style={{ height: '100%', paddingBottom: 150, backgroundColor: colors.background }} >
+                <Animated.View style={{ flex: 1,     paddingBottom: 150, backgroundColor: colors.background }} >
 
                     <View style={{ paddingHorizontal: 15 }} >
                         <Controller
@@ -195,8 +195,7 @@ export default function MyBookScreen({ navigation, route }) {
                             keyExtractor={(item) => item.id}
                             numColumns={1}
                             // contentContainerStyle={{ paddingBottom: inputPath === 'MainMyBooks' ? 65 : 15 }}
-                            contentContainerStyle={[styles.card ,{ paddingBottom: inputPath === 'MainMyBooks' ? 65 : 15}]}
-                            vertical
+                            contentContainerStyle={[styles.card, { paddingBottom: inputPath === 'MainMyBooks' ? 65 : 15 }]} 
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                             renderItem={({ item }) => (
 
@@ -226,7 +225,7 @@ export default function MyBookScreen({ navigation, route }) {
                         </ScrollView>
                     }
 
-                </View>
+                </Animated.View>
             }
         </>
 
@@ -257,5 +256,6 @@ const styles = StyleSheet.create({
         marginHorizontal: 'auto',
         marginTop: 20,
         borderRadius: 15,
+        flexGrow: 1
     }
 })

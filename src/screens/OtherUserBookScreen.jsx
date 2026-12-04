@@ -1,16 +1,17 @@
 import { useFocusEffect } from "@react-navigation/native";
-import { Alert, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import BookItem from "../components/BookItem.jsx";
+import {  FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { use, useCallback, useState } from "react";
 import { bookApi } from "../api/index.js";
-import { Controller, useForm } from "react-hook-form"; 
+import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { AuthContext } from "../contexts/auth/AuthContext.js";
+import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
+import { toast } from "react-native-toastify-expo";
 import RadioButton from "../components/RadioButton.jsx";
 import ActivityItem from "../components/ActivityItem.jsx";
 import Header from "../components/Header.jsx";
-import { useTranslation } from "react-i18next";
-import { AuthContext } from "../contexts/auth/AuthContext.js";
+import BookItem from "../components/BookItem.jsx";
 import * as Haptics from 'expo-haptics';
-import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
 
 export default function OtherUserBookScreen({ navigation, route }) {
     const { getValues, control, reset, setValue, handleSubmit } = useForm({
@@ -44,7 +45,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
 
                     setBooks(allBooks)
                 } catch (err) {
-                    Alert.alert(err.message)
+                    toast.error(err.message)
                 } finally {
                     setLoading(false)
                 }
@@ -68,7 +69,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
             const data = await bookApi.getAllUsersBooks(user.id)
             setBooks(data)
         } catch (err) {
-            Alert.alert(err)
+            toast.error(err.message)
         } finally {
             setRefreshing(false)
         }
@@ -88,13 +89,13 @@ export default function OtherUserBookScreen({ navigation, route }) {
 
             setBooks(data)
         } catch (err) {
-            Alert.alert(err.message)
+            toast.error(err.message)
         }
 
     }
 
     const submitSearchHandler = async (data) => {
-        const searchWord = data.search; 
+        const searchWord = data.search;
 
 
         if (getValues().sort !== '') {
@@ -107,7 +108,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
 
             setBooks(data)
         } catch (err) {
-            Alert.alert(err.message)
+            toast.error(err.message)
         }
     }
 
@@ -128,7 +129,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
             {loading ?
                 <ActivityItem />
                 :
-                <View style={{  height: '100%',paddingBottom: 150, backgroundColor: colors.background }} >
+                <View style={{ height: '100%', paddingBottom: 150, backgroundColor: colors.background }} >
 
                     <View style={{ paddingHorizontal: 15 }} >
                         <Controller
@@ -147,7 +148,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
                         />
 
 
-                        <Text style={{ marginBottom: 10, fontSize: 12 , color: colors.text}} >{t('sortBy')}:</Text>
+                        <Text style={{ marginBottom: 10, fontSize: 12, color: colors.text }} >{t('sortBy')}:</Text>
                         <Controller
                             control={control}
                             name='sort'
@@ -225,7 +226,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
                             contentContainerStyle={{ height: 300, justifyContent: 'center', alignItems: 'center' }}
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                         >
-                            <Text style={{ fontWeight: 'bold', fontSize: 20, color: colors.buttonText }}>{isSearched ? 'No results found!' : 'Your Library is Empty!'}</Text>
+                            <Text style={{ fontSize: 20, color: colors.text }}>{isSearched ? `${t('noResultsFound')}!` : `${t('noBooksFound')}`}</Text>
                         </ScrollView>
                     }
 

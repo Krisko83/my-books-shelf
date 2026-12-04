@@ -1,4 +1,4 @@
-import { View, Text, TextInput, ScrollView, StyleSheet, KeyboardAvoidingView, Pressable, Keyboard, Alert, TouchableOpacity } from 'react-native';
+import { View, Text, TextInput, ScrollView, StyleSheet, KeyboardAvoidingView, Pressable, Keyboard, TouchableOpacity } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import { useState, useRef, use } from 'react';
 import EyeIcon from '../components/EyeIcon.jsx';
@@ -35,11 +35,6 @@ export default function RegisterScreen({ navigation, route }) {
   const { colors } = use(UserSettingsContext);
   const inputPath = route?.params.inputPath;
 
-
-  if (loading) {
-    return <ActivityItem action={`${('creatingAccount')}...`} />
-  }
-
   const submitHandler = async (data) => {
     Keyboard.dismiss();
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
@@ -60,12 +55,10 @@ export default function RegisterScreen({ navigation, route }) {
         imageUrl: '',
       });
 
-        toast.success((t`${'successfulRegistration'}`))
-
+      toast.success(`${t('successfulRegistration')}!`)
       reset();
     } catch (err) {
       toast.error(err.message)
-      // Alert.alert(err.message)
     } finally {
       setLoading(false)
     }
@@ -108,166 +101,172 @@ export default function RegisterScreen({ navigation, route }) {
   return (
     <>
       <Header screenName={t('register')} />
-      <View style={[styles.screen, { backgroundColor: colors.background }]}>
-        <KeyboardAvoidingView behavior='padding' contentContainerStyle={{ flex: 1 }} >
 
-          <ScrollView
-            contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 65, backgroundColor: colors.background }]}
-            keyboardShouldPersistTaps="handled"
-            ref={scrollViewRef}>
+      {loading ?
+        <ActivityItem action={`${('creatingAccount')}...`} />
+        :
 
-            <View style={{ alignItems: 'center', marginBottom: 34 }}>
-              <Text style={{ fontSize: 80, color: colors.primary }}>&#128214;</Text>
-              <Text style={{ fontSize: 23, fontWeight: '900', color: colors.text }}>My BookShelf</Text>
-            </View>
+        <View style={[styles.screen, { backgroundColor: colors.background }]}>
+          <KeyboardAvoidingView behavior='padding' contentContainerStyle={{ flex: 1 }} >
 
-            <Text style={[styles.heading, { color: colors.text }]}>{t('createAccount')}</Text>
+            <ScrollView
+              contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 65, backgroundColor: colors.background }]}
+              keyboardShouldPersistTaps="handled"
+              ref={scrollViewRef}>
 
-
-            <View onFocus={handleFirstFocus}>
-
-              <Text style={[styles.label, { color: colors.text }]}>{t('emailAddress')}</Text>
-
-              <Controller
-                control={control}
-                name='email'
-                rules={{
-                  required: `${t('emailIsRequired')}`,
-                  pattern: {
-                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                    message: `${t('invalidEmailAddress')}`
-                  }
-                }}
-                render={({ field: { onBlur, onChange, value } }) => (
-                  <TextInput
-                    ref={emailInputRef}
-                    submitBehavior="submit"
-                    style={[styles.input, { borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
-                    placeholder="you@example.com"
-                    placeholderTextColor={colors.muted}
-                    onBlur={onBlur}
-                    onChangeText={onChange}
-                    value={value}
-                    onSubmitEditing={() => secondInputRef.current?.focus()}
-                    keyboardType="email-address"
-                    returnKeyType="next"
-                    autoCapitalize="none"
-                  />
-                )}
-              />
-
-              {errors.email &&
-                <Text style={[styles.error, { color: colors.error }]}>{errors.email.message}</Text>
-              }
-
-              <Text style={[styles.label, { color: colors.text }]}>{t('password')}</Text>
-
-              <Controller
-                control={control}
-                name='password'
-                rules={{
-                  required: `${t('passwordIsRequired')}`,
-                  minLength: {
-                    value: 6,
-                    message: `${t('passwordShouldBeAtLeast6CharactersLong')}!`
-                  },
-                  maxLength: {
-                    value: 20,
-                    message: `${t('passwordShouldBeNoMoreThen20CharactersLong')}!`
-                  },
-                  pattern: {
-                    value: /^(?=.*[A-Z])(?=.*[!@#$%^&*])/,
-                    message: `${t('passwordMustContainAtLeastOneUppercaseLetterAndOneSpecialCharacter')}!`
-                  },
-                }}
-                render={({ field: { onBlur, onChange, value } }) => (
-                  <View style={styles.inputContainer}>
-                    <TextInput
-                      ref={secondInputRef}
-                      submitBehavior="submit"
-                      style={[styles.input, { borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
-                      value={value}
-                      onBlur={onBlur}
-                      onChangeText={onChange}
-                      onSubmitEditing={() => thirdInputRef.current?.focus()}
-                      placeholder={t('createAPassword')}
-                      placeholderTextColor={colors.muted}
-                      returnKeyType="next"
-                      secureTextEntry={!isPasswordVisible['password']}
-                      autoCapitalize="none"
-                    />
-
-                    <Pressable
-                      onPress={() => switchPasswordVisibility('password')}
-                      style={styles.eyeIcon}
-                    >
-                      <EyeIcon isVisible={isPasswordVisible['password']} />
-                    </Pressable>
-
-                  </View>
-                )}
-              />
-
-              {errors.password &&
-                <Text style={[styles.error, { color: colors.error }]}>{errors.password.message}</Text>
-              }
-
-              <Text style={[styles.label, { color: colors.text }]}>{t('confirmPassword')}</Text>
-
-              <Controller
-                control={control}
-                name='confirmPassword'
-                rules={{
-                  required: `${t('confirmPasswordIsRequired')}!`,
-                  validate: value => value === getValues('password') || `${t('passwordsDontMatch')}!`
-                }}
-                render={({ field: { onBlur, onChange, value } }) => (
-                  <View style={styles.inputContainer}>
-
-                    <TextInput
-                      ref={thirdInputRef}
-                      submitBehavior="submit"
-                      style={[styles.input, { borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
-                      value={value}
-                      onBlur={onBlur}
-                      onChangeText={onChange}
-                      onSubmitEditing={handleSubmit(submitHandler)}
-                      placeholder={t('repeatYourPassword')}
-                      placeholderTextColor={colors.muted}
-                      secureTextEntry={!isPasswordVisible['confirmPassword']}
-                      autoCapitalize="none"
-                      returnKeyType="done"
-                    />
-
-                    <Pressable
-                      onPress={() => switchPasswordVisibility('confirmPassword')}
-                      style={styles.eyeIcon}
-                    >
-                      <EyeIcon isVisible={isPasswordVisible['confirmPassword']} />
-                    </Pressable>
-                  </View>
-                )}
-              />
-
-              {errors.confirmPassword &&
-                <Text style={[styles.error, { color: colors.error }]}>{errors.confirmPassword.message}</Text>
-              }
-
-              <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={handleSubmit(submitHandler)}>
-                <Text style={[styles.buttonText, { color: colors.buttonText }]}>{isSubmitting ? `${t('creatingAccount')}...` : `${t('createAccount')}`}</Text>
-              </TouchableOpacity>
-
-              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: 3 }}>
-                <Text style={{ textAlign: 'center', color: colors.muted, marginTop: 28, fontSize: 13 }}>{`${t('youHaveAnAccount')}?`}</Text>
-                <Pressable onPress={() => goToLoginHandler()}>
-                  <Text style={{ color: colors.primary, fontWeight: '700' }}>{t('login')}</Text>
-                </Pressable>
+              <View style={{ alignItems: 'center', marginBottom: 34 }}>
+                <Text style={{ fontSize: 80, color: colors.primary }}>&#128214;</Text>
+                <Text style={{ fontSize: 23, fontWeight: '900', color: colors.text }}>My BookShelf</Text>
               </View>
 
-            </View>
-          </ScrollView>
-        </KeyboardAvoidingView>
-      </View>
+              <Text style={[styles.heading, { color: colors.text }]}>{t('createAccount')}</Text>
+
+
+              <View onFocus={handleFirstFocus}>
+
+                <Text style={[styles.label, { color: colors.text }]}>{t('emailAddress')}</Text>
+
+                <Controller
+                  control={control}
+                  name='email'
+                  rules={{
+                    required: `${t('emailIsRequired')}`,
+                    pattern: {
+                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                      message: `${t('invalidEmailAddress')}`
+                    }
+                  }}
+                  render={({ field: { onBlur, onChange, value } }) => (
+                    <TextInput
+                      ref={emailInputRef}
+                      submitBehavior="submit"
+                      style={[styles.input, { borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
+                      placeholder="you@example.com"
+                      placeholderTextColor={colors.muted}
+                      onBlur={onBlur}
+                      onChangeText={onChange}
+                      value={value}
+                      onSubmitEditing={() => secondInputRef.current?.focus()}
+                      keyboardType="email-address"
+                      returnKeyType="next"
+                      autoCapitalize="none"
+                    />
+                  )}
+                />
+
+                {errors.email &&
+                  <Text style={[styles.error, { color: colors.error }]}>{errors.email.message}</Text>
+                }
+
+                <Text style={[styles.label, { color: colors.text }]}>{t('password')}</Text>
+
+                <Controller
+                  control={control}
+                  name='password'
+                  rules={{
+                    required: `${t('passwordIsRequired')}`,
+                    minLength: {
+                      value: 6,
+                      message: `${t('passwordShouldBeAtLeast6CharactersLong')}!`
+                    },
+                    maxLength: {
+                      value: 20,
+                      message: `${t('passwordShouldBeNoMoreThen20CharactersLong')}!`
+                    },
+                    pattern: {
+                      value: /^(?=.*[A-Z])(?=.*[!@#$%^&*])/,
+                      message: `${t('passwordMustContainAtLeastOneUppercaseLetterAndOneSpecialCharacter')}!`
+                    },
+                  }}
+                  render={({ field: { onBlur, onChange, value } }) => (
+                    <View style={styles.inputContainer}>
+                      <TextInput
+                        ref={secondInputRef}
+                        submitBehavior="submit"
+                        style={[styles.input, { borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
+                        value={value}
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        onSubmitEditing={() => thirdInputRef.current?.focus()}
+                        placeholder={t('createAPassword')}
+                        placeholderTextColor={colors.muted}
+                        returnKeyType="next"
+                        secureTextEntry={!isPasswordVisible['password']}
+                        autoCapitalize="none"
+                      />
+
+                      <Pressable
+                        onPress={() => switchPasswordVisibility('password')}
+                        style={styles.eyeIcon}
+                      >
+                        <EyeIcon isVisible={isPasswordVisible['password']} />
+                      </Pressable>
+
+                    </View>
+                  )}
+                />
+
+                {errors.password &&
+                  <Text style={[styles.error, { color: colors.error }]}>{errors.password.message}</Text>
+                }
+
+                <Text style={[styles.label, { color: colors.text }]}>{t('confirmPassword')}</Text>
+
+                <Controller
+                  control={control}
+                  name='confirmPassword'
+                  rules={{
+                    required: `${t('confirmPasswordIsRequired')}!`,
+                    validate: value => value === getValues('password') || `${t('passwordsDontMatch')}!`
+                  }}
+                  render={({ field: { onBlur, onChange, value } }) => (
+                    <View style={styles.inputContainer}>
+
+                      <TextInput
+                        ref={thirdInputRef}
+                        submitBehavior="submit"
+                        style={[styles.input, { borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
+                        value={value}
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        onSubmitEditing={handleSubmit(submitHandler)}
+                        placeholder={t('repeatYourPassword')}
+                        placeholderTextColor={colors.muted}
+                        secureTextEntry={!isPasswordVisible['confirmPassword']}
+                        autoCapitalize="none"
+                        returnKeyType="done"
+                      />
+
+                      <Pressable
+                        onPress={() => switchPasswordVisibility('confirmPassword')}
+                        style={styles.eyeIcon}
+                      >
+                        <EyeIcon isVisible={isPasswordVisible['confirmPassword']} />
+                      </Pressable>
+                    </View>
+                  )}
+                />
+
+                {errors.confirmPassword &&
+                  <Text style={[styles.error, { color: colors.error }]}>{errors.confirmPassword.message}</Text>
+                }
+
+                <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={handleSubmit(submitHandler)}>
+                  <Text style={[styles.buttonText, { color: colors.buttonText }]}>{isSubmitting ? `${t('creatingAccount')}...` : `${t('createAccount')}`}</Text>
+                </TouchableOpacity>
+
+                <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: 3 }}>
+                  <Text style={{ textAlign: 'center', color: colors.muted, marginTop: 28, fontSize: 13 }}>{`${t('youHaveAnAccount')}?`}</Text>
+                  <Pressable onPress={() => goToLoginHandler()}>
+                    <Text style={{ color: colors.primary, fontWeight: '700' }}>{t('login')}</Text>
+                  </Pressable>
+                </View>
+
+              </View>
+            </ScrollView>
+          </KeyboardAvoidingView>
+        </View>
+      }
     </>
   );
 }

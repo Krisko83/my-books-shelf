@@ -1,9 +1,9 @@
-import { View, Text, ScrollView, StyleSheet, Pressable, KeyboardAvoidingView, Alert, Image, Button, RefreshControl, TouchableOpacity, Keyboard } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, KeyboardAvoidingView, Image, RefreshControl, TouchableOpacity, Keyboard } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import { Picker } from '@react-native-picker/picker';
 import RadioButton from '../components/RadioButton.jsx';
 import InputController from '../components/InputController.jsx';
-import StarRating from '../components/StarRating.jsx'; 
+import StarRating from '../components/StarRating.jsx';
 import { use, useEffect, useRef, useState } from 'react';
 import { bookApi, userApi } from '../api';
 import ActivityItem from '../components/ActivityItem.jsx';
@@ -13,8 +13,9 @@ import { uuid } from 'expo'
 import * as Haptics from 'expo-haptics';
 import Header from '../components/Header.jsx';
 import { useTranslation } from 'react-i18next';
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js'; 
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 import useMapping from '../hooks/useGenre.js';
+import { toast } from 'react-native-toastify-expo';
 
 export default function AddBookScreen({ navigation, route }) {
   const { handleSubmit, control, setValues, reset, clearErrors, formState: { errors, isSubmitting } } = useForm({
@@ -41,16 +42,18 @@ export default function AddBookScreen({ navigation, route }) {
   const descriptionInputRef = useRef(null);
   const { t } = useTranslation();
   const { colors } = use(UserSettingsContext);
-   const {genreToBg} = useMapping()
+  const { genreToBg } = useMapping()
 
   useEffect(() => {
     if (bookId) {
+      setLoading(true)
       bookApi.getBookById(bookId)
         .then(data => {
           setValues(data[0])
           setImageUrl(data[0].imageUrl)
         })
-        .catch(err => Alert.alert(err.message))
+        .catch(err => toast.error(err.message))
+        .finally(() => setLoading(false))
     }
   }, [bookId]);
 
@@ -82,7 +85,7 @@ export default function AddBookScreen({ navigation, route }) {
       }
     } catch (err) {
 
-      Alert.alert(err.message)
+      toast.error(err.message)
     } finally {
       setRefershing(false)
     }
@@ -112,7 +115,7 @@ export default function AddBookScreen({ navigation, route }) {
           setImageUrl(photo);
 
         } catch (err) {
-          Alert.alert(err.message)
+          toast.error(err.message)
         }
       }
 
@@ -121,12 +124,14 @@ export default function AddBookScreen({ navigation, route }) {
         genreBg: genreToBg[data.genre],
         imageUrl: photo
       }
- 
+
+      let successfulMessage = '';
 
       if (inputPath === 'Edit') {
         await bookApi.updateBook(bookId, bookData);
-
+        successfulMessage = `${t('bookIsUpdatedSuccessfully')}!`
       } else {
+        successfulMessage = `${t('bookIsSuccessfullyCreated!')}!`
 
         await bookApi.createBook(bookData);
       }
@@ -135,9 +140,10 @@ export default function AddBookScreen({ navigation, route }) {
 
       setImageUri(null)
       setImageUrl(null)
+      toast.success(successfulMessage)
       reset()
-    } catch (error) {
-      Alert.alert(error)
+    } catch (err) {
+      toast.error(err.message)
     } finally {
       setLoading(false)
     }
@@ -166,9 +172,10 @@ export default function AddBookScreen({ navigation, route }) {
 
 
   return (
-    <View style={[styles.screen, { paddingBottom: 60,  backgroundColor: colors.background }]}>
+    <View style={[styles.screen, { paddingBottom: 60, backgroundColor: colors.background }]}>
       <KeyboardAvoidingView behavior='padding'>
         <Header screenName={inputPath === 'Edit' ? `${t('editBook')}` : `${t('addBook')}`} />
+
         {loading
           ? <ActivityItem />
           :
@@ -211,7 +218,7 @@ export default function AddBookScreen({ navigation, route }) {
               </View>
 
 
-              <Text style={[styles.label, {color: colors.text}]}>{t('title')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('title')}</Text>
               <InputController
                 ref={titleInputRef}
                 name='title'
@@ -236,7 +243,7 @@ export default function AddBookScreen({ navigation, route }) {
               }
 
 
-              <Text style={[styles.label, {color: colors.text}]}>{t('author')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('author')}</Text>
               <InputController
                 ref={authorInputRef}
                 name='author'
@@ -261,7 +268,7 @@ export default function AddBookScreen({ navigation, route }) {
               }
 
 
-              <Text style={[styles.label, {color: colors.text}]}>{t('description')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('description')}</Text>
               <InputController
                 ref={descriptionInputRef}
                 control={control}
@@ -286,7 +293,7 @@ export default function AddBookScreen({ navigation, route }) {
               }
 
               <View>
-                <Text style={[styles.label, {color: colors.text}]}>{t('genre')}</Text>
+                <Text style={[styles.label, { color: colors.text }]}>{t('genre')}</Text>
                 <Controller
                   control={control}
                   name='genre'
@@ -326,7 +333,7 @@ export default function AddBookScreen({ navigation, route }) {
               </View>
 
 
-              <Text style={[styles.label, {color: colors.text}]}>{t('readingStatus')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('readingStatus')}</Text>
 
               <Controller
                 control={control}
@@ -425,13 +432,14 @@ const styles = StyleSheet.create({
   },
   imageWrapper: {
     width: '100%',
-    height: '100%', 
-    borderWidth: 1, 
+    height: '100%',
+    borderWidth: 1,
+    borderRadius: 13
   },
   profileImage: {
     width: '100%',
     height: '100%',
-     borderRadius: 13,
+    borderRadius: 13,
   },
   cameraButton: {
     position: 'absolute',

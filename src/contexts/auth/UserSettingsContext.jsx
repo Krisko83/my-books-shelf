@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { UserSettingsContext } from "./UserSettingsContext.js";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import i18n from "../../localization/i18n.js";
-import { Alert } from "react-native";
+import i18n from "../../localization/i18n.js"; 
 import { darkColors, lightColors } from "../../../theme.js";
- 
+import { toast } from "react-native-toastify-expo";
+
 
 export default function UserSettingsProvider({ children }) {
     const [settings, setSettings] = useState({
@@ -31,8 +31,7 @@ export default function UserSettingsProvider({ children }) {
                     setSettings(data)
                 }
             } catch (err) {
-
-                Alert.alert(err.message)
+                toast.error(err.message)
             }
         }
 
@@ -59,7 +58,7 @@ export default function UserSettingsProvider({ children }) {
 
             setSettings(userSettings)
         } catch (err) {
-            Alert.alert(err.message)
+            toast.error(err.message)
         }
     }
 

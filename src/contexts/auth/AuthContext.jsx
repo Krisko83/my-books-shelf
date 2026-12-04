@@ -1,6 +1,7 @@
 import { AuthContext } from "./AuthContext.js";
 import useSecureAuth from "../../hooks/useSecureState.js";
 import { authApi } from "../../api/index.js";
+import { toast } from "react-native-toastify-expo";
 
 export default function AuthProvider({ children }) {
     const [user, saveUser, removeUser] = useSecureAuth('auth', null)
@@ -18,7 +19,7 @@ export default function AuthProvider({ children }) {
             await authApi.logout();
 
         } catch (err) {
-            Alert.alert(err.message)
+           toast.error(err.message)
         } finally {
             await removeUser();
         }

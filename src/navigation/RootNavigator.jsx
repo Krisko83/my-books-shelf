@@ -10,19 +10,17 @@ export default function RootNavigator() {
 
     return (
         <>
-            <NavigationContainer>
-                <ToastProvider>
+            <ToastProvider>
+                <NavigationContainer>
 
                     {isAuthenticated
-                        ?
-                        <MainNavigator />
-                        :
-                        <AuthNavigator />
+                        ? <MainNavigator />
+                        : <AuthNavigator />
                     }
-                    
-                </ToastProvider>
-            </NavigationContainer>
+
+                </NavigationContainer>
+            </ToastProvider>
         </>
     )
 
-}
+}   

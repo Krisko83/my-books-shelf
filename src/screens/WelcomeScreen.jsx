@@ -16,7 +16,7 @@ export default function WelcomeScreen({ navigation }) {
 
   return (
     <>
-      <StatusBar barStyle='dark-content' />
+      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         {isDarkMode ?
           <Image source={require('../assets/dark.png')} style={styles.image} />

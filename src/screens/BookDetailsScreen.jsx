@@ -1,10 +1,9 @@
-import { View, Text, ScrollView, StyleSheet, Image, RefreshControl, Alert, Pressable, TouchableOpacity } from 'react-native';
-import { Link, useFocusEffect } from '@react-navigation/native';
-import { use, useCallback, useEffect, useState } from 'react';
+import { View, Text, ScrollView, StyleSheet, RefreshControl, Pressable, TouchableOpacity } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
+import { use, useCallback, useState } from 'react';
 import { bookApi } from '../api';
 import convertDate from '../utils/convertDate.js';
 import ActivityItem from '../components/ActivityItem.jsx';
-import * as Haptics from 'expo-haptics';
 import Header from '../components/Header.jsx';
 import { AuthContext } from '../contexts/auth/AuthContext.js';
 import { useTranslation } from 'react-i18next';
@@ -13,11 +12,12 @@ import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 import { GestureDetector, usePinchGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import useMapping from '../hooks/useGenre.js';
+import useDeleteEdit from '../hooks/useDeleteEdit.js';
+import { toast } from 'react-native-toastify-expo';
 
-export default function BookDetailsScreen({ navigation, route }) {
+export default function BookDetailsScreen({ route }) {
   const [book, setBook] = useState({})
   const [refreshing, setRefreshing] = useState(false);
-  const [loading, setLoading] = useState(false);
   const bookId = route.params.bookId;
   const { user } = use(AuthContext);
   const { t } = useTranslation();
@@ -26,7 +26,7 @@ export default function BookDetailsScreen({ navigation, route }) {
   const isOwner = book.user_id === user.id;
   const scale = useSharedValue(1)
   const { genreMap, statusMap } = useMapping()
-
+  const { deleteHandler, editHandler, loading, setLoading } = useDeleteEdit({ bookId })
 
   useFocusEffect(
     useCallback(() => {
@@ -42,7 +42,7 @@ export default function BookDetailsScreen({ navigation, route }) {
 
           setBook(result[0])
         } catch (err) {
-          Alert.alert(err)
+          toast.error(err.message)
         } finally {
           setLoading(false)
         }
@@ -67,53 +67,11 @@ export default function BookDetailsScreen({ navigation, route }) {
 
       setBook(result[0])
     } catch (err) {
-      Alert.alert(err)
+      toast.error(err.message)
     } finally {
       setRefreshing(false)
     }
 
-  }
-
-  const deleteHandler = async (bookId) => {
-    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
-
-    Alert.alert(
-      `${t('confirmation')}`,
-      `${t('areYouSureYouWantToDeleteThisBook')}?`,
-      [
-        {
-          text: `${t('cancel')}`,
-          style: 'cancel',
-          onPress: async () => {
-            await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
-          }
-        },
-        {
-          text: `${t('yes')}`,
-          style: 'destructive',
-          onPress: async () => {
-            await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
-            try {
-              setLoading(true);
-
-              await bookApi.deleteBook(bookId)
-
-              navigation.goBack()
-            } catch (err) {
-              Alert.alert(err.message)
-            } finally {
-              setLoading(false)
-            }
-          },
-        },
-      ]
-    );
-
-  };
-
-  const editHandler = async () => {
-    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
-    navigation.navigate('AddEdit', { bookId, inputPath: 'Edit' })
   }
 
   const addToFavoriteHandler = async () => {
@@ -124,7 +82,7 @@ export default function BookDetailsScreen({ navigation, route }) {
       setFavorite(true)
 
     } catch (err) {
-      Alert.alert(err.message)
+      toast.error(err.message)
     }
   }
 
@@ -134,7 +92,7 @@ export default function BookDetailsScreen({ navigation, route }) {
       await bookApi.removeFromFavorite(user.id, bookId)
       setFavorite(false)
     } catch (err) {
-      Alert.alert(err)
+      toast.error(err.message)
     }
 
   }
