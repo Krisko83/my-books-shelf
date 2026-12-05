@@ -1,4 +1,4 @@
-import { View, Text, TextInput, ScrollView, StyleSheet, KeyboardAvoidingView, Pressable, Keyboard, TouchableOpacity, RefreshControl } from 'react-native';
+import { View, Text, TextInput, ScrollView, StyleSheet, KeyboardAvoidingView, Pressable, Keyboard, TouchableOpacity, RefreshControl, Image } from 'react-native';
 import { Controller, useForm } from 'react-hook-form';
 import { useRef, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -125,7 +125,11 @@ export default function LoginScreen({ navigation, route }) {
             >
 
               <View style={styles.titleCtn}>
-                <Text style={[styles.bookIcon, { color: colors.primary }]}>&#128214;</Text>
+
+                <View style={styles.bookIcon}>
+                  <Image source={require('../../assets/logo.png')} style={styles.image} />
+                </View>
+                
                 <Text style={[styles.title, { color: colors.text }]}>My BookShelf</Text>
               </View>
 
@@ -330,6 +334,11 @@ const styles = StyleSheet.create({
     fontSize: 20
   },
   bookIcon: {
-    fontSize: 80,
+    width: 120,
+    height: 120
+  },
+  image: {
+    width: "100%",
+    height: '100%'
   }
 });

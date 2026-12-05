@@ -2,7 +2,7 @@
   "expo": {
     "name": "My BookShelf",
     "slug": "my-books-shelf",
-    "version": "1.0.5",
+    "version": "1.0.7",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -11,7 +11,7 @@
       "adaptiveIcon": {
         "softwareKeyboardLayoutMode": "resize",
         "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/icon.png",
+        "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
@@ -24,7 +24,7 @@
       "package": "com.krisko83.mybooksshelf"
     },
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/splash-icon-dark.png",
       "resizeMode": "contain",
       "backgroundColor": "#F5F0E8"
     },

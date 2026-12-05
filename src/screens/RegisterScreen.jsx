@@ -1,4 +1,4 @@
-import { View, Text, TextInput, ScrollView, StyleSheet, KeyboardAvoidingView, Pressable, Keyboard, TouchableOpacity, RefreshControl } from 'react-native';
+import { View, Text, TextInput, ScrollView, StyleSheet, KeyboardAvoidingView, Pressable, Keyboard, TouchableOpacity, RefreshControl, Image } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import { useState, useRef } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -120,7 +120,7 @@ export default function RegisterScreen({ navigation, route }) {
       <Header screenName={t('register')} />
 
       {loading ?
-        <ActivityItem action={`${('creatingAccount')}...`} />
+        <ActivityItem action={`${t('creatingAccount')}...`} />
         :
 
         <View style={[styles.screen, { backgroundColor: colors.background }]}>
@@ -134,7 +134,11 @@ export default function RegisterScreen({ navigation, route }) {
             >
 
               <View style={styles.titleCtn}>
-                <Text style={[styles.bookIcon, { color: colors.primary }]}>&#128214;</Text>
+
+                <View style={styles.bookIcon}>
+                  <Image source={require('../../assets/logo.png')} style={styles.image} />
+                </View>
+                 
                 <Text style={[styles.title, { color: colors.text }]}>My BookShelf</Text>
               </View>
 
@@ -355,9 +359,6 @@ export const styles = StyleSheet.create({
     fontSize: 23,
     fontWeight: '900'
   },
-  bookIcon: {
-    fontSize: 80,
-  },
   link: {
     fontWeight: '700'
   },
@@ -372,4 +373,12 @@ export const styles = StyleSheet.create({
     marginTop: 28,
     fontSize: 13
   },
+  bookIcon: {
+    width: 120,
+    height: 120
+  },
+  image: {
+    width: "100%",
+    height: '100%'
+  }
 });

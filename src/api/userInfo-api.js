@@ -5,8 +5,6 @@ export async function getUserInfo(userId) {
 
     try {
         const response = await api.get(`/users?user_id=eq.${userId}`);
-
-
         return response.data;
 
     } catch (err) {

@@ -17,14 +17,16 @@ export default function WelcomeBanner() {
                 resizeMode="cover"
             />
 
-
             <View style={{ backgroundColor: colors.background }} />
-
 
             <View style={styles.content}>
 
                 <View style={styles.header}>
-                    <Text style={[styles.logo, { color: colors.primary }]}>&#128214;</Text>
+
+                    <View style={styles.bookIcon}>
+                        <Image source={require('../../assets/logo.png')} style={styles.image} />
+                    </View>
+
                     <Text style={styles.appName}>My BookShelf</Text>
                 </View>
 
@@ -49,7 +51,8 @@ const styles = StyleSheet.create({
         fontSize: 80
     },
     container: {
-        height: 350,
+        flexGrow: 1,
+        maxHeight: 365,
         borderRadius: 18,
         overflow: 'hidden',
         marginBottom: 25,
@@ -91,4 +94,12 @@ const styles = StyleSheet.create({
         maxWidth: '100%',
         fontWeight: '700'
     },
+    bookIcon: {
+        width: 90,
+        height: 90
+    },
+    image: {
+        width: "100%",
+        height: '100%'
+    }
 });

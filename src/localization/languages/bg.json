@@ -128,8 +128,8 @@
     "yourLibraryIsEmpty": "Вашата библиотека е празна",
     "noBooksFound": "Не са намерени книги",
     "bookIsUpdatedSuccessfully": "Книгата е актуализирана успешно",
-    "bookIsSuccessfullyCreated": "Книгата е довавена успешно",
+    "bookIsSuccessfullyCreated": "Книгата е добавена успешно",
     "invalidEmailOrPassword": "Невалидни имейл или парола",
     "User already registered": "Този потребител вече е регистриран",
-     "theBookWasDeletedSuccesfully": "Книгата беше изтрита успешно"
+    "theBookWasDeletedSuccesfully": "Книгата беше изтрита успешно"
 }

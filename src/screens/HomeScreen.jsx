@@ -1,7 +1,7 @@
 import { View, Text, ScrollView, StyleSheet, RefreshControl, FlatList, Pressable, TouchableOpacity } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useState } from 'react';
-import { useTranslation } from 'react-i18next'; 
+import { useTranslation } from 'react-i18next';
 import { toast } from 'react-native-toastify-expo';
 import * as Haptics from 'expo-haptics';
 
@@ -93,18 +93,18 @@ export default function HomeScreen({ navigation }) {
 
 
           <ScrollView
-            contentContainerStyle={{ padding: 20, paddingHorizontal: 10, paddingBottom: 50 }}
+            contentContainerStyle={styles.view}
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
           >
             <HomeBanner />
 
 
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 13, marginTop: 15 }}>
-              <Text style={{ color: colors.text, fontSize: 19, fontWeight: '800' }}>{t('myLibrary')}</Text>
+            <View style={styles.seeAllCtn}>
+              <Text style={[styles.libraryText, { color: colors.text }]}>{t('myLibrary')}</Text>
 
               {books.length > 3 &&
                 <Pressable onPress={seeAllHandler} >
-                  <Text style={{ color: colors.primary, fontSize: 12, fontWeight: '700' }}>{t('seeAll')}</Text>
+                  <Text style={[styles.seeAllBtn, { color: colors.primary }]}>{t('seeAll')}</Text>
                 </Pressable>
               }
 
@@ -118,7 +118,7 @@ export default function HomeScreen({ navigation }) {
                   data={books.slice(0, 3)}
                   keyExtractor={item => item.id}
                   horizontal
-                  contentContainerStyle={{ gap: 10, paddingHorizontal: 10 }}
+                  contentContainerStyle={styles.bookList}
                   renderItem={({ item }) => (
                     <View key={item.id} style={[styles.cart, { backgroundColor: colors.surface }]}>
                       <Pressable onPress={() => pressHandler(item.id)} >
@@ -131,10 +131,10 @@ export default function HomeScreen({ navigation }) {
               </View>
               :
               <ScrollView
-                contentContainerStyle={{ height: 300, justifyContent: 'center', alignItems: 'center' }}
+                contentContainerStyle={styles.noContent}
                 refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
               >
-                <Text style={{ color: colors.text, fontSize: 20 }}>{t('yourLibraryIsEmpty')}!</Text>
+                <Text style={[styles.noContentText, { color: colors.text }]}>{t('yourLibraryIsEmpty')}!</Text>
               </ScrollView>
             }
             <View>
@@ -170,6 +170,7 @@ const styles = StyleSheet.create({
   },
   screen: {
     flex: 1,
+    paddingTop: 5
   },
   button: {
     minHeight: 52,
@@ -182,4 +183,37 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '700'
   },
+  view: {
+    padding: 20,
+    paddingHorizontal: 10,
+    paddingBottom: 50
+  },
+  libraryText: {
+    fontSize: 19,
+    fontWeight: '800'
+  },
+  seeAllBtn: {
+    fontSize: 12,
+    fontWeight: '700'
+  },
+  seeAllCtn: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 13,
+    marginTop: 15
+  },
+  bookList: {
+    gap: 10,
+    paddingHorizontal: 10
+  },
+  noContent: {
+    height: 300,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  noContentText: {
+    fontSize: 20
+  }
+
 })

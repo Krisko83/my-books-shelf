@@ -1,13 +1,13 @@
 import { View, Text, ScrollView, StyleSheet, RefreshControl, Pressable, TouchableOpacity } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from "@expo/vector-icons";
 import { GestureDetector, usePinchGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { toast } from 'react-native-toastify-expo';
 
-import { bookApi } from '../api';
+import { bookApi, userApi } from '../api';
 import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
 import useMapping from '../hooks/useGenre.js';
@@ -21,15 +21,15 @@ export default function BookDetailsScreen({ route }) {
   const [book, setBook] = useState({})
   const [refreshing, setRefreshing] = useState(false);
   const [favorite, setFavorite] = useState(false);
+  const [ownerUsername, setOwnerUsername] = useState('')
+  const [isOwner, setIsOwner] = useState(false)
   const { user } = useAuthContext()
   const { t } = useTranslation();
   const { colors } = useUserSettingsContext()
   const { genreMap, statusMap } = useMapping()
   const { deleteHandler, editHandler, loading, setLoading } = useDeleteEdit()
-  const isOwner = book.user_id === user.id;
-  const scale = useSharedValue(1)
   const bookId = route.params.bookId;
-
+  const scale = useSharedValue(1)
 
   useFocusEffect(
     useCallback(() => {
@@ -39,12 +39,21 @@ export default function BookDetailsScreen({ route }) {
         try {
           const result = await bookApi.getBookById(bookId)
 
+          if (result[0].user_id !== user.id) {
+            const ownerData = await userApi.getUserInfo(result[0].user_id);
+            setOwnerUsername(ownerData[0].username || 'Unknown user');
+          } else {
+            setIsOwner(true)
+          }
+
           const favorites = await bookApi.getFavorites(user.id);
           const favBook = !!favorites.find(book => book.book_id === bookId && book.user_id === user.id)
           setFavorite(favBook)
 
           setBook(result[0])
         } catch (err) {
+          console.log('err');
+
           toast.error(err.message)
         } finally {
           setLoading(false)
@@ -54,6 +63,7 @@ export default function BookDetailsScreen({ route }) {
       getBookDetails();
     }, [])
   )
+
 
   const ratingStars = '★'.repeat(book?.rating);
 
@@ -126,7 +136,7 @@ export default function BookDetailsScreen({ route }) {
         >
 
 
-          <View style={{ alignItems: 'center' }}>
+          <View>
 
 
             <View style={[styles.imgContainer, { backgroundColor: colors.gold }]}>
@@ -151,11 +161,12 @@ export default function BookDetailsScreen({ route }) {
               </GestureDetector>
             </View>
 
+
             <Text selectable style={[styles.title, { color: colors.text }]}>{book.title}</Text>
 
-            <Text selectable style={[styles.authorCtn, { color: colors.text }]}>{t('author')}:      <Text style={[styles.author, { color: colors.muted }]}>{book.author}</Text></Text>
+            <Text selectable style={[styles.authorCtn, { color: colors.text }]}>{t('author')}:   <Text style={[styles.author, { color: colors.muted }]}>{book.author}</Text></Text>
 
-            <Text style={[styles.starCtn, { color: colors.text }]}>{t('rating')}:      <Text style={[styles.stars, { color: colors.gold }]}>{ratingStars}</Text></Text>
+            <Text style={[styles.starCtn, { color: colors.text }]}>{t('rating')}:   <Text style={[styles.stars, { color: colors.gold }]}>{ratingStars}</Text></Text>
 
 
             <View style={[styles.statusContainer, { backgroundColor: colors.green }]}>
@@ -179,9 +190,16 @@ export default function BookDetailsScreen({ route }) {
               <Text selectable style={[styles.dateText, { color: colors.muted }]}>{convertDate(book.created_at)}</Text>
             </View>
 
+            {!isOwner &&
+              <View style={styles.dateContainer}>
+                <Text style={[styles.date, { color: colors.text }]}>Added by:</Text>
+                <Text selectable style={[styles.dateText, { color: colors.muted }]}>{ownerUsername}</Text>
+              </View>
+            }
+
           </View>
 
-          <View style={{ flexDirection: 'row', gap: 10, marginTop: 22 }}>
+          <View style={styles.btnContainer}>
 
             {isOwner &&
               <>
@@ -258,7 +276,8 @@ const styles = StyleSheet.create({
     fontWeight: '900',
     marginTop: 22,
     marginBottom: 20,
-    justifyContent: 'center'
+    width: '100%',
+    textAlign: 'center'
   },
   author: {
     marginTop: 5,
@@ -323,6 +342,11 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     paddingLeft: 10,
     alignSelf: 'flex-start'
+  },
+  btnContainer: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 22
   }
 
 });
