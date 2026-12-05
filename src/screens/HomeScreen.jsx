@@ -1,16 +1,17 @@
 import { View, Text, ScrollView, StyleSheet, RefreshControl, FlatList, Pressable, TouchableOpacity } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { use, useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import { toast } from 'react-native-toastify-expo';
+import * as Haptics from 'expo-haptics';
+
+import { useAuthContext } from '../contexts/auth/AuthContext.js';
 import { bookApi, userApi } from '../api';
+import HomeBanner from '../components/HomeBanner.jsx';
 import BookItem from '../components/BookItem.jsx';
 import ActivityItem from '../components/ActivityItem.jsx';
 import Header from '../components/Header.jsx';
-import { useAuthContext } from '../contexts/auth/AuthContext.js';
-import * as Haptics from 'expo-haptics';
-import { useTranslation } from 'react-i18next';
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
-import HomeBanner from '../components/HomeBanner.jsx';
-import { toast } from 'react-native-toastify-expo';
 
 
 export default function HomeScreen({ navigation }) {

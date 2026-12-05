@@ -5,7 +5,6 @@ const Stack = createStackNavigator();
 
 export default function AddEditNavigator() {
  
-
     return (
         <Stack.Navigator>
             <Stack.Screen name='Add' component={AddBookScreen} options={{headerShown: false}}/>

@@ -1,17 +1,19 @@
 import { useFocusEffect } from "@react-navigation/native";
-import {  FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { use, useCallback, useState } from "react";
-import { bookApi } from "../api/index.js";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { toast } from "react-native-toastify-expo";
+import * as Haptics from 'expo-haptics';
+
 import { AuthContext } from "../contexts/auth/AuthContext.js";
 import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
-import { toast } from "react-native-toastify-expo";
+import { bookApi } from "../api/index.js";
 import RadioButton from "../components/RadioButton.jsx";
 import ActivityItem from "../components/ActivityItem.jsx";
 import Header from "../components/Header.jsx";
 import BookItem from "../components/BookItem.jsx";
-import * as Haptics from 'expo-haptics';
+
 
 export default function OtherUserBookScreen({ navigation, route }) {
     const { getValues, control, reset, setValue, handleSubmit } = useForm({
@@ -129,7 +131,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
             {loading ?
                 <ActivityItem />
                 :
-                <View style={{ height: '100%', paddingBottom: 150, backgroundColor: colors.background }} >
+                <View style={[styles.screen, { backgroundColor: colors.background }]} >
 
                     <View style={{ paddingHorizontal: 15 }} >
                         <Controller
@@ -148,14 +150,14 @@ export default function OtherUserBookScreen({ navigation, route }) {
                         />
 
 
-                        <Text style={{ marginBottom: 10, fontSize: 12, color: colors.text }} >{t('sortBy')}:</Text>
+                        <Text style={[styles.sort, { color: colors.text }]} >{t('sortBy')}:</Text>
                         <Controller
                             control={control}
                             name='sort'
                             render={({ field: { onChange, value } }) => (
-                                <View style={{ flexDirection: 'row', gap: 5, marginBottom: 10 }}>
+                                <View style={styles.radioBtnsCnt}>
 
-                                    <Pressable onPress={swithOrder} style={{ width: 30, backgroundColor: colors.primary, borderRadius: 5, justifyContent: 'center', alignItems: 'center' }}>
+                                    <Pressable onPress={swithOrder} style={[styles.orderBtn, { backgroundColor: colors.primary }]}>
                                         <Text style={{ fontSize: 20, color: colors.surface }}>{order === 'desc' ? '↓' : '↑'}</Text>
                                     </Pressable>
 
@@ -213,7 +215,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
 
                                 < View style={[styles.container, { backgroundColor: colors.surface }]}>
 
-                                    <Pressable onPress={() => pressHandler(item.id)} screen='Details' >
+                                    <Pressable onPress={() => pressHandler(item.id)} >
                                         <BookItem {...item} inputPath='myBooks' />
                                     </Pressable>
 
@@ -223,10 +225,10 @@ export default function OtherUserBookScreen({ navigation, route }) {
 
                         :
                         <ScrollView
-                            contentContainerStyle={{ height: 300, justifyContent: 'center', alignItems: 'center' }}
+                            contentContainerStyle={styles.noContentCtn}
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                         >
-                            <Text style={{ fontSize: 20, color: colors.text }}>{isSearched ? `${t('noResultsFound')}!` : `${t('noBooksFound')}`}</Text>
+                            <Text style={[styles.noContentText, { color: colors.text }]}>{isSearched ? `${t('noResultsFound')}!` : `${t('noBooksFound')}`}</Text>
                         </ScrollView>
                     }
 
@@ -238,6 +240,10 @@ export default function OtherUserBookScreen({ navigation, route }) {
 }
 
 const styles = StyleSheet.create({
+    screen: {
+        height: '100%',
+        paddingBottom: 150
+    },
     container: {
         marginHorizontal: 'auto',
         marginTop: 15,
@@ -255,4 +261,26 @@ const styles = StyleSheet.create({
         marginTop: 18,
         marginBottom: 15,
     },
+    noContentCtn: {
+        height: 300,
+         justifyContent: 'center',
+         alignItems: 'center' },
+    noContentText: {
+        fontSize: 20
+    },
+    sort: {
+        marginBottom: 10,
+        fontSize: 12
+    },
+    radioBtnsCnt: {
+        flexDirection: 'row',
+        gap: 5,
+        marginBottom: 10
+    },
+    orderBtn: {
+        width: 30,
+        borderRadius: 5,
+        justifyContent: 'center',
+        alignItems: 'center'
+    }
 })

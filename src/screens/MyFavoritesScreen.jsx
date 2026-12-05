@@ -1,14 +1,16 @@
 import { useFocusEffect } from "@react-navigation/native";
 import { use, useCallback, useState } from "react";
+import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
+import * as Haptics from 'expo-haptics';
+
 import { bookApi } from "../api/index.js";
 import { useAuthContext } from "../contexts/auth/AuthContext.js";
-import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useTranslation } from "react-i18next"; 
+import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
 import BookItem from "../components/BookItem.jsx";
-import * as Haptics from 'expo-haptics';
 import Header from "../components/Header.jsx";
 import ActivityItem from "../components/ActivityItem.jsx";
-import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
+
 
 export default function MyFavoritesScreen({ navigation }) {
     const [books, setBooks] = useState([]);
@@ -80,7 +82,7 @@ export default function MyFavoritesScreen({ navigation }) {
                 <ActivityItem />
                 :
 
-                <View style={{ height: '100%', paddingBottom: 180, backgroundColor: colors.background }} >
+                <View style={[styles.screen, { backgroundColor: colors.background }]} >
 
                     {books.length > 0
                         ?
@@ -88,7 +90,6 @@ export default function MyFavoritesScreen({ navigation }) {
                             data={books}
                             keyExtractor={(item) => item.id}
                             numColumns={1}
-                            // contentContainerStyle={{ paddingBottom: 15 }}
                             vertical
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                             renderItem={({ item }) => (
@@ -105,10 +106,10 @@ export default function MyFavoritesScreen({ navigation }) {
 
                         :
                         <ScrollView
-                            contentContainerStyle={{ height: 300, justifyContent: 'center', alignItems: 'center' }}
+                            contentContainerStyle={styles.noContent}
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                         >
-                            <Text style={{ color: colors.text, fontSize: 20 }}>{t('yourFavoriteListIsEmpty')}!</Text>
+                            <Text style={[styles.noContentText, { color: colors.text }]}>{t('yourFavoriteListIsEmpty')}!</Text>
                         </ScrollView>
                     }
 
@@ -123,12 +124,25 @@ export default function MyFavoritesScreen({ navigation }) {
 
 
 const styles = StyleSheet.create({
+    screen: {
+        height: '100%',
+        paddingBottom: 200
+    },
     container: {
         marginHorizontal: 'auto',
         marginTop: 15,
         marginBottom: 10,
         textAlign: 'center',
         elevation: 15,
-        width: '85%'
+        width: '85%',
+        borderRadius: 13
     },
+    noContent: {
+        height: 300,
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+    noContentText: {
+        fontSize: 20
+    }
 })

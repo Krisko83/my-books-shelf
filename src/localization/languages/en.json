@@ -128,5 +128,8 @@
   "successfullogin": "Successful login",
   "noBooksFound": "No Books Found",
   "bookIsUpdatedSuccessfully": "Book is updated succcessfully",
-  "bookIsSuccessfullyCreated": "Book is Successfully created"
+  "bookIsSuccessfullyCreated": "Book is Successfully created",
+  "invalidEmailOrPassword": "Invalid Email or Password",
+  "User already registered": "User already registered",
+  "theBookWasDeletedSuccesfully": "The book was deleted succesfully"
 }

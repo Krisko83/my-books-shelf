@@ -7,7 +7,7 @@ export function getErrorMessage(error, fallback = 'Something went wrong. Please 
         return error;
     }
 
-    // Server responded with an error status (4xx / 5xx)
+ 
     const data = error.response?.data;
 
     if (data) {
@@ -25,8 +25,7 @@ export function getErrorMessage(error, fallback = 'Something went wrong. Please 
             return String(message);
         }
     }
-
-    // Request was sent but no response came back (network / timeout)
+ 
     if (error.request && !error.response) {
         return 'Network error. Please check your connection.';
     }

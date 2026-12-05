@@ -2,6 +2,7 @@ import { StyleSheet, Text, TouchableOpacity } from "react-native";
 import { use } from "react";
 import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
 
+
 export default function ProfileButton({
     icon,
     name,

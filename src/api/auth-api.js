@@ -11,11 +11,12 @@ export async function register(userData) {
         return response.data;
 
     } catch (err) {
-        throw new Error(getErrorMessage(err))
+        throw (err)
     }
 }
 
 export async function login(userData) {
+
 
     try {
         const response = await authenticationApi.post('/token?grant_type=password', userData);
@@ -23,17 +24,17 @@ export async function login(userData) {
         return response.data;
 
     } catch (err) {
-        throw new Error(getErrorMessage(err))
+        throw (err)
     }
 }
 
 export async function logout() {
- 
+
     try {
         await authenticationApi.post('logout')
 
     } catch (error) {
- 
+
         throw new Error(getErrorMessage(err))
     }
 }

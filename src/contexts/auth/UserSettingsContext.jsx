@@ -1,20 +1,19 @@
 import { useEffect, useState } from "react";
 import { UserSettingsContext } from "./UserSettingsContext.js";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import i18n from "../../localization/i18n.js"; 
 import { darkColors, lightColors } from "../../../theme.js";
 import { toast } from "react-native-toastify-expo";
+
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import i18n from "../../localization/i18n.js";
 
 
 export default function UserSettingsProvider({ children }) {
     const [settings, setSettings] = useState({
         language: 'en',
         darkMode: false,
-        notifications: false
     })
 
     const [isDarkMode, setIsDarkMode] = useState(false);
-
 
     useEffect(() => {
         const loadSettings = async () => {

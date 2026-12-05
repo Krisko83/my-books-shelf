@@ -1,16 +1,19 @@
-import { View, Text, TextInput, ScrollView, StyleSheet, KeyboardAvoidingView, Pressable, Keyboard, TouchableOpacity } from 'react-native';
+import { View, Text, TextInput, ScrollView, StyleSheet, KeyboardAvoidingView, Pressable, Keyboard, TouchableOpacity, RefreshControl } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import { useState, useRef, use } from 'react';
-import EyeIcon from '../components/EyeIcon.jsx';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
+import { toast } from 'react-native-toastify-expo';
+import * as Haptics from 'expo-haptics';
+
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import { getErrorMessage } from '../utils/error.utils.js';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
 import { authApi, userApi } from '../api/index.js';
-import ActivityItem from '../components/ActivityItem.jsx';
-import * as Haptics from 'expo-haptics';
 import Header from '../components/Header.jsx';
-import { useTranslation } from 'react-i18next';
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
-import { toast } from 'react-native-toastify-expo';
+import EyeIcon from '../components/EyeIcon.jsx';
+import ActivityItem from '../components/ActivityItem.jsx';
+
 
 export default function RegisterScreen({ navigation, route }) {
   const { control, reset, handleSubmit, getValues, formState: { errors, isSubmitting } } = useForm({
@@ -25,6 +28,8 @@ export default function RegisterScreen({ navigation, route }) {
 
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [loading, setLoading] = useState(false)
+  const [refreshing, setRefreshing] = useState(false)
+
   const { register } = useAuthContext()
   const insets = useSafeAreaInsets();
   const scrollViewRef = useRef(null);
@@ -58,7 +63,13 @@ export default function RegisterScreen({ navigation, route }) {
       toast.success(`${t('successfulRegistration')}!`)
       reset();
     } catch (err) {
-      toast.error(err.message)
+
+      if (err.status === 422) {
+        toast.error(`${t(getErrorMessage(err))}`)
+      } else {
+        toast.error(getErrorMessage(err))
+      }
+
     } finally {
       setLoading(false)
     }
@@ -97,6 +108,12 @@ export default function RegisterScreen({ navigation, route }) {
     );
   };
 
+    const refreshHandler = () => {
+    setRefreshing(true)
+    reset();
+    setRefreshing(false)
+  }
+
 
   return (
     <>
@@ -112,11 +129,13 @@ export default function RegisterScreen({ navigation, route }) {
             <ScrollView
               contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 65, backgroundColor: colors.background }]}
               keyboardShouldPersistTaps="handled"
-              ref={scrollViewRef}>
+              ref={scrollViewRef}
+              refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler}/>}
+              >
 
-              <View style={{ alignItems: 'center', marginBottom: 34 }}>
-                <Text style={{ fontSize: 80, color: colors.primary }}>&#128214;</Text>
-                <Text style={{ fontSize: 23, fontWeight: '900', color: colors.text }}>My BookShelf</Text>
+              <View style={styles.titleCtn}>
+                <Text style={[styles.bookIcon, { color: colors.primary }]}>&#128214;</Text>
+                <Text style={[styles.title, { color: colors.text }]}>My BookShelf</Text>
               </View>
 
               <Text style={[styles.heading, { color: colors.text }]}>{t('createAccount')}</Text>
@@ -255,10 +274,10 @@ export default function RegisterScreen({ navigation, route }) {
                   <Text style={[styles.buttonText, { color: colors.buttonText }]}>{isSubmitting ? `${t('creatingAccount')}...` : `${t('createAccount')}`}</Text>
                 </TouchableOpacity>
 
-                <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: 3 }}>
-                  <Text style={{ textAlign: 'center', color: colors.muted, marginTop: 28, fontSize: 13 }}>{`${t('youHaveAnAccount')}?`}</Text>
+                <View style={styles.linkCtn}>
+                  <Text style={[styles.linkText, { color: colors.muted }]}>{`${t('youHaveAnAccount')}?`}</Text>
                   <Pressable onPress={() => goToLoginHandler()}>
-                    <Text style={{ color: colors.primary, fontWeight: '700' }}>{t('login')}</Text>
+                    <Text style={[styles.link, { color: colors.primary }]}> {t('login')}</Text>
                   </Pressable>
                 </View>
 
@@ -327,5 +346,30 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     right: 15,
     paddingBottom: 14,
+  },
+  titleCtn: {
+    alignItems: 'center',
+    marginBottom: 34
+  },
+  title: {
+    fontSize: 23,
+    fontWeight: '900'
+  },
+  bookIcon: {
+    fontSize: 80,
+  },
+  link: {
+    fontWeight: '700'
+  },
+  linkCtn: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'flex-end',
+    gap: 3
+  },
+  linkText: {
+    textAlign: 'center',
+    marginTop: 28,
+    fontSize: 13
   },
 });

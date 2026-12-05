@@ -2,6 +2,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
 import { use } from "react";
 
+
 export default function ActivityItem({
     action = 'Loading...'
 }) {

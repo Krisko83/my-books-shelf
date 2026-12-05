@@ -1,21 +1,23 @@
 import { View, Text, ScrollView, StyleSheet, KeyboardAvoidingView, Image, RefreshControl, TouchableOpacity, Keyboard } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import { Picker } from '@react-native-picker/picker';
+import { use, useEffect, useRef, useState } from 'react';
+import { bookApi, userApi } from '../api';
+import { File } from 'expo-file-system';
+import { uuid } from 'expo'
+import { useTranslation } from 'react-i18next';
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import { toast } from 'react-native-toastify-expo';
+
+import * as Haptics from 'expo-haptics';
+import ActivityItem from '../components/ActivityItem.jsx';
+import useImageUrl from '../hooks/useImageUrl.js';
+import Header from '../components/Header.jsx';
+import useMapping from '../hooks/useGenre.js';
 import RadioButton from '../components/RadioButton.jsx';
 import InputController from '../components/InputController.jsx';
 import StarRating from '../components/StarRating.jsx';
-import { use, useEffect, useRef, useState } from 'react';
-import { bookApi, userApi } from '../api';
-import ActivityItem from '../components/ActivityItem.jsx';
-import useImageUrl from '../hooks/useImageUrl.js';
-import { File } from 'expo-file-system';
-import { uuid } from 'expo'
-import * as Haptics from 'expo-haptics';
-import Header from '../components/Header.jsx';
-import { useTranslation } from 'react-i18next';
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
-import useMapping from '../hooks/useGenre.js';
-import { toast } from 'react-native-toastify-expo';
+
 
 export default function AddBookScreen({ navigation, route }) {
   const { handleSubmit, control, setValues, reset, clearErrors, formState: { errors, isSubmitting } } = useForm({
@@ -44,6 +46,7 @@ export default function AddBookScreen({ navigation, route }) {
   const { colors } = use(UserSettingsContext);
   const { genreToBg } = useMapping()
 
+
   useEffect(() => {
     if (bookId) {
       setLoading(true)
@@ -56,6 +59,7 @@ export default function AddBookScreen({ navigation, route }) {
         .finally(() => setLoading(false))
     }
   }, [bookId]);
+
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('blur', () => {
@@ -172,7 +176,7 @@ export default function AddBookScreen({ navigation, route }) {
 
 
   return (
-    <View style={[styles.screen, { paddingBottom: 60, backgroundColor: colors.background }]}>
+    <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <KeyboardAvoidingView behavior='padding'>
         <Header screenName={inputPath === 'Edit' ? `${t('editBook')}` : `${t('addBook')}`} />
 
@@ -202,17 +206,18 @@ export default function AddBookScreen({ navigation, route }) {
                 }
 
               </View>
-              <View style={{ marginTop: 10, alignItems: 'center', paddingBottom: 15, flexDirection: 'row', gap: 10 }}>
+
+              <View style={styles.imageBtnsContainer}>
 
                 <TouchableOpacity activeOpacity={0.8} style={[styles.imagePickerBtn, { backgroundColor: colors.primary }]} onPress={takePhoto}>
                   <Text>📷</Text>
-                  <Text style={{ color: colors.buttonText, fontSize: 18 }} >{t('photo')}</Text>
+                  <Text style={[styles.imageBtn, { color: colors.buttonText }]} >{t('photo')}</Text>
                 </TouchableOpacity>
 
 
                 <TouchableOpacity activeOpacity={0.8} style={[styles.imagePickerBtn, { backgroundColor: colors.primary }]} onPress={pickImage}>
                   <Text>🖼️</Text>
-                  <Text style={{ color: colors.buttonText, fontSize: 18 }} >{t('gallery')}</Text>
+                  <Text style={[styles.imageBtn, { color: colors.buttonText }]} >{t('gallery')}</Text>
                 </TouchableOpacity>
 
               </View>
@@ -414,7 +419,8 @@ const styles = StyleSheet.create({
 
   screen: {
     flex: 1,
-    width: '100%'
+    width: '100%',
+    paddingBottom: 60,
   },
   content: {
     padding: 22,
@@ -429,6 +435,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 10
+  },
+  imageBtnsContainer: {
+    marginTop: 10,
+    alignItems: 'center',
+    paddingBottom: 15,
+    flexDirection: 'row',
+    gap: 10
+  },
+  imageBtn: {
+    fontSize: 18
   },
   imageWrapper: {
     width: '100%',

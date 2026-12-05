@@ -1,18 +1,20 @@
 import { useFocusEffect } from "@react-navigation/native";
-import { FlatList, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { use, useCallback, useState } from "react";
-import { bookApi } from "../api/index.js";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { toast } from "react-native-toastify-expo";
+import { FlatList } from "react-native-gesture-handler";
+import * as Haptics from 'expo-haptics';
+
+import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
+import { AuthContext } from "../contexts/auth/AuthContext.js";
+import { bookApi } from "../api/index.js";
+import SwipeableBook from "../components/SwipeableBook.jsx";
+import Header from "../components/Header.jsx";
 import RadioButton from "../components/RadioButton.jsx";
 import ActivityItem from "../components/ActivityItem.jsx";
-import { useTranslation } from "react-i18next";
-import { AuthContext } from "../contexts/auth/AuthContext.js";
-import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
-import SwipeableBook from "../components/SwipeableBook.jsx";
-import * as Haptics from 'expo-haptics';
-import Header from "../components/Header.jsx";
-import Animated from "react-native-reanimated";
-import { toast } from "react-native-toastify-expo";
+
 
 export default function MyBookScreen({ navigation, route }) {
     const { getValues, control, reset, setValue, handleSubmit } = useForm({
@@ -119,9 +121,9 @@ export default function MyBookScreen({ navigation, route }) {
             {loading ?
                 <ActivityItem />
                 :
-                <Animated.View style={{ height:'100%', paddingBottom: 150, marginBottom: 50, backgroundColor: colors.background }} >
+                <View style={[styles.screen, { backgroundColor: colors.background }]} >
 
-                    <View style={{ paddingHorizontal: 15 }} >
+                    <View style={styles.searchBox} >
                         <Controller
                             control={control}
                             name='search'
@@ -142,7 +144,7 @@ export default function MyBookScreen({ navigation, route }) {
                             control={control}
                             name='sort'
                             render={({ field: { onChange, value } }) => (
-                                <View style={{ flexDirection: 'row', gap: 5, marginBottom: 10 }}>
+                                <View style={styles.radioBtnsCtn}>
                                     <RadioButton
                                         label={t('all')}
                                         selected={value === 'all'}
@@ -194,7 +196,7 @@ export default function MyBookScreen({ navigation, route }) {
                             data={books}
                             keyExtractor={(item) => item.id}
                             numColumns={1}
-                            contentContainerStyle={[styles.card, { paddingBottom: inputPath === 'MainMyBooks' ? 65 : 45 }]} 
+                            contentContainerStyle={[styles.card, { paddingBottom: inputPath === 'MainMyBooks' ? 65 : 45 }]}
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                             renderItem={({ item }) => (
 
@@ -204,27 +206,19 @@ export default function MyBookScreen({ navigation, route }) {
                                     pressHandler={pressHandler}
                                     setLoading={setLoading}
                                 />
-
-                                // < View style={[styles.container, { backgroundColor: colors.surface }]}>
-
-                                //     <Pressable onPress={() => pressHandler(item.id)} >
-                                //         <BookItem {...item} inputPath='myBooks' />
-                                //     </Pressable>
-
-                                // </View>
                             )}
                         />
 
                         :
                         <ScrollView
-                            contentContainerStyle={{ height: 300, justifyContent: 'center', alignItems: 'center' }}
+                            contentContainerStyle={styles.noContent}
                             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
                         >
-                            <Text style={{ color: colors.text, fontSize: 20 }}>{isSearched ? `${t('noResultsFound')}!` : `${t('yourLibraryIsEmpty')}!`}</Text>
+                            <Text style={[styles.noContentText, { color: colors.text }]}>{isSearched ? `${t('noResultsFound')}!` : `${t('yourLibraryIsEmpty')}!`}</Text>
                         </ScrollView>
                     }
 
-                </Animated.View>
+                </View>
             }
         </>
 
@@ -232,6 +226,19 @@ export default function MyBookScreen({ navigation, route }) {
 }
 
 const styles = StyleSheet.create({
+    screen: {
+        height: '100%',
+        paddingBottom: 150,
+        marginBottom: 50
+    },
+    searchBox: {
+        paddingHorizontal: 15
+    },
+    radioBtnsCtn: {
+        flexDirection: 'row',
+        gap: 5,
+        marginBottom: 10
+    },
     container: {
         marginHorizontal: 'auto',
         marginTop: 15,
@@ -239,6 +246,13 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         elevation: 15,
         width: '85%'
+    },
+    noContent: {
+        height: 300,
+        justifyContent: 'center',
+        alignItems: 'center'
+    },noContentText: {
+        fontSize: 20
     },
     input: {
         minHeight: 50,
@@ -255,6 +269,5 @@ const styles = StyleSheet.create({
         marginHorizontal: 'auto',
         marginTop: 20,
         borderRadius: 15,
-        // flexGrow: 1 
     }
 })

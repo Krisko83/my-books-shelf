@@ -1,32 +1,35 @@
 import { View, Text, ScrollView, StyleSheet, RefreshControl, Pressable, TouchableOpacity } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { use, useCallback, useState } from 'react';
-import { bookApi } from '../api';
-import convertDate from '../utils/convertDate.js';
-import ActivityItem from '../components/ActivityItem.jsx';
-import Header from '../components/Header.jsx';
-import { AuthContext } from '../contexts/auth/AuthContext.js';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from "@expo/vector-icons";
 import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 import { GestureDetector, usePinchGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { toast } from 'react-native-toastify-expo';
+
+import { bookApi } from '../api';
+import { AuthContext } from '../contexts/auth/AuthContext.js';
 import useMapping from '../hooks/useGenre.js';
 import useDeleteEdit from '../hooks/useDeleteEdit.js';
-import { toast } from 'react-native-toastify-expo';
+import convertDate from '../utils/convertDate.js';
+import ActivityItem from '../components/ActivityItem.jsx';
+import Header from '../components/Header.jsx';
+
 
 export default function BookDetailsScreen({ route }) {
   const [book, setBook] = useState({})
   const [refreshing, setRefreshing] = useState(false);
-  const bookId = route.params.bookId;
+  const [favorite, setFavorite] = useState(false);
   const { user } = use(AuthContext);
   const { t } = useTranslation();
-  const [favorite, setFavorite] = useState(false);
   const { colors } = use(UserSettingsContext);
+  const { genreMap, statusMap } = useMapping()
+  const { deleteHandler, editHandler, loading, setLoading } = useDeleteEdit()
   const isOwner = book.user_id === user.id;
   const scale = useSharedValue(1)
-  const { genreMap, statusMap } = useMapping()
-  const { deleteHandler, editHandler, loading, setLoading } = useDeleteEdit({ bookId })
+  const bookId = route.params.bookId;
+
 
   useFocusEffect(
     useCallback(() => {
@@ -131,15 +134,15 @@ export default function BookDetailsScreen({ route }) {
                 <Animated.View style={[styles.imgContainer, animatedStyle]} resizeMode="contain">
 
                   <Animated.Image source={{ uri: book.imageUrl }} style={[styles.img, { animatedStyle }]} />
-                  <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 22, position: 'absolute', top: 10, right: 10 }}>
+                  <View style={styles.imgBox}>
 
                     {favorite ?
                       <Pressable onPress={removeFromFavoriteHandler}>
-                        <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart" size={36} style={{ color: colors.redText }} /></Text>
+                        <Text style={[styles.iconCtn, { color: colors.text }]}><Ionicons name="heart" size={36} style={{ color: colors.redText }} /></Text>
                       </Pressable>
                       :
                       <Pressable onPress={addToFavoriteHandler} >
-                        <Text style={{ fontSize: 22, color: colors.text }}><Ionicons name="heart-outline" size={36} style={{ color: colors.redText }} /></Text>
+                        <Text style={[styles.iconCtn, { color: colors.text }]}><Ionicons name="heart-outline" size={36} style={{ color: colors.redText }} /></Text>
                       </Pressable>
                     }
 
@@ -150,9 +153,9 @@ export default function BookDetailsScreen({ route }) {
 
             <Text selectable style={[styles.title, { color: colors.text }]}>{book.title}</Text>
 
-            <Text selectable style={{ color: colors.text, marginBottom: 10, paddingLeft: 10, alignSelf: 'flex-start' }}>{t('author')}:      <Text style={[styles.author, { color: colors.muted }]}>{book.author}</Text></Text>
+            <Text selectable style={[styles.authorCtn, { color: colors.text}]}>{t('author')}:      <Text style={[styles.author, { color: colors.muted }]}>{book.author}</Text></Text>
 
-            <Text style={{ color: colors.text, marginBottom: 10, paddingLeft: 10, alignSelf: 'flex-start' }}>{t('rating')}:      <Text style={[styles.stars, { color: colors.gold }]}>{ratingStars}</Text></Text>
+            <Text style={[styles.starCtn, { color: colors.text}]}>{t('rating')}:      <Text style={[styles.stars, { color: colors.gold }]}>{ratingStars}</Text></Text>
 
 
             <View style={[styles.statusContainer, { backgroundColor: colors.green }]}>
@@ -182,12 +185,12 @@ export default function BookDetailsScreen({ route }) {
 
             {isOwner &&
               <>
-                <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={editHandler} >
+                <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={() => editHandler(bookId)} >
                   <Text style={[styles.buttonText, { color: colors.buttonText }]}>✎  {t('edit')}</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.redText }]} onPress={() => deleteHandler(bookId)}>
-                  <Text style={[styles.buttonText, { color: colors.buttonText, fontWeight: '700' }]}>▤  {t('delete')}</Text>
+                  <Text style={[styles.buttonText, { color: colors.buttonText }]}>▤  {t('delete')}</Text>
                 </TouchableOpacity>
               </>
             }
@@ -219,7 +222,8 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 15,
     fontWeight: '700',
-    textAlign: 'center'
+    textAlign: 'center',
+    fontWeight: '700'
   },
   card: {
     borderRadius: 18,
@@ -240,6 +244,14 @@ const styles = StyleSheet.create({
   img: {
     width: '100%',
     height: '100%'
+  },
+  imgBox: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 22,
+    position: 'absolute',
+    top: 10,
+    right: 10
   },
   title: {
     fontSize: 25,
@@ -298,5 +310,19 @@ const styles = StyleSheet.create({
   date: {
     fontWeight: '700',
     fontSize: 12
+  },
+  iconCtn: {
+    fontSize: 22,
+  },
+  authorCtn: {
+    marginBottom: 10,
+    paddingLeft: 10,
+    alignSelf: 'flex-start'
+  },
+    starCtn: {
+    marginBottom: 10,
+    paddingLeft: 10,
+    alignSelf: 'flex-start'
   }
+
 });

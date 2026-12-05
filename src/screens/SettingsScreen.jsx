@@ -1,11 +1,11 @@
-import { View, Text, ScrollView, StatusBar, StyleSheet, Switch } from 'react-native';
-// import { colors } from '../../theme.js';
-import Header from '../components/Header.jsx';
+import { View, Text, ScrollView, StyleSheet, Switch } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { use, useEffect, useState } from 'react';
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import { use, useState } from 'react';
 import { Picker } from '@react-native-picker/picker';
 import * as Haptics from 'expo-haptics';
+
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import Header from '../components/Header.jsx';
 
 
 export default function SettingsScreen() {
@@ -47,28 +47,12 @@ export default function SettingsScreen() {
 
         <ScrollView contentContainerStyle={styles.content}>
 
-          {/* <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-            <View style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.border }}>
-
-              <Text style={{ width: 38, fontSize: 20, color: colors.primary }}>🕭</Text>
-              <Text style={{ color: colors.text, fontSize: 18, fontWeight: '600', flex: 1 }}>{t('notifications')}</Text>
-
-              <Switch
-                trackColor={{ false: colors.muted, true: colors.primary }}
-                thumbColor={userSettings ? colors.surface : colors.softPurple}
-                onValueChange={() => toggleSwitch('notifications')}
-                value={userSettings.notifications}
-              />
-
-            </View>
-
-          </View> */}
 
           <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-            <View style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.border }}>
+            <View style={[styles.field, { borderBottomColor: colors.border }]}>
 
-              <Text style={{ width: 38, fontSize: 20, color: colors.primary }}>⚫</Text>
-              <Text style={{ color: colors.text, fontSize: 18, fontWeight: '600', flex: 1 }}>{t('darkMode')}</Text>
+              <Text style={[styles.icon, { color: colors.primary }]}>⚫</Text>
+              <Text style={[styles.optionsText, { color: colors.text }]}>{t('darkMode')}</Text>
 
               <Switch
                 trackColor={{ false: colors.muted, true: colors.primary }}
@@ -83,10 +67,10 @@ export default function SettingsScreen() {
 
 
           <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-            <View style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: colors.border }}>
+            <View style={[styles.field, { borderBottomColor: colors.border }]}>
 
-              <Text style={{ width: 38, fontSize: 20, color: colors.primary }}>🗣</Text>
-              <Text style={{ color: colors.text, fontSize: 18, fontWeight: '600', flex: 1 }}>{t('language')}</Text>
+              <Text style={[styles.icon, { color: colors.primary }]}>🗣</Text>
+              <Text style={[styles.optionsText, { color: colors.text }]}>{t('language')}</Text>
 
               <View style={[styles.pickerContainer, { backgroundColor: colors.surface, borderColor: colors.border }]}>
 
@@ -132,10 +116,24 @@ export const styles = StyleSheet.create({
     width: '50%',
     borderWidth: 0,
   },
-
   picker: {
     height: 57,
     width: '100%',
     marginTop: -2,
   },
+  field: {
+    minHeight: 64,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderBottomWidth: 1
+  },
+  icon: {
+    width: 38,
+    fontSize: 20,
+  },
+  optionsText: {
+    fontSize: 18,
+    fontWeight: '600',
+    flex: 1
+  }
 });

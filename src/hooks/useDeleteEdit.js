@@ -6,7 +6,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useState } from 'react';
 import { toast } from 'react-native-toastify-expo';
 
-export default function useDeleteEdit({ bookId }) {
+export default function useDeleteEdit() {
     const [loading, setLoading] = useState(false);
     const { t } = useTranslation();
     const navigation = useNavigation();
@@ -34,7 +34,7 @@ export default function useDeleteEdit({ bookId }) {
                             setLoading(true);
 
                             await bookApi.deleteBook(bookId)
-
+                            toast.success(`${t('theBookWasDeletedSuccesfully')}!`)
                             navigation.goBack()
                         } catch (err) {
                             toast.error(err.message)
@@ -48,7 +48,7 @@ export default function useDeleteEdit({ bookId }) {
 
     };
 
-    const editHandler = async () => {
+    const editHandler = async (bookId) => {
         await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
         navigation.navigate('AddEdit', { bookId, inputPath: 'Edit' })
     }

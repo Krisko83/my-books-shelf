@@ -1,15 +1,16 @@
 import { StyleSheet, Text, View } from "react-native";
-import Header from "../components/Header.jsx";
 import { use } from "react";
-import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
 import { useTranslation } from "react-i18next";
 import Constants from 'expo-constants';
 
-const appVersion = Constants.expoConfig.version;
+import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
+import Header from "../components/Header.jsx";
+
 
 export default function AboutAppScreen() {
     const { colors } = use(UserSettingsContext)
     const { t } = useTranslation();
+    const appVersion = Constants.expoConfig.version;
 
 
     return (

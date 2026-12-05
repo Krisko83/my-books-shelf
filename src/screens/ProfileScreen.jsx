@@ -1,15 +1,17 @@
 import { View, Text, ScrollView, StyleSheet, Image, RefreshControl, TouchableOpacity } from 'react-native';
-import { useAuthContext } from '../contexts/auth/AuthContext.js';
 import { use, useCallback, useState } from 'react';
-import { userApi } from '../api/index.js';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 import { toast } from 'react-native-toastify-expo';
+import * as Haptics from 'expo-haptics';
+
+import { useAuthContext } from '../contexts/auth/AuthContext.js';
+import { userApi } from '../api/index.js';
+import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 import ActivityItem from '../components/ActivityItem.jsx';
 import Header from '../components/Header.jsx';
 import ProfileButton from '../components/ProfileButton.jsx';
-import * as Haptics from 'expo-haptics';
+
 
 export default function ProfileScreen({ navigation }) {
   const { logout, user } = useAuthContext();
@@ -92,7 +94,7 @@ export default function ProfileScreen({ navigation }) {
                   {userInfo?.imageUrl !== '' ?
                     <Image source={{ uri: userInfo?.imageUrl }} style={styles.profileImage} />
                     :
-                    <Text style={{ fontSize: 80, textAlign: 'center', alignContent: 'center' }}>👤</Text>
+                    <Text style={styles.avatar}>👤</Text>
                   }
                 </View>
               </View>
@@ -187,5 +189,11 @@ const styles = StyleSheet.create({
     height: '100%',
     borderRadius: 80,
   },
+  avatar: {
+    fontSize: 80,
+    textAlign: 'center',
+    alignContent: 'center'
+  }
+
 });
 

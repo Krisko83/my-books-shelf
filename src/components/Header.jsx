@@ -7,7 +7,9 @@ import { bookApi } from '../api/index.js';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
 import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 import { toast } from 'react-native-toastify-expo';
+
 import * as Haptics from 'expo-haptics';
+
 
 export default function Header({
     username,
@@ -18,10 +20,10 @@ export default function Header({
 
     const [favCount, setFavCount] = useState(0)
     const [isDisabled, setIsDisabled] = useState(false)
-    const navigation = useNavigation();
     const { t } = useTranslation();
     const { user } = useAuthContext()
     const { colors } = use(UserSettingsContext);
+    const navigation = useNavigation();
 
     useFocusEffect(
         useCallback(() => {

@@ -4,6 +4,7 @@ import { use } from 'react';
 import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 import { useTranslation } from 'react-i18next';
 
+
 export default function WelcomeBanner() {
     const { colors } = use(UserSettingsContext);
     const { t } = useTranslation();
@@ -18,13 +19,13 @@ export default function WelcomeBanner() {
             />
 
 
-            <View style={{ backgroundColor: colors.background}} />
+            <View style={{ backgroundColor: colors.background }} />
 
 
             <View style={styles.content}>
 
                 <View style={styles.header}>
-                    <Text style={{ fontSize: 80, color: colors.primary }}>&#128214;</Text>
+                    <Text style={[styles.logo, { color: colors.primary }]}>&#128214;</Text>
                     <Text style={styles.appName}>My BookShelf</Text>
                 </View>
 
@@ -45,6 +46,9 @@ export default function WelcomeBanner() {
 }
 
 const styles = StyleSheet.create({
+    logo: {
+        fontSize: 80
+    },
     container: {
         height: 350,
         borderRadius: 18,
@@ -55,7 +59,7 @@ const styles = StyleSheet.create({
     backgroundImage: {
         width: '100%',
         height: '100%',
-    },  
+    },
     content: {
         flex: 1,
         padding: 18,
@@ -84,7 +88,7 @@ const styles = StyleSheet.create({
     },
     description: {
         color: '#F0ECFA',
-        fontSize: 18, 
+        fontSize: 18,
         maxWidth: '100%',
         fontWeight: '700'
     },

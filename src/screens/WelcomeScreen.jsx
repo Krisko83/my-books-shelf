@@ -1,8 +1,10 @@
 import { View, Text, StyleSheet, Image, Pressable, TouchableOpacity, StatusBar } from 'react-native';
-import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
 import { use } from 'react';
+import * as Haptics from 'expo-haptics';
+
 import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+
 
 export default function WelcomeScreen({ navigation }) {
   const { t } = useTranslation();
@@ -18,32 +20,28 @@ export default function WelcomeScreen({ navigation }) {
     <>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
       <View style={[styles.container, { backgroundColor: colors.background }]}>
-        {isDarkMode ?
-          <Image source={require('../assets/dark.png')} style={styles.image} />
-          :
-          <Image source={require('../assets/light.png')} style={styles.image} />
+
+        {isDarkMode
+          ? <Image source={require('../assets/dark.png')} style={styles.image} />
+          : <Image source={require('../assets/light.png')} style={styles.image} />
         }
 
         <View style={styles.overlay}>
-
-          {/* <View>
-          <Text style={styles.logo}></Text>
-        </View> */}
 
           <View style={styles.brand}>
             <Text style={[styles.title, { color: colors.primaryDark }]}>My BookShelf</Text>
             <Text style={[styles.subtitle, { color: colors.subtitle }]}>{t('yourPersonalLibrary')}{"\n"}{t('alwaysWithYou')}.</Text>
           </View>
 
-          <View style={{ width: '100%', paddingBottom: 20, justifyContent: 'center' }}>
+          <View style={styles.btnCtn}>
 
             <TouchableOpacity activeOpacity={0.95} style={[styles.button, { backgroundColor: colors.primary }]} onPress={() => submitHandler('Register')}>
               <Text style={[styles.buttonText, { color: colors.buttonText }]}>{t('getStarted')}</Text>
             </TouchableOpacity>
 
-            <Pressable onPress={() => submitHandler('Login')} style={{ marginTop: 15 }} >
+            <Pressable onPress={() => submitHandler('Login')} style={styles.linkBtn} >
               <Text style={[styles.signIn, { color: colors.muted }]}>{`${t('youHaveAnAccount')}?`}
-                <Text style={{ color: colors.primary, fontWeight: '700' }}> {t('signIn')}</Text>
+                <Text style={[styles.link, { color: colors.primary }]}>  {t('signIn')}</Text>
               </Text>
             </Pressable>
 
@@ -92,8 +90,12 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   brand: {
-    // marginBottom: 100,
     marginTop: 140
+  },
+  btnCtn: {
+    width: '100%',
+    paddingBottom: 20,
+    justifyContent: 'center'
   },
   button: {
     minHeight: 52,
@@ -116,6 +118,12 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 13,
   },
+  link: {
+    fontWeight: '700'
+  },
+  linkBtn: {
+    marginTop: 15
+  }
 });
 
 

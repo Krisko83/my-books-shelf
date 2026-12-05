@@ -1,19 +1,20 @@
-import { Pressable, StyleSheet, Text, TouchableOpacity, View } from "react-native"; 
-import Animated, { useAnimatedStyle } from "react-native-reanimated";
-import BookItem from "./BookItem.jsx";
+import { Pressable, StyleSheet, Text, TouchableOpacity } from "react-native";
 import { use } from "react";
 import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
-import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { useTranslation } from "react-i18next";
- 
 import { Ionicons } from "@expo/vector-icons";
+
+import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
+import Animated, { useAnimatedStyle } from "react-native-reanimated";
+import BookItem from "./BookItem.jsx";
 import useDeleteEdit from "../hooks/useDeleteEdit.js";
+
 
 export default function SwipeableBook({ item, pressHandler, inputPath }) {
     const { colors } = use(UserSettingsContext);
     const { t } = useTranslation();
     const bookId = item.id;
-    const { editHandler, deleteHandler } = useDeleteEdit({ bookId })
+    const { editHandler, deleteHandler } = useDeleteEdit()
 
 
     const renderRightActions = (progress) => {
@@ -22,16 +23,16 @@ export default function SwipeableBook({ item, pressHandler, inputPath }) {
         }))
 
         return (
-            <Animated.View style={[{ flexDirection: 'column', gap: 10}, animatedStyle]}>
+            <Animated.View style={[styles.screen, animatedStyle]}>
 
-                <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={editHandler} >
+                <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.primary }]} onPress={() => editHandler(bookId)} >
                     <Ionicons name="create-sharp" size={20} color={colors.buttonText} style={{ alignSelf: 'center' }} />
                     <Text style={[styles.buttonText, { color: colors.buttonText }]}>{t('edit')}</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.redText }]} onPress={() => deleteHandler(bookId)}>
                     <Ionicons name="trash-outline" size={20} color={colors.buttonText} style={{ alignSelf: 'center' }} />
-                    <Text style={[styles.buttonText, { color: colors.buttonText, fontWeight: '700' }]}>{t('delete')}</Text>
+                    <Text style={[styles.buttonText, { color: colors.buttonText }]}>{t('delete')}</Text>
                 </TouchableOpacity>
 
             </Animated.View>
@@ -40,9 +41,9 @@ export default function SwipeableBook({ item, pressHandler, inputPath }) {
 
     return (
 
-        <Swipeable renderRightActions={renderRightActions} overshootRight={false}>
+        <Swipeable renderRightActions={renderRightActions} overshootRight={false} >
 
-            <Pressable onPress={() => pressHandler(item.id)} >
+            <Pressable onPress={() => pressHandler(bookId)} >
                 <BookItem {...item} inputPath={inputPath} />
             </Pressable>
 
@@ -72,6 +73,12 @@ const styles = StyleSheet.create({
     buttonText: {
         fontSize: 15,
         fontWeight: '700',
-        textAlign: 'center'
+        textAlign: 'center',
+        fontWeight: '700'
     },
+    screen: {
+        flexDirection: 'column',
+        gap: 10,
+        marginLeft: 10
+    }
 })

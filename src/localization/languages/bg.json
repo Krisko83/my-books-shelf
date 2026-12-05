@@ -121,12 +121,15 @@
     "yourFavoriteListIsEmpty": "Списъка с любими е празен",
     "noResultsFound": "Няма намерени резултати",
     "aboutApp": "За My BookShelf",
-    "everyBookHasAStory": "Всяка книга има своята история", 
+    "everyBookHasAStory": "Всяка книга има своята история",
     "discover,OrganizeAndKeepTrackOfTheBooks, youLove.YourReadingJourneyStartsHere": "Откривайте, организирайте и следете книгите, които обичате. Вашето читателско пътешествие започва тук",
-     "successfullRegistration": "Успешна регистрация",
-     "successfullogin": "Успешен вход",
-     "yourLibraryIsEmpty": "Вашата библиотека е празна",
-     "noBooksFound": "Не са намерени книги",
-     "bookIsUpdatedSuccessfully": "Книгата е актуализирана успешно",
-      "bookIsSuccessfullyCreated":"Книгата е довавена успешно"
+    "successfullRegistration": "Успешна регистрация",
+    "successfullogin": "Успешен вход",
+    "yourLibraryIsEmpty": "Вашата библиотека е празна",
+    "noBooksFound": "Не са намерени книги",
+    "bookIsUpdatedSuccessfully": "Книгата е актуализирана успешно",
+    "bookIsSuccessfullyCreated": "Книгата е довавена успешно",
+    "invalidEmailOrPassword": "Невалидни имейл или парола",
+    "User already registered": "Този потребител вече е регистриран",
+     "theBookWasDeletedSuccesfully": "Книгата беше изтрита успешно"
 }
