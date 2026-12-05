@@ -1,19 +1,17 @@
 import { View, Text, ScrollView, StyleSheet, Switch } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { use, useState } from 'react';
+import { useState } from 'react';
 import { Picker } from '@react-native-picker/picker';
 import * as Haptics from 'expo-haptics';
 
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js';
 import Header from '../components/Header.jsx';
 
 
 export default function SettingsScreen() {
-
-  const { t } = useTranslation();
-  const { settings, saveSettings } = use(UserSettingsContext);
+  const { settings, saveSettings, colors } = useUserSettingsContext()
   const [userSettings, setUserSettings] = useState(settings);
-  const { colors } = use(UserSettingsContext);
+  const { t } = useTranslation();
 
   const toggleSwitch = async (name) => {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
@@ -116,6 +114,7 @@ export const styles = StyleSheet.create({
     width: '50%',
     borderWidth: 0,
   },
+
   picker: {
     height: 57,
     width: '100%',

@@ -1,12 +1,11 @@
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
-import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
-import { use } from "react";
+import { useUserSettingsContext } from "../contexts/user/UserSettingsContext.js";
 
 
 export default function ActivityItem({
     action = 'Loading...'
 }) {
-    const { colors } = use(UserSettingsContext);
+    const { colors } = useUserSettingsContext();
 
     return (
         <View style={[styles.activityIndicator, { backgroundColor: colors.background }]}>

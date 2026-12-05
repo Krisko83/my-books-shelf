@@ -2,13 +2,13 @@ import { Image, Platform, Pressable, StatusBar, StyleSheet, Text, TouchableOpaci
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
-import { use, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
+import { toast } from 'react-native-toastify-expo';
+import * as Haptics from 'expo-haptics';
+
 import { bookApi } from '../api/index.js';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
-import { toast } from 'react-native-toastify-expo';
-
-import * as Haptics from 'expo-haptics';
+import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js';
 
 
 export default function Header({
@@ -22,7 +22,7 @@ export default function Header({
     const [isDisabled, setIsDisabled] = useState(false)
     const { t } = useTranslation();
     const { user } = useAuthContext()
-    const { colors } = use(UserSettingsContext);
+    const { colors } = useUserSettingsContext()
     const navigation = useNavigation();
 
     useFocusEffect(

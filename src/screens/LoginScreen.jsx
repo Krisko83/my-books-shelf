@@ -1,18 +1,18 @@
 import { View, Text, TextInput, ScrollView, StyleSheet, KeyboardAvoidingView, Pressable, Keyboard, TouchableOpacity, RefreshControl } from 'react-native';
 import { Controller, useForm } from 'react-hook-form';
-import { use, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-native-toastify-expo';
 import * as Haptics from 'expo-haptics';
 
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 import { getErrorMessage } from '../utils/error.utils.js';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
 import { authApi } from '../api/index.js';
 import ActivityItem from '../components/ActivityItem.jsx';
 import Header from '../components/Header.jsx';
 import EyeIcon from '../components/EyeIcon.jsx';
+import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js';
 
 
 export default function LoginScreen({ navigation, route }) {
@@ -27,7 +27,7 @@ export default function LoginScreen({ navigation, route }) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false)
-  
+
   const { login } = useAuthContext();
   const insets = useSafeAreaInsets();
   const scrollViewRef = useRef(null);
@@ -35,7 +35,7 @@ export default function LoginScreen({ navigation, route }) {
   const emailInputRef = useRef(null);
   const inputPath = route?.params.inputPath;
   const { t } = useTranslation()
-  const { colors } = use(UserSettingsContext);
+  const { colors } = useUserSettingsContext()
 
 
   const submitHandler = async (data) => {

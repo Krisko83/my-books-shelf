@@ -1,14 +1,13 @@
 import { View, Text, StyleSheet, Image, Pressable, TouchableOpacity, StatusBar } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { use } from 'react';
 import * as Haptics from 'expo-haptics';
 
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js';
 
 
 export default function WelcomeScreen({ navigation }) {
   const { t } = useTranslation();
-  const { colors, isDarkMode } = use(UserSettingsContext);
+  const { colors, isDarkMode } = useUserSettingsContext()
 
 
   const submitHandler = async (screenName) => {

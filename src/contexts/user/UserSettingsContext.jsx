@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { UserSettingsContext } from "./UserSettingsContext.js";
-import { darkColors, lightColors } from "../../../theme.js";
+import { UserSettingsContext } from "./UserSettingsContext.js"; 
 import { toast } from "react-native-toastify-expo";
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
+ 
+import { darkColors, lightColors } from "../../../theme.js";
 import i18n from "../../localization/i18n.js";
 
 

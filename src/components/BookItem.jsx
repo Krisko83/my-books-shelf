@@ -1,8 +1,7 @@
 import { Image, StyleSheet, Text, View } from "react-native";
-import { useTranslation } from "react-i18next";
-import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
-import { use } from "react";
+import { useTranslation } from "react-i18next";  
 
+import { useUserSettingsContext } from "../contexts/user/UserSettingsContext.js";
 import useMapping from "../hooks/useGenre.js";
 
 
@@ -16,7 +15,7 @@ export default function BookItem({
 }) {
     const stars = '⭐'.repeat(rating);
     const { t, i18n } = useTranslation()
-    const { colors } = use(UserSettingsContext);
+    const { colors } = useUserSettingsContext()
     const { statusMap } = useMapping()
 
 //  paddingBottom: i18n.language === 'bg' && 30

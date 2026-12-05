@@ -1,7 +1,7 @@
 import { Controller } from "react-hook-form";
 import { StyleSheet, TextInput } from "react-native";
-import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
-import { use } from "react"; 
+
+import { useUserSettingsContext } from "../contexts/user/UserSettingsContext.js";
 
 
 export default function InputController({
@@ -16,8 +16,8 @@ export default function InputController({
     ref
 }) {
 
-    const { colors } = use(UserSettingsContext);
-    
+    const { colors } = useUserSettingsContext()
+
     return (
         <Controller
             name={name}

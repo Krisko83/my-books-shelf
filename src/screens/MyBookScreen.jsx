@@ -6,14 +6,14 @@ import { useTranslation } from "react-i18next";
 import { toast } from "react-native-toastify-expo";
 import { FlatList } from "react-native-gesture-handler";
 import * as Haptics from 'expo-haptics';
-
-import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
-import { AuthContext } from "../contexts/auth/AuthContext.js";
+ 
+import { AuthContext, useAuthContext } from "../contexts/auth/AuthContext.js";
 import { bookApi } from "../api/index.js";
 import SwipeableBook from "../components/SwipeableBook.jsx";
 import Header from "../components/Header.jsx";
 import RadioButton from "../components/RadioButton.jsx";
 import ActivityItem from "../components/ActivityItem.jsx";
+import { useUserSettingsContext } from "../contexts/user/UserSettingsContext.js";
 
 
 export default function MyBookScreen({ navigation, route }) {
@@ -31,8 +31,8 @@ export default function MyBookScreen({ navigation, route }) {
     const [loading, setLoading] = useState(false);
     const [isSearched, setIsSearched] = useState(false);
     const { t } = useTranslation();
-    const { user } = use(AuthContext);
-    const { colors } = use(UserSettingsContext);
+    const { user } = useAuthContext()
+    const { colors } = useUserSettingsContext()
     const inputPath = route.name;
 
 

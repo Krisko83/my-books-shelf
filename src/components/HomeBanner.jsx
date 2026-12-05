@@ -1,12 +1,11 @@
 
 import { View, Text, Image, StyleSheet } from 'react-native';
-import { use } from 'react';
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 import { useTranslation } from 'react-i18next';
+import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js';
 
 
 export default function WelcomeBanner() {
-    const { colors } = use(UserSettingsContext);
+    const { colors } = useUserSettingsContext()
     const { t } = useTranslation();
 
     return (

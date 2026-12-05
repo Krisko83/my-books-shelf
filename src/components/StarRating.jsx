@@ -1,9 +1,8 @@
 import { Pressable, StyleSheet, View } from "react-native"
 import { Ionicons } from "@expo/vector-icons";
-import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
-import { use } from "react";
-
+ 
 import * as Haptics from 'expo-haptics';
+import { useUserSettingsContext } from "../contexts/user/UserSettingsContext.js";
 
 
 export default function StarRating({
@@ -13,7 +12,7 @@ export default function StarRating({
 }) {
 
     const stars = [1, 2, 3, 4, 5];
-    const { colors } = use(UserSettingsContext);
+    const { colors } = useUserSettingsContext()
 
     return (
         <View style={[styles.screen, { color: colors.gold }]}>

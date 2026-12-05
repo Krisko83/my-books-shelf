@@ -1,8 +1,7 @@
 import { View, Text, ScrollView, StyleSheet, RefreshControl, FlatList, Pressable, TouchableOpacity } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { use, useCallback, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next'; 
 import { toast } from 'react-native-toastify-expo';
 import * as Haptics from 'expo-haptics';
 
@@ -12,6 +11,7 @@ import HomeBanner from '../components/HomeBanner.jsx';
 import BookItem from '../components/BookItem.jsx';
 import ActivityItem from '../components/ActivityItem.jsx';
 import Header from '../components/Header.jsx';
+import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js';
 
 
 export default function HomeScreen({ navigation }) {
@@ -22,7 +22,7 @@ export default function HomeScreen({ navigation }) {
   const { user, logout } = useAuthContext();
   const [userInfo, setUserInfo] = useState('User');
   const { t } = useTranslation();
-  const { colors } = use(UserSettingsContext);
+  const { colors } = useUserSettingsContext()
 
 
   useFocusEffect(

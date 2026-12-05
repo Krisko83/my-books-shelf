@@ -1,20 +1,19 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
-import { useTranslation } from "react-i18next";
-import { use } from "react";
-import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
+import { useTranslation } from "react-i18next"; 
 import HomeNavigator from "./HomeNavigator.jsx";
 import ProfileNavigator from "./ProfileNavigator.jsx";
 import AddEditNavigator from "./AddEditNavigator.jsx";
 import LibraryNavigator from "./LibraryNavigator.jsx";
 import * as Haptics from 'expo-haptics'; 
 import UsersBooksNavigator from "./UsersBooksNavigator.jsx"; 
+import { useUserSettingsContext } from "../contexts/user/UserSettingsContext.js";
 
 const Tab = createBottomTabNavigator();
 
 export default function TabsNavigator() {
     const { t } = useTranslation();
-    const { colors} = use(UserSettingsContext);
+    const { colors} = useUserSettingsContext()
 
     return (
         <Tab.Navigator screenListeners={{

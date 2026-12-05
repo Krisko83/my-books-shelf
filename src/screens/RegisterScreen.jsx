@@ -1,18 +1,18 @@
 import { View, Text, TextInput, ScrollView, StyleSheet, KeyboardAvoidingView, Pressable, Keyboard, TouchableOpacity, RefreshControl } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
-import { useState, useRef, use } from 'react';
+import { useState, useRef } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-native-toastify-expo';
 import * as Haptics from 'expo-haptics';
 
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 import { getErrorMessage } from '../utils/error.utils.js';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
 import { authApi, userApi } from '../api/index.js';
 import Header from '../components/Header.jsx';
 import EyeIcon from '../components/EyeIcon.jsx';
 import ActivityItem from '../components/ActivityItem.jsx';
+import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js';
 
 
 export default function RegisterScreen({ navigation, route }) {
@@ -37,7 +37,7 @@ export default function RegisterScreen({ navigation, route }) {
   const thirdInputRef = useRef(null);
   const emailInputRef = useRef(null);
   const { t } = useTranslation();
-  const { colors } = use(UserSettingsContext);
+  const { colors } = useUserSettingsContext()
   const inputPath = route?.params.inputPath;
 
   const submitHandler = async (data) => {
@@ -108,7 +108,7 @@ export default function RegisterScreen({ navigation, route }) {
     );
   };
 
-    const refreshHandler = () => {
+  const refreshHandler = () => {
     setRefreshing(true)
     reset();
     setRefreshing(false)
@@ -130,8 +130,8 @@ export default function RegisterScreen({ navigation, route }) {
               contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 65, backgroundColor: colors.background }]}
               keyboardShouldPersistTaps="handled"
               ref={scrollViewRef}
-              refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler}/>}
-              >
+              refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
+            >
 
               <View style={styles.titleCtn}>
                 <Text style={[styles.bookIcon, { color: colors.primary }]}>&#128214;</Text>

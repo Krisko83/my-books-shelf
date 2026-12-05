@@ -1,6 +1,4 @@
-import { Pressable, StyleSheet, Text, TouchableOpacity } from "react-native";
-import { use } from "react";
-import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
+import { Pressable, StyleSheet, Text, TouchableOpacity } from "react-native"; 
 import { useTranslation } from "react-i18next";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -8,10 +6,11 @@ import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import BookItem from "./BookItem.jsx";
 import useDeleteEdit from "../hooks/useDeleteEdit.js";
+import { useUserSettingsContext } from "../contexts/user/UserSettingsContext.js";
 
 
 export default function SwipeableBook({ item, pressHandler, inputPath }) {
-    const { colors } = use(UserSettingsContext);
+    const { colors } = useUserSettingsContext()
     const { t } = useTranslation();
     const bookId = item.id;
     const { editHandler, deleteHandler } = useDeleteEdit()

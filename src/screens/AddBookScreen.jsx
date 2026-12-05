@@ -1,15 +1,15 @@
 import { View, Text, ScrollView, StyleSheet, KeyboardAvoidingView, Image, RefreshControl, TouchableOpacity, Keyboard } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import { Picker } from '@react-native-picker/picker';
-import { use, useEffect, useRef, useState } from 'react';
-import { bookApi, userApi } from '../api';
+import {  useEffect, useRef, useState } from 'react';
 import { File } from 'expo-file-system';
 import { uuid } from 'expo'
-import { useTranslation } from 'react-i18next';
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
+import { useTranslation } from 'react-i18next'; 
 import { toast } from 'react-native-toastify-expo';
-
 import * as Haptics from 'expo-haptics';
+
+import { bookApi, userApi } from '../api';
+import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js';
 import ActivityItem from '../components/ActivityItem.jsx';
 import useImageUrl from '../hooks/useImageUrl.js';
 import Header from '../components/Header.jsx';
@@ -43,7 +43,7 @@ export default function AddBookScreen({ navigation, route }) {
   const authorInputRef = useRef(null);
   const descriptionInputRef = useRef(null);
   const { t } = useTranslation();
-  const { colors } = use(UserSettingsContext);
+  const { colors } = useUserSettingsContext()
   const { genreToBg } = useMapping()
 
 

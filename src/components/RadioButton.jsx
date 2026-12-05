@@ -1,10 +1,10 @@
-import { StyleSheet, Text, TouchableOpacity } from "react-native"; 
-import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
-import { use } from "react";
+import { StyleSheet, Text, TouchableOpacity } from "react-native";  
+
+import { useUserSettingsContext } from "../contexts/user/UserSettingsContext.js";
  
 
 export default function RadioButton({ label, onPress, selected}) {
-    const { colors } = use(UserSettingsContext);
+    const { colors } = useUserSettingsContext();
     
     return (
         <TouchableOpacity activeOpacity={0.8} onPress={onPress} style={[styles.btn, { backgroundColor: selected ? colors.primary : colors.softPurple, }]}>

@@ -1,12 +1,12 @@
 import { useFocusEffect } from "@react-navigation/native";
-import { use, useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import * as Haptics from 'expo-haptics';
 
 import { bookApi } from "../api/index.js";
 import { useAuthContext } from "../contexts/auth/AuthContext.js";
-import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
+import { useUserSettingsContext } from "../contexts/user/UserSettingsContext.js";
 import BookItem from "../components/BookItem.jsx";
 import Header from "../components/Header.jsx";
 import ActivityItem from "../components/ActivityItem.jsx";
@@ -18,7 +18,7 @@ export default function MyFavoritesScreen({ navigation }) {
     const [isLoading, setIsLoading] = useState(false)
     const { t } = useTranslation()
     const { user } = useAuthContext();
-    const { colors } = use(UserSettingsContext);
+    const { colors } = useUserSettingsContext()
 
     useFocusEffect(
         useCallback(() => {

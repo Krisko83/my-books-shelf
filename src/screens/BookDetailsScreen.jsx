@@ -1,15 +1,15 @@
 import { View, Text, ScrollView, StyleSheet, RefreshControl, Pressable, TouchableOpacity } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { use, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from "@expo/vector-icons";
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 import { GestureDetector, usePinchGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { toast } from 'react-native-toastify-expo';
 
 import { bookApi } from '../api';
-import { AuthContext } from '../contexts/auth/AuthContext.js';
+import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js';
+import { useAuthContext } from '../contexts/auth/AuthContext.js';
 import useMapping from '../hooks/useGenre.js';
 import useDeleteEdit from '../hooks/useDeleteEdit.js';
 import convertDate from '../utils/convertDate.js';
@@ -21,9 +21,9 @@ export default function BookDetailsScreen({ route }) {
   const [book, setBook] = useState({})
   const [refreshing, setRefreshing] = useState(false);
   const [favorite, setFavorite] = useState(false);
-  const { user } = use(AuthContext);
+  const { user } = useAuthContext()
   const { t } = useTranslation();
-  const { colors } = use(UserSettingsContext);
+  const { colors } = useUserSettingsContext()
   const { genreMap, statusMap } = useMapping()
   const { deleteHandler, editHandler, loading, setLoading } = useDeleteEdit()
   const isOwner = book.user_id === user.id;
@@ -153,9 +153,9 @@ export default function BookDetailsScreen({ route }) {
 
             <Text selectable style={[styles.title, { color: colors.text }]}>{book.title}</Text>
 
-            <Text selectable style={[styles.authorCtn, { color: colors.text}]}>{t('author')}:      <Text style={[styles.author, { color: colors.muted }]}>{book.author}</Text></Text>
+            <Text selectable style={[styles.authorCtn, { color: colors.text }]}>{t('author')}:      <Text style={[styles.author, { color: colors.muted }]}>{book.author}</Text></Text>
 
-            <Text style={[styles.starCtn, { color: colors.text}]}>{t('rating')}:      <Text style={[styles.stars, { color: colors.gold }]}>{ratingStars}</Text></Text>
+            <Text style={[styles.starCtn, { color: colors.text }]}>{t('rating')}:      <Text style={[styles.stars, { color: colors.gold }]}>{ratingStars}</Text></Text>
 
 
             <View style={[styles.statusContainer, { backgroundColor: colors.green }]}>
@@ -319,7 +319,7 @@ const styles = StyleSheet.create({
     paddingLeft: 10,
     alignSelf: 'flex-start'
   },
-    starCtn: {
+  starCtn: {
     marginBottom: 10,
     paddingLeft: 10,
     alignSelf: 'flex-start'

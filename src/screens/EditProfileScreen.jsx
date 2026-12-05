@@ -1,18 +1,20 @@
+import {  useEffect, useRef, useState } from 'react';
 import { View, Text, TextInput, ScrollView, Image, StyleSheet, Pressable, KeyboardAvoidingView, RefreshControl, TouchableOpacity, Keyboard } from 'react-native'; 
 import { CountryPicker } from 'react-native-country-picker-modal';
 import { useForm, Controller } from 'react-hook-form';
-import { use, useEffect, useRef, useState } from 'react';
+import { File } from 'expo-file-system';
 import { uuid } from 'expo';
+import { useTranslation } from 'react-i18next'; 
+import { toast } from 'react-native-toastify-expo';
+import * as Haptics from 'expo-haptics';
+
 import { userApi } from '../api';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
-import { File } from 'expo-file-system';
 import ActivityItem from '../components/ActivityItem.jsx';
 import useImageUrl from '../hooks/useImageUrl.js';
-import * as Haptics from 'expo-haptics';
 import Header from '../components/Header.jsx';
-import { useTranslation } from 'react-i18next';
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
-import { toast } from 'react-native-toastify-expo';
+import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js';
+
 
 const defaultValues = {
     fullName: '',
@@ -38,7 +40,7 @@ export default function EditProfileScreen({ navigation, route }) {
     const scrollViewRef = useRef(null);
     const { control, handleSubmit, setValues, formState: { isSubmitting, errors } } = useForm({ defaultValues });
     const { t } = useTranslation();
-    const { colors } = use(UserSettingsContext);
+    const { colors } = useUserSettingsContext();
 
     const userData = {
         fullName: userInfo.fullName,

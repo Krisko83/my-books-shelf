@@ -1,5 +1,5 @@
 import { View, Text, ScrollView, StyleSheet, Image, RefreshControl, TouchableOpacity } from 'react-native';
-import { use, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-native-toastify-expo';
@@ -7,10 +7,10 @@ import * as Haptics from 'expo-haptics';
 
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
 import { userApi } from '../api/index.js';
-import { UserSettingsContext } from '../contexts/auth/UserSettingsContext.js';
 import ActivityItem from '../components/ActivityItem.jsx';
 import Header from '../components/Header.jsx';
 import ProfileButton from '../components/ProfileButton.jsx';
+import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js';
 
 
 export default function ProfileScreen({ navigation }) {
@@ -19,7 +19,7 @@ export default function ProfileScreen({ navigation }) {
   const [userInfo, setUserInfo] = useState({});
   const [loading, setLoading] = useState(false)
   const userId = user.id;
-  const { colors } = use(UserSettingsContext);
+  const { colors } = useUserSettingsContext()
 
   useFocusEffect(
     useCallback(() => {

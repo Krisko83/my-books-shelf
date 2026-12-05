@@ -1,13 +1,13 @@
 import { useFocusEffect } from "@react-navigation/native";
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { use, useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-native-toastify-expo";
 import * as Haptics from 'expo-haptics';
 
-import { AuthContext } from "../contexts/auth/AuthContext.js";
-import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
+import { useAuthContext } from "../contexts/auth/AuthContext.js";
+import { useUserSettingsContext } from "../contexts/user/UserSettingsContext.js";
 import { bookApi } from "../api/index.js";
 import RadioButton from "../components/RadioButton.jsx";
 import ActivityItem from "../components/ActivityItem.jsx";
@@ -30,10 +30,10 @@ export default function OtherUserBookScreen({ navigation, route }) {
     const [loading, setLoading] = useState(false);
     const [isSearched, setIsSearched] = useState(false);
     const [order, setOrder] = useState('desc')
-    const { user } = use(AuthContext);
+    const { user } = useAuthContext()
     const { t } = useTranslation();
     const inputPath = route.params?.inputPath;
-    const { colors } = use(UserSettingsContext);
+    const { colors } = useUserSettingsContext()
 
     useFocusEffect(
         useCallback(() => {
@@ -263,8 +263,9 @@ const styles = StyleSheet.create({
     },
     noContentCtn: {
         height: 300,
-         justifyContent: 'center',
-         alignItems: 'center' },
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
     noContentText: {
         fontSize: 20
     },

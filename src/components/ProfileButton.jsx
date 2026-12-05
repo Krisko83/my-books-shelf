@@ -1,6 +1,5 @@
-import { StyleSheet, Text, TouchableOpacity } from "react-native";
-import { use } from "react";
-import { UserSettingsContext } from "../contexts/auth/UserSettingsContext.js";
+import { StyleSheet, Text, TouchableOpacity } from "react-native"; 
+import { useUserSettingsContext } from "../contexts/user/UserSettingsContext.js";
 
 
 export default function ProfileButton({
@@ -10,7 +9,7 @@ export default function ProfileButton({
     noBorder
 }) {
 
-    const { colors } = use(UserSettingsContext);
+    const { colors } = useUserSettingsContext()
 
 
     return (
