@@ -9,12 +9,12 @@ import { toast } from 'react-native-toastify-expo';
 
 import { bookApi, userApi } from '../api';
 import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js';
-import { useAuthContext } from '../contexts/auth/AuthContext.js';
-import useMapping from '../hooks/useGenre.js';
+import { useAuthContext } from '../contexts/auth/AuthContext.js'; 
 import useDeleteEdit from '../hooks/useDeleteEdit.js';
 import convertDate from '../utils/convertDate.js';
 import ActivityItem from '../components/ActivityItem.jsx';
 import Header from '../components/Header.jsx';
+import useMapping from '../hooks/useMapping.js';
 
 
 export default function BookDetailsScreen({ route }) {

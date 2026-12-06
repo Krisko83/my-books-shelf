@@ -56,7 +56,7 @@
     "pleaseSelectARating": "Моля селектирайте райтинг",
     "descriptionIsRequired": "Описанието е задължително",
     "descriptionShouldBeAtLeast10CharactersLong": "Описанието трябва да бъде минимум от 10 символа",
-    "descriptionShouldBeNoMoreThen50CharactersLong": "Описанието не трябва да надхвърля 100 символа",
+    "descriptionShouldBeNoMoreThen150CharactersLong": "Описанието не трябва да надхвърля 150 символа",
     "aboutMyBookShelf": "За  My BookShelf",
     "editProfile": "Промени профила",
     "name": "Име",

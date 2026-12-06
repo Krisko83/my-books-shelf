@@ -46,7 +46,7 @@
   "pleaseSelectARating": "Please select a rating",
   "descriptionIsRequired": "Description is required",
   "descriptionShouldBeAtLeast10CharactersLong": "Description should be at least 10 characters long",
-  "descriptionShouldBeNoMoreThen100CharactersLong": "Description should be no more then 100 characters long",
+  "descriptionShouldBeNoMoreThen150CharactersLong": "Description should be no more then 150 characters long",
   "aboutMyBookShelf": "About My BookShelf",
   "editProfile": "Edit Profile",
   "user": "User",

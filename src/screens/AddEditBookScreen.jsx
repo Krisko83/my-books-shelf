@@ -13,11 +13,12 @@ import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js'
 import ActivityItem from '../components/ActivityItem.jsx';
 import useImageUrl from '../hooks/useImageUrl.js';
 import Header from '../components/Header.jsx';
-import useMapping from '../hooks/useGenre.js';
+ 
 import RadioButton from '../components/RadioButton.jsx';
 import InputController from '../components/InputController.jsx';
 import StarRating from '../components/StarRating.jsx';
 import { useAuthContext } from '../contexts/auth/AuthContext.js';
+import useMapping from '../hooks/useMapping.js';
 
 
 export default function AddEditBookScreen({ navigation, route }) {
@@ -286,8 +287,8 @@ export default function AddEditBookScreen({ navigation, route }) {
                     message: `${t('descriptionShouldBeAtLeast10CharactersLong')}!`
                   },
                   maxLength: {
-                    value: 100,
-                    message: `${t('descriptionShouldBeNoMoreThen100CharactersLong')}!`
+                    value: 150,
+                    message: `${t('descriptionShouldBeNoMoreThen150CharactersLong')}!`
                   }
                 }}
                 placeholder={t('writeAShortDescription')}

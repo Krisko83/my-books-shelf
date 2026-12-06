@@ -2,7 +2,8 @@ import { Image, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { useUserSettingsContext } from "../contexts/user/UserSettingsContext.js";
-import useMapping from "../hooks/useGenre.js";
+import useMapping from "../hooks/useMapping.js";
+ 
 
 
 export default function BookItem({
