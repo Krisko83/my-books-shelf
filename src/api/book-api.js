@@ -58,9 +58,9 @@ export async function getBookById(bookId) {
     }
 }
 
-export async function updateBook(bookId, bookData) {
+export async function updateBook(bookId, bookData, userId) {
     try {
-        const response = await api.patch(`/books?id=eq.${bookId}`, bookData)
+        const response = await api.patch(`/books?id=eq.${bookId}&user_id=eq.${userId}`, bookData)
 
         return response.data;
     } catch (err) {
@@ -69,9 +69,9 @@ export async function updateBook(bookId, bookData) {
     }
 }
 
-export async function deleteBook(bookId) {
+export async function deleteBook(bookId, userId) {
     try {
-        const response = await api.delete(`/books?id=eq.${bookId}`)
+        const response = await api.delete(`/books?id=eq.${bookId}&user_id=eq.${userId}`)
 
         return response.data;
     } catch (err) {

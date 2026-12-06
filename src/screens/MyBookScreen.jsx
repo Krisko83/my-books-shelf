@@ -1,13 +1,13 @@
 import { useFocusEffect } from "@react-navigation/native";
 import { RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { use, useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-native-toastify-expo";
 import { FlatList } from "react-native-gesture-handler";
 import * as Haptics from 'expo-haptics';
- 
-import { AuthContext, useAuthContext } from "../contexts/auth/AuthContext.js";
+
+import { useAuthContext } from "../contexts/auth/AuthContext.js";
 import { bookApi } from "../api/index.js";
 import SwipeableBook from "../components/SwipeableBook.jsx";
 import Header from "../components/Header.jsx";
@@ -115,6 +115,10 @@ export default function MyBookScreen({ navigation, route }) {
 
     }
 
+    const filterBooks = (bookId) => {
+        setBooks(books => books.filter(book => book.id !== bookId))
+    }   
+
     return (
         <>
             <Header screenName={t('myLibrary')} />
@@ -205,6 +209,7 @@ export default function MyBookScreen({ navigation, route }) {
                                     inputPath='myBooks'
                                     pressHandler={pressHandler}
                                     setLoading={setLoading}
+                                    filterBooks={filterBooks}
                                 />
                             )}
                         />
@@ -251,7 +256,7 @@ const styles = StyleSheet.create({
         height: 300,
         justifyContent: 'center',
         alignItems: 'center'
-    },noContentText: {
+    }, noContentText: {
         fontSize: 20
     },
     input: {

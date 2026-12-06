@@ -5,13 +5,16 @@ import { bookApi } from '../api/index.js';
 import { useNavigation } from '@react-navigation/native';
 import { useState } from 'react';
 import { toast } from 'react-native-toastify-expo';
+import { useAuthContext } from '../contexts/auth/AuthContext.js';
 
 export default function useDeleteEdit() {
     const [loading, setLoading] = useState(false);
     const { t } = useTranslation();
     const navigation = useNavigation();
+    const { user } = useAuthContext()
 
-    const deleteHandler = async (bookId) => {
+
+    const deleteHandler = async (bookId, filterBooks) => {
         await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
 
         Alert.alert(
@@ -33,9 +36,15 @@ export default function useDeleteEdit() {
                         try {
                             setLoading(true);
 
-                            await bookApi.deleteBook(bookId)
+                            await bookApi.deleteBook(bookId, user.id)
                             toast.success(`${t('theBookWasDeletedSuccesfully')}!`)
-                            navigation.goBack()
+
+                            if (filterBooks) {
+                                filterBooks(bookId)
+                            } else {
+                                navigation.goBack();
+                            }
+
                         } catch (err) {
                             toast.error(err.message)
                         } finally {
@@ -53,5 +62,5 @@ export default function useDeleteEdit() {
         navigation.navigate('AddEdit', { bookId, inputPath: 'Edit' })
     }
 
-    return { deleteHandler, editHandler, loading, setLoading}
+    return { deleteHandler, editHandler, loading, setLoading }
 }

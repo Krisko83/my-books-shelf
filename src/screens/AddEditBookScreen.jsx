@@ -17,9 +17,10 @@ import useMapping from '../hooks/useGenre.js';
 import RadioButton from '../components/RadioButton.jsx';
 import InputController from '../components/InputController.jsx';
 import StarRating from '../components/StarRating.jsx';
+import { useAuthContext } from '../contexts/auth/AuthContext.js';
 
 
-export default function AddBookScreen({ navigation, route }) {
+export default function AddEditBookScreen({ navigation, route }) {
   const { handleSubmit, control, setValues, reset, clearErrors, formState: { errors, isSubmitting } } = useForm({
     mode: 'onBlur',
     reValidateMode: 'onChange',
@@ -45,7 +46,7 @@ export default function AddBookScreen({ navigation, route }) {
   const { t } = useTranslation();
   const { colors } = useUserSettingsContext()
   const { genreToBg } = useMapping()
-
+  const { user } = useAuthContext()
 
   useEffect(() => {
     if (bookId) {
@@ -132,7 +133,7 @@ export default function AddBookScreen({ navigation, route }) {
       let successfulMessage = '';
 
       if (inputPath === 'Edit') {
-        await bookApi.updateBook(bookId, bookData);
+        await bookApi.updateBook(bookId, bookData, user.id);
         successfulMessage = `${t('bookIsUpdatedSuccessfully')}!`
       } else {
         successfulMessage = `${t('bookIsSuccessfullyCreated')}!`

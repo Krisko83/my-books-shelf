@@ -1,6 +1,6 @@
 import { View, Text, ScrollView, StyleSheet, RefreshControl, Pressable, TouchableOpacity } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from "@expo/vector-icons";
 import { GestureDetector, usePinchGesture } from 'react-native-gesture-handler';
@@ -52,8 +52,7 @@ export default function BookDetailsScreen({ route }) {
 
           setBook(result[0])
         } catch (err) {
-          console.log('err');
-
+         
           toast.error(err.message)
         } finally {
           setLoading(false)

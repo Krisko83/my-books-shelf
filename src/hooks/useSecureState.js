@@ -5,7 +5,6 @@ import { toast } from "react-native-toastify-expo";
 export default function useSecureAuth(key, initialValues) {
     const [state, setState] = useState(initialValues); 
 
-
     useEffect(() => {
         loadUser()
     }, []);

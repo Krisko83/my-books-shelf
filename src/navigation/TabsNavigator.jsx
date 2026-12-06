@@ -54,7 +54,7 @@ export default function TabsNavigator() {
                 }}
             />
             <Tab.Screen
-                name="FindBooks"
+                name="FindBooksTab"
                 component={UsersBooksNavigator}
                 options={{
                     title: `${t('findBook')}`, headerShown: false, tabBarIcon: () => <Ionicons name="book-outline" size={24} style={{color: colors.muted}} />

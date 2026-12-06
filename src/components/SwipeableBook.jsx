@@ -7,14 +7,15 @@ import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import BookItem from "./BookItem.jsx";
 import useDeleteEdit from "../hooks/useDeleteEdit.js";
 import { useUserSettingsContext } from "../contexts/user/UserSettingsContext.js";
+ 
 
-
-export default function SwipeableBook({ item, pressHandler, inputPath }) {
+export default function SwipeableBook({ item, pressHandler, inputPath , filterBooks }) {
     const { colors } = useUserSettingsContext()
     const { t } = useTranslation();
     const bookId = item.id;
     const { editHandler, deleteHandler } = useDeleteEdit()
 
+ 
 
     const renderRightActions = (progress) => {
         const animatedStyle = useAnimatedStyle(() => ({
@@ -29,7 +30,7 @@ export default function SwipeableBook({ item, pressHandler, inputPath }) {
                     <Text style={[styles.buttonText, { color: colors.buttonText }]}>{t('edit')}</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.redText }]} onPress={() => deleteHandler(bookId)}>
+                <TouchableOpacity activeOpacity={0.8} style={[styles.button, { backgroundColor: colors.redText }]} onPress={() => deleteHandler(bookId, filterBooks)}>
                     <Ionicons name="trash-outline" size={20} color={colors.buttonText} style={{ alignSelf: 'center' }} />
                     <Text style={[styles.buttonText, { color: colors.buttonText }]}>{t('delete')}</Text>
                 </TouchableOpacity>
