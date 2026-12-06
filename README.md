@@ -224,7 +224,8 @@ Describe the implemented data operations:
 
 - How is the UI updated after the change?
 -After edit: 
-    - The application displays the Details screen with the updated information of the edited book.
+    - If the user get into edit screen using the swipeable edit button in My Library, after edit the application returns My library screen.
+    - If the user open edit screen from details screen, after edit the application displays the Details screen with the updated information of the edited book.
 
 - After deleting: The navigation depends on where the user initiated the deletion:
     - If the user opened the Details screen from My Library and deleted the book there, the application redirects them back to My Library.
