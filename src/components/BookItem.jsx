@@ -1,5 +1,5 @@
 import { Image, StyleSheet, Text, View } from "react-native";
-import { useTranslation } from "react-i18next";  
+import { useTranslation } from "react-i18next";
 
 import { useUserSettingsContext } from "../contexts/user/UserSettingsContext.js";
 import useMapping from "../hooks/useGenre.js";
@@ -14,11 +14,10 @@ export default function BookItem({
     rating
 }) {
     const stars = '⭐'.repeat(rating);
-    const { t, i18n } = useTranslation()
+    const { t } = useTranslation()
     const { colors } = useUserSettingsContext()
     const { statusMap } = useMapping()
 
-//  paddingBottom: i18n.language === 'bg' && 30
     return (
         <View style={[styles.card, { backgroundColor: colors.surface }]} >
             <Image source={{ uri: imageUrl }} style={styles.image} />
@@ -31,7 +30,7 @@ export default function BookItem({
             <Text style={{ fontSize: inputPath === 'myBooks' ? 13 : 10, color: colors.text }}>{t('rating')}: <Text style={{ fontSize: 12 }}>{stars}</Text></Text>
 
             <View style={[styles.statusCtn, { backgroundColor: statusMap[status] === 'Want to Read' ? colors.softPurple : colors.green }]}>
-                <Text style={[styles.status, { color: statusMap[status] === 'Want to Read' ? colors.primary : colors.greenText }]}>{statusMap[status]}</Text>
+                <Text style={[styles.status, { color: statusMap[status] === 'Want to Read' ? colors.primary : colors.greenText }]}>✓ {statusMap[status]}</Text>
             </View>
         </View>
     );
@@ -75,7 +74,5 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between'
     },
 
-}
-
-)
+})
 

@@ -30,6 +30,7 @@ const defaultValues = {
 
 export default function EditProfileScreen({ navigation, route }) {
     const { imageUri, imageUrl, setImageUrl, takePhoto, pickImage } = useImageUrl();
+    const { control, handleSubmit, setValues, formState: { isSubmitting, errors } } = useForm({ defaultValues });
     const [refreshing, setRefreshing] = useState(false);
     const { user } = useAuthContext()
     const [loading, setLoading] = useState(false);
@@ -38,7 +39,6 @@ export default function EditProfileScreen({ navigation, route }) {
     const usernameInputRef = useRef(null);
     const ageInputRef = useRef(null);
     const scrollViewRef = useRef(null);
-    const { control, handleSubmit, setValues, formState: { isSubmitting, errors } } = useForm({ defaultValues });
     const { t } = useTranslation();
     const { colors } = useUserSettingsContext();
 

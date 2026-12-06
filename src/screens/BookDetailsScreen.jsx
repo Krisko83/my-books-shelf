@@ -138,9 +138,9 @@ export default function BookDetailsScreen({ route }) {
           <View>
 
 
-            <View style={[styles.imgContainer, { backgroundColor: colors.gold }]}>
+            <View style={[styles.imgContainer, { backgroundColor: colors.muted }]}>
               <GestureDetector gesture={pinchGesture}>
-                <Animated.View style={[styles.imgContainer, animatedStyle]} resizeMode="contain">
+                <Animated.View style={[styles.animated, animatedStyle]} resizeMode="contain">
 
                   <Animated.Image source={{ uri: book.imageUrl }} style={[styles.img, { animatedStyle }]} />
                   <View style={styles.imgBox}>
@@ -258,6 +258,11 @@ const styles = StyleSheet.create({
     elevation: 5,
     overflow: 'hidden'
   },
+    animated: { 
+    width: '100%',
+    height: '100%',
+
+  },
   img: {
     width: '100%',
     height: '100%'
@@ -283,18 +288,21 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end'
   },
   stars: {
-    fontSize: 20, marginTop: 13,
+    fontSize: 20,
+     marginTop: 13,
     alignSelf: 'flex-end'
   },
-  statusContainer: {
+  statusContainer: { 
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingVertical: 7,
-    marginTop: 13
+    marginTop: 13,
+    width: '50%'
   },
   status: {
     fontSize: 12,
-    fontWeight: '700'
+    fontWeight: '700',
+ 
   },
   about: {
     fontSize: 17,

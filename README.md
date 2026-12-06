@@ -6,8 +6,8 @@ SoftUni - [React Native Course](https://softuni.bg/trainings/5152/react-native-o
 Link to Requirements and Technical Specification - [Page](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fsoftuni%2Ebg%3A443%2Fdownloads%2Fsvn%2Fjs%2Dweb%2FSept%2D2026%2FReact%2DNative%2F00%2DReact%2DNative%2DCourse%2DIntro%2F00%2DReact%2DNative%2DProject%2DRequirements%2Dand%2DTechnical%2DSpecification%2Edocx%3FaccessKey%3D48007700350066003900340041007800590072002B004C007300550048004D003400430035007400590041006D004C0064003200460056004200390055005500360071006F0055006800450066007A005900670042004D0034004700640072006C00340052003500490079007800560031004300590031005900300033003000&wdAccPdf=0&wdEmbedFS=1)
  
 ## Links 
-* Release - [Page](https://github.com/Krisko83/my-books-shelf/releases/tag/v1.0.7)
-* Download - [APK](https://github.com/Krisko83/my-books-shelf/releases/download/v1.0.7/app-release-1.0.7.apk)
+* Release - [Page](https://github.com/Krisko83/my-books-shelf/releases/tag/v1.0.8)
+* Download - [APK](https://github.com/Krisko83/my-books-shelf/releases/download/v1.0.8/app-release-v1.0.8.apk)
 * GitRepository - [Page](https://github.com/Krisko83/my-books-shelf)
  
 ## Installation
@@ -190,6 +190,13 @@ Describe the main navigation structure:
     - The data is stored in Supabase backend.
     - The app uses also Supabase authentication and storage for book and users images.
 
+- API Communication
+
+   - The application uses Axios to communicate with the Supabase backend.
+   - The app uses interceptors.
+   - Request interceptors: Automatically retrieve the stored authentication data, if any, and attach the access token to outgoing requests.
+   - Response interceptors: Intercept errors and check error.response.status. If the error is caused by an expired access token, the interceptor gets the refresh_token from the stored auth data and makes a request to the server to refresh the token. After receiving the new tokens, it updates the auth state and saves them locally using Expo SecureStore.
+
 ### 7. Data Operations (CRUD)
 
 Describe the implemented data operations:
@@ -223,6 +230,7 @@ Describe the implemented data operations:
     - If the user opened the Details screen from My Library and deleted the book there, the application redirects them back to My Library.
     - If the user deletes a book using the swipeable delete button in My Library, the application stays in My library screen.
     - If the user opened the Details screen from the Home screen, the application redirects them to Home after deletion.
+    - If the user opened the Details screen from the Favorite screen, the application redirects them to Favorite screen.
 
 ### 8. Forms & Validation
 

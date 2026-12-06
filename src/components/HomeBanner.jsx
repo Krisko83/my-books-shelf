@@ -1,4 +1,3 @@
-
 import { View, Text, Image, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js';

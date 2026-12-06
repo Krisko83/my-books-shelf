@@ -1,4 +1,5 @@
 import { createStackNavigator } from "@react-navigation/stack";
+
 import WelcomeScreen from "../screens/WelcomeScreen.jsx";
 import LoginScreen from "../screens/LoginScreen.jsx";
 import RegisterScreen from "../screens/RegisterScreen.jsx"; 
