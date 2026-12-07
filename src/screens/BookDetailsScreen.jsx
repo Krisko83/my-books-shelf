@@ -9,7 +9,7 @@ import { toast } from 'react-native-toastify-expo';
 
 import { bookApi, userApi } from '../api';
 import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js';
-import { useAuthContext } from '../contexts/auth/AuthContext.js'; 
+import { useAuthContext } from '../contexts/auth/AuthContext.js';
 import useDeleteEdit from '../hooks/useDeleteEdit.js';
 import convertDate from '../utils/convertDate.js';
 import ActivityItem from '../components/ActivityItem.jsx';
@@ -52,7 +52,7 @@ export default function BookDetailsScreen({ route }) {
 
           setBook(result[0])
         } catch (err) {
-         
+
           toast.error(err.message)
         } finally {
           setLoading(false)
@@ -168,8 +168,8 @@ export default function BookDetailsScreen({ route }) {
             <Text style={[styles.starCtn, { color: colors.text }]}>{t('rating')}:   <Text style={[styles.stars, { color: colors.gold }]}>{ratingStars}</Text></Text>
 
 
-            <View style={[styles.statusContainer, { backgroundColor: colors.green }]}>
-              <Text style={[styles.status, { color: colors.greenText }]}>✓ {statusMap[book.status]}</Text>
+            <View style={[styles.statusContainer, { backgroundColor: statusMap[book.status] === 'Want to Read' ? colors.softPurple : colors.green }]}>
+              <Text style={[styles.status, {  color: statusMap[book.status] === 'Want to Read' ? colors.primary : colors.greenText }]}>✓ {statusMap[book.status]}</Text>
             </View>
 
           </View>
@@ -258,7 +258,7 @@ const styles = StyleSheet.create({
     elevation: 5,
     overflow: 'hidden'
   },
-    animated: { 
+  animated: {
     width: '100%',
     height: '100%',
 
@@ -289,20 +289,21 @@ const styles = StyleSheet.create({
   },
   stars: {
     fontSize: 20,
-     marginTop: 13,
+    marginTop: 13,
     alignSelf: 'flex-end'
   },
-  statusContainer: { 
+  statusContainer: {
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingVertical: 7,
     marginTop: 13,
-    width: '50%'
+    maxWidth: '66%',
+    alignSelf: 'flex-start',
   },
   status: {
     fontSize: 12,
     fontWeight: '700',
- 
+
   },
   about: {
     fontSize: 17,

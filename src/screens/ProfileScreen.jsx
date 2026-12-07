@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 16,
-    marginTop: 24
+    marginTop: 35
   },
   outlineButtonText: {
     fontSize: 14,

@@ -23,7 +23,7 @@ export default function ProfileButton({
 
 const styles = StyleSheet.create({
     button: {
-        minHeight: 55,
+        minHeight: 60,
         flexDirection: 'row',
         alignItems: 'center',
         borderBottomWidth: 1

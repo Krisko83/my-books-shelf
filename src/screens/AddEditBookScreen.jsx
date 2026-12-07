@@ -239,8 +239,8 @@ export default function AddEditBookScreen({ navigation, route }) {
                     message: `${t('titleShouldAtLeast3charactersLong')}!`
                   },
                   maxLength: {
-                    value: 20,
-                    message: `${t('titleShouldBeLessThenOrEqualTo20Characterslong')}!`
+                    value: 50,
+                    message: `${t('titleShouldBeLessThenOrEqualTo50Characterslong')}!`
                   }
                 }}
                 placeholder={t('title')}
@@ -264,8 +264,8 @@ export default function AddEditBookScreen({ navigation, route }) {
                     message: `${t('authorNameShouldBeAtLeast5Characterslong')}!`
                   },
                   maxLength: {
-                    value: 20,
-                    message: `${t('authorNameShouldBeLessThenOrEqualTo20Charactera')}!`
+                    value: 30,
+                    message: `${t('authorNameShouldBeLessThenOrEqualTo30Charactera')}!`
                   }
                 }}
                 placeholder={t('enterAuthorName')}

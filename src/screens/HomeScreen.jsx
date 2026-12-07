@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
     elevation: 5,
     flex: 1,
     width: 187,
-    borderRadius: 15
+    borderRadius: 15,
   },
   libContainer: {
     marginBottom: 30

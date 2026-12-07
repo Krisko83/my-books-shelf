@@ -132,7 +132,6 @@ export const styles = StyleSheet.create({
   },
   optionsText: {
     fontSize: 18,
-    fontWeight: '600',
     flex: 1
   }
 });

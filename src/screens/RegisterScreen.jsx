@@ -153,7 +153,11 @@ export default function RegisterScreen({ navigation, route }) {
                   control={control}
                   name='email'
                   rules={{
-                    required: `${t('emailIsRequired')}`,
+                    required: `${t('emailIsRequired')}!`,
+                    maxLength: {
+                      value: 30,
+                      message: `${t('emailShouldBeNoMoreThen30charactersLong')}!`
+                    },
                     pattern: {
                       value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
                       message: `${t('invalidEmailAddress')}`
@@ -187,7 +191,7 @@ export default function RegisterScreen({ navigation, route }) {
                   control={control}
                   name='password'
                   rules={{
-                    required: `${t('passwordIsRequired')}`,
+                    required: `${t('passwordIsRequired')}!`,
                     minLength: {
                       value: 6,
                       message: `${t('passwordShouldBeAtLeast6CharactersLong')}!`

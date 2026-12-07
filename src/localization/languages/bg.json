@@ -31,7 +31,7 @@
     "genre": "Жарн",
     "titleIsRequired": "Полето заглавие е задължително",
     "titleShouldAtLeast3charactersLong": "Заглавието трябва да е от поне 3 символа",
-    "titleShouldBeLessThenOrEqualTo20Characterslong": "Заглавието не трявва да надхвърля 20 символа",
+    "titleShouldBeLessThenOrEqualTo50Characterslong": "Заглавието не трявва да надхвърля 50 символа",
     "authorNameIsRequired": "Полето автор е задължително",
     "authorNameShouldBeAtLeast5Characterslong": "Името на автора трябва да е от поне 5 симвила",
     "authorNameShouldBeLessThenOrEqualTo20CharactersLong": "Името на автора не трябва да надхвърля 20 симвилаg",
@@ -134,5 +134,7 @@
     "theBookWasDeletedSuccesfully": "Книгата беше изтрита успешно",
     "add": "Добави",
     "find": "Намери",
-    "successfulRegistration": "Успешна регистрация" 
+    "successfulRegistration": "Успешна регистрация" ,
+    "authorNameShouldBeLessThenOrEqualTo30Charactera": "Името на автора не трябва да надвишава 30 символа", 
+    "emailShouldBeNoMoreThen30charactersLong": "Имейл адреса не трябва да надвишава 30 символа"
 }

@@ -26,7 +26,7 @@ export default function BookItem({
 
             <Text numberOfLines={1} style={[styles.title, { fontSize: inputPath === 'myBooks' ? 15 : 10, color: colors.muted }]}>{title}</Text>
 
-            <Text style={{ fontSize: inputPath === 'myBooks' ? 13 : 9, color: colors.text }}>{t('author')}: <Text style={[styles.author, { fontSize: inputPath === 'myBooks' ? 15 : 9, color: colors.muted }]}>{author}</Text></Text>
+            <Text numberOfLines={1} style={{ fontSize: inputPath === 'myBooks' ? 13 : 9, color: colors.text, overflow: 'hidden' }}>{t('author')}: <Text style={[styles.author, { fontSize: inputPath === 'myBooks' ? 15 : 9, color: colors.muted }]}>{author}</Text></Text>
 
             <Text style={{ fontSize: inputPath === 'myBooks' ? 13 : 10, color: colors.text }}>{t('rating')}: <Text style={{ fontSize: 12 }}>{stars}</Text></Text>
 
@@ -40,7 +40,7 @@ export default function BookItem({
 const styles = StyleSheet.create({
     image: {
         width: '100%',
-        height: 160
+        height: 220
     },
     card: {
         gap: 12,

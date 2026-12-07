@@ -6,8 +6,8 @@ SoftUni - [React Native Course](https://softuni.bg/trainings/5152/react-native-o
 Link to Requirements and Technical Specification - [Page](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fsoftuni%2Ebg%3A443%2Fdownloads%2Fsvn%2Fjs%2Dweb%2FSept%2D2026%2FReact%2DNative%2F00%2DReact%2DNative%2DCourse%2DIntro%2F00%2DReact%2DNative%2DProject%2DRequirements%2Dand%2DTechnical%2DSpecification%2Edocx%3FaccessKey%3D48007700350066003900340041007800590072002B004C007300550048004D003400430035007400590041006D004C0064003200460056004200390055005500360071006F0055006800450066007A005900670042004D0034004700640072006C00340052003500490079007800560031004300590031005900300033003000&wdAccPdf=0&wdEmbedFS=1)
  
 ## Links 
-* Release - [Page](https://github.com/Krisko83/my-books-shelf/releases/tag/v1.0.9)
-* Download - [APK](https://github.com/Krisko83/my-books-shelf/releases/download/v1.0.9/app-release-v.1.0.9.apk)
+* Release - [Page](https://github.com/Krisko83/my-books-shelf/releases/tag/v1.0.10)
+* Download - [APK](https://github.com/Krisko83/my-books-shelf/releases/download/v1.0.10/app-release-v1.0.10.apk)
 * GitRepository - [Page](https://github.com/Krisko83/my-books-shelf)
  
 ## Installation
@@ -71,6 +71,8 @@ Describe what a logged-in user can access:
 - Details screens: 
 
   - Details screen can be access it from every authenticated user. If the user is owner of the book in details appeared edit and delete buttons.
+ 
+  - In details is implamented zoom in/out function using usePinchGesture from 'react-native-gesture-handler
 
 - Create / Edit / Delete actions:
 
@@ -86,17 +88,17 @@ Explain step-by-step:
 
 1. What happens when the app starts
 
-  **For not authenticated users:**
-  - Not authenticated user first access welcome screen. 
-  - There is two options Get Started that goes to Register screen and sign in if user have a account that goes to Login Screen.
-  - After successful registration or login ,user is redirected to the Home screen.
+- For not authenticated users:
+   - Not authenticated user first access welcome screen. 
+   - There is two options Get Started that goes to Register screen and sign in if user have a account that goes to Login Screen.
+   - After successful registration or login ,user is redirected to the Home screen.
 
-  **For authenticated users:**
+- For authenticated users:
   - User is redirected to the Home screen
 
 2. How authentication status is checked
 
-  - The app uses useSecureState hook that is attached to AuthContext(AuthProvider) that keeps auth state and on loading checks if there is saved data in Expo SecureStore and changes the state if there is data.
+  - The app uses useSecureState hook that is attached to AuthContext(AuthProvider) that keeps app auth state and on loading checks if there is saved data in Expo SecureStore and changes the state if there is data.
 
 3. What happens on successful login or registration
 
@@ -166,7 +168,7 @@ Describe the main navigation structure:
     - Inside the Home screen, there is a preview of the user's 3 most recently added books. If the user has more than 3 books, a button appears that redirects them to My Library.
     - Inside My Library, all books posted by the authenticated user are displayed.
     - Inside Favorites (accessible through the heart icon in the Home header and from the Profile screen), there is a list of the user's favorite books. These can be books posted by the user or by other users.
-    - Inside the Other Users' Books screen, there is a list of all books posted by other users. The authenticated user's own books are not displayed there.
+    - Inside the Other Users' Books screen(Find book), there is a list of all books posted by other users. The authenticated user's own books are not displayed there.
 
 - How does the user interact with the list?
 
@@ -199,7 +201,7 @@ Describe the main navigation structure:
 
 ### 7. Data Operations (CRUD)
 
-Describe the implemented data operations:
+- Describe the implemented data operations:
     - Create: Inside AddBook screen user create a book.
     - Read: The application retrieves and displays book data in the different lists such as Home, My Library, Other user books and favorite.Details also read and displays the data inside details screen.
     - Update: The owner of a book can edit its information from the Details screen.
@@ -224,7 +226,7 @@ Describe the implemented data operations:
 
 - How is the UI updated after the change?
 -After edit: 
-    - If the user get into edit screen using the swipeable edit button in My Library, after edit the application returns My library screen.
+    - If the user get into edit screen using the swipeable edit button in My Library, after edit the application returns to My library screen.
     - If the user open edit screen from details screen, after edit the application displays the Details screen with the updated information of the edited book.
 
 - After deleting: The navigation depends on where the user initiated the deletion:
@@ -252,17 +254,31 @@ Describe the implemented data operations:
 Describe at least three validated fields:
 
 - Field name and rules: 
-    - Email in register form. 
+   
+    Email in register form. 
     
-    Rules: required,  pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/,) for validation that the email are in correct format
+    Rules:
+    - required,
+    - pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/,) for validation that the email are in correct format
 
 - Field name and rules:
 
-    - Title in add book form. Rules: required, minLength: 3, maxLength: 20
+     Title in add book form. 
+    
+     Rules: 
+     - required,
+     - minLength: 3,
+     - maxLength: 50
 
 - Field name with multiple validation rules:
 
-    - Password in register form. Rules: required, minLength: 6, maxLength: 20, pattern(/^(?=.*[A-Z])(?=.*[!@#$%^&*])/) for validation that the password have at least one Upper case and one special character
+     Password in register form.
+
+     Rules: 
+     - required,
+     - minLength: 6,
+     - maxLength: 20,
+     - pattern(/^(?=.*[A-Z])(?=.*[!@#$%^&*])/) for validation that the password have at least one Upper case and one special character
 
 ### 9. Native Device Features
 
@@ -273,7 +289,7 @@ Select and describe at least one:
 - Camera / Image Picker
     - The app uses Image Picker from expo-image-picker.
     - I implemented a custom hook called useImageUrl, which handles selecting an image from the photo library and taking a picture using the phone's camera.
-    - When the user chooses to take a photo, the app requests permission to access the phone's camera. If the user denies permission twice, the app displays an alert with an option to open the phone settings, where the user can change the permission. If permission is granted, the camera opens and the user can take a photo.
+    - When the user chooses to take a photo, the app requests permission to access the phone's camera. If the user denies permission twice, the app displays an alert with an option to open the phone settings, where the user can change the permission. If permission is granted, the camera opens up and the user can take a photo.
     - When the user chooses to select a photo from the photo gallery, the photo library opens and the user can select an image. I also implemented a permission request for this feature. However, on my device, permission is granted automatically and no permission alert is displayed. I searched for info and find out that this may be because newer Android versions use the system Photo Picker, which allows users to select photos without granting the app general access to the photo library.
 
 

@@ -32,7 +32,7 @@
   "genre": "Genre",
   "titleIsRequired": "Title is Required",
   "titleShouldAtLeast3charactersLong": "Title should at least 3 characters long!",
-  "titleShouldBeLessThenOrEqualTo20Characterslong": "Title should be less then or equal to 20 characters long!",
+  "titleShouldBeLessThenOrEqualTo50Characterslong": "Title should be less then or equal to 50 characters long!",
   "authorNameIsRequired": "Author name is required",
   "authorNameShouldBeAtLeast5Characterslong": "Author name should be at least 5 characters long",
   "authorNameShouldBeLessThenOrEqualTo20CharactersLong": "Author name should be less then or equal to 20 characters long",
@@ -133,5 +133,7 @@
   "User already registered": "User already registered",
   "theBookWasDeletedSuccesfully": "The book was deleted succesfully",
   "add": "Add",
-  "find": "Find"
+  "find": "Find",
+  "authorNameShouldBeLessThenOrEqualTo30Charactera": "Author's name should be no more then 30 characters long",
+  "emailShouldBeNoMoreThen30charactersLong": "Email should be no more then 30 characters long"
 }
