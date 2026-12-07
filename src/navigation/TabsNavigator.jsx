@@ -51,14 +51,14 @@ export default function TabsNavigator() {
                 name="AddTab"
                 component={AddEditNavigator}
                 options={{
-                    title: `${t('addBook')}`, headerShown: false, tabBarIcon: () => <Ionicons name="add" size={24} style={{color: colors.muted}} />
+                    title: `${t('add')}`, headerShown: false, tabBarIcon: () => <Ionicons name="add" size={24} style={{color: colors.muted}} />
                 }}
             />
             <Tab.Screen
                 name="FindBooksTab"
                 component={UsersBooksNavigator}
                 options={{
-                    title: `${t('findBook')}`, headerShown: false, tabBarIcon: () => <Ionicons name="book-outline" size={24} style={{color: colors.muted}} />
+                    title: `${t('find')}`, headerShown: false, tabBarIcon: () => <Ionicons name="book-outline" size={24} style={{color: colors.muted}} />
                 }}
             />
             <Tab.Screen

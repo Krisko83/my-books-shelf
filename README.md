@@ -6,8 +6,8 @@ SoftUni - [React Native Course](https://softuni.bg/trainings/5152/react-native-o
 Link to Requirements and Technical Specification - [Page](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fsoftuni%2Ebg%3A443%2Fdownloads%2Fsvn%2Fjs%2Dweb%2FSept%2D2026%2FReact%2DNative%2F00%2DReact%2DNative%2DCourse%2DIntro%2F00%2DReact%2DNative%2DProject%2DRequirements%2Dand%2DTechnical%2DSpecification%2Edocx%3FaccessKey%3D48007700350066003900340041007800590072002B004C007300550048004D003400430035007400590041006D004C0064003200460056004200390055005500360071006F0055006800450066007A005900670042004D0034004700640072006C00340052003500490079007800560031004300590031005900300033003000&wdAccPdf=0&wdEmbedFS=1)
  
 ## Links 
-* Release - [Page](https://github.com/Krisko83/my-books-shelf/releases/tag/v1.0.8)
-* Download - [APK](https://github.com/Krisko83/my-books-shelf/releases/download/v1.0.8/app-release-v1.0.8.apk)
+* Release - [Page](https://github.com/Krisko83/my-books-shelf/releases/tag/v1.0.9)
+* Download - [APK](https://github.com/Krisko83/my-books-shelf/releases/download/v1.0.9/app-release-v.1.0.9.apk)
 * GitRepository - [Page](https://github.com/Krisko83/my-books-shelf)
  
 ## Installation
@@ -63,7 +63,7 @@ Describe what a logged-in user can access:
   - Profile screen
   - Edit profile screen
   - Favorites screen 
-  - All users books screen 
+  - All users books screen - Find Book
   - Settings screen  
   - About app screen
   - Details screen  
@@ -87,7 +87,7 @@ Explain step-by-step:
 1. What happens when the app starts
 
   **For not authenticated users:**
-  - Not authenticated user first access welcome menu. 
+  - Not authenticated user first access welcome screen. 
   - There is two options Get Started that goes to Register screen and sign in if user have a account that goes to Login Screen.
   - After successful registration or login ,user is redirected to the Home screen.
 
@@ -96,7 +96,7 @@ Explain step-by-step:
 
 2. How authentication status is checked
 
-  - The app uses hook useSecureState hook that is attached to AuthContext(AuthProvider) that keeps auth state and on loading checks if there is saved data in Expo SecureStore and changes the state if there is data.
+  - The app uses useSecureState hook that is attached to AuthContext(AuthProvider) that keeps auth state and on loading checks if there is saved data in Expo SecureStore and changes the state if there is data.
 
 3. What happens on successful login or registration
 
@@ -113,7 +113,7 @@ Explain step-by-step:
 - How is the user session stored?
 
   - User session is stored locally on the phone using Expo SecureStore
-  - I use AsyncStorage for use settings like what theme is used and the language of the app
+  - The app uses AsyncStorage for use settings like what theme is used and the language of the app
 
 - How is automatic login handled after app restart?
 
@@ -131,7 +131,7 @@ Explain step-by-step:
 
    - In root navigator app has conditional rendrering of Auth Navigator(Auhtentication flow) and MainNavigator(User flow) on bases if user is authenticated or not.This prevent not authenticated user to access User flow and authenticated user to access Auhtentication flow
    - Auhtentication flow shows welcome, register and login screens
-   - User flow shows all other screen that a described in Authenticated User - Main sections / tabs:
+   - User flow shows all other screen that are described in Authenticated User - Main sections / tabs:
 
 #### Main Navigation
 
@@ -228,10 +228,10 @@ Describe the implemented data operations:
     - If the user open edit screen from details screen, after edit the application displays the Details screen with the updated information of the edited book.
 
 - After deleting: The navigation depends on where the user initiated the deletion:
-    - If the user opened the Details screen from My Library and deleted the book there, the application redirects them back to My Library.
+    - If the user opens up the Details screen from My Library and deleted the book there, the application redirects them back to My Library.
     - If the user deletes a book using the swipeable delete button in My Library, the application stays in My library screen.
-    - If the user opened the Details screen from the Home screen, the application redirects them to Home after deletion.
-    - If the user opened the Details screen from the Favorite screen, the application redirects them to Favorite screen.
+    - If the user opens up the Details screen from the Home screen, the application redirects them to Home after deletion.
+    - If the user opens up the Details screen from the Favorite screen, the application redirects them to Favorite screen.
 
 ### 8. Forms & Validation
 
@@ -276,10 +276,6 @@ Select and describe at least one:
     - When the user chooses to take a photo, the app requests permission to access the phone's camera. If the user denies permission twice, the app displays an alert with an option to open the phone settings, where the user can change the permission. If permission is granted, the camera opens and the user can take a photo.
     - When the user chooses to select a photo from the photo gallery, the photo library opens and the user can select an image. I also implemented a permission request for this feature. However, on my device, permission is granted automatically and no permission alert is displayed. I searched for info and find out that this may be because newer Android versions use the system Photo Picker, which allows users to select photos without granting the app general access to the photo library.
 
-    - There is a custom hook useImageUrl that handles selection of image from the library and taking a photo from the phone camera.
-    - When user tap to make a photo ,the app asks for permission to allow access to phone camera. I implemented that if user denies access to the camera twice ,when tap again on the camera to show alert with option to open phone settings and then user to change permission.If access is granted the phone camera opens up and user can take a photo.
-    - When user tap to select photo from the photo gallery it opens up and user can select photo. I implemented app to ask for permission but for some reason the permission are granted by default and the app doesn't show alert for allowing permission.
- 
 
 #### Usage Description
 

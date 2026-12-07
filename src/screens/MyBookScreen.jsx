@@ -1,5 +1,5 @@
 import { useFocusEffect } from "@react-navigation/native";
-import { RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useCallback, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -14,6 +14,7 @@ import Header from "../components/Header.jsx";
 import RadioButton from "../components/RadioButton.jsx";
 import ActivityItem from "../components/ActivityItem.jsx";
 import { useUserSettingsContext } from "../contexts/user/UserSettingsContext.js";
+import { Ionicons } from "@expo/vector-icons";
 
 
 export default function MyBookScreen({ navigation, route }) {
@@ -117,7 +118,12 @@ export default function MyBookScreen({ navigation, route }) {
 
     const filterBooks = (bookId) => {
         setBooks(books => books.filter(book => book.id !== bookId))
-    }   
+    }
+
+    const clearHandler = (onChange) => {
+        onChange('')
+        refreshHandler()
+    }
 
     return (
         <>
@@ -132,14 +138,27 @@ export default function MyBookScreen({ navigation, route }) {
                             control={control}
                             name='search'
                             render={({ field: { onChange, value } }) => (
-                                <TextInput
-                                    style={[styles.input, { color: colors.text, backgroundColor: colors.surface, borderColor: colors.border }]}
-                                    placeholder={`⌕ ${t('searchBooks')}...`}
-                                    placeholderTextColor={colors.muted}
-                                    onSubmitEditing={handleSubmit(submitSearchHandler)}
-                                    onChangeText={onChange}
-                                    value={value}
-                                />
+                                <View style={{ position: 'relative' }}>
+
+                                    <TextInput
+                                        style={[styles.input, { color: colors.text, backgroundColor: colors.surface, borderColor: colors.border }]}
+                                        placeholder={`⌕ ${t('searchBooks')}...`}
+                                        placeholderTextColor={colors.muted}
+                                        onSubmitEditing={handleSubmit(submitSearchHandler)}
+                                        onChangeText={onChange}
+                                        value={value}
+                                    />
+
+                                    {!!value?.length &&
+                                        <Pressable onPress={() => clearHandler(onChange)} style={{ position: 'absolute', top: 32, right: 5 }}>
+                                            <Ionicons
+                                                name="close-circle"
+                                                size={22}
+                                                color={colors.text}
+                                            />
+                                        </Pressable>
+                                    }
+                                </View>
                             )}
                         />
 

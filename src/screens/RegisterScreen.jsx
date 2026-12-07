@@ -63,7 +63,7 @@ export default function RegisterScreen({ navigation, route }) {
       toast.success(`${t('successfulRegistration')}!`)
       reset();
     } catch (err) {
-
+      
       if (err.status === 422) {
         toast.error(`${t(getErrorMessage(err))}`)
       } else {

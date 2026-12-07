@@ -131,5 +131,7 @@
   "bookIsSuccessfullyCreated": "Book is Successfully created",
   "invalidEmailOrPassword": "Invalid Email or Password",
   "User already registered": "User already registered",
-  "theBookWasDeletedSuccesfully": "The book was deleted succesfully"
+  "theBookWasDeletedSuccesfully": "The book was deleted succesfully",
+  "add": "Add",
+  "find": "Find"
 }

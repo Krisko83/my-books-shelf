@@ -23,7 +23,7 @@ export async function login(userData) {
 
         return response.data;
 
-    } catch (err) {
+    } catch (err) {        
         throw (err)
     }
 }
@@ -33,8 +33,7 @@ export async function logout() {
     try {
         await authenticationApi.post('logout')
 
-    } catch (error) {
-
+    } catch (err) {
         throw new Error(getErrorMessage(err))
     }
 }

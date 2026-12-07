@@ -223,7 +223,7 @@ export default function BookDetailsScreen({ route }) {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    paddingBottom: 30
+    paddingBottom: 40
   },
   content: {
     padding: 22,

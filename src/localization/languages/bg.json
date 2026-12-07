@@ -22,7 +22,7 @@
     "findOutWhatOtherUsersRead": "Открий какво четат останалите",
     "library": "Библиотека",
     "addBook": "Добави",
-    "findBook": "Намери",
+    "findBook": "Намери книга",
     "photo": "Снимай",
     "gallery": "Галерия",
     "enterAuthorName": "Въведи Автор",
@@ -131,5 +131,8 @@
     "bookIsSuccessfullyCreated": "Книгата е добавена успешно",
     "invalidEmailOrPassword": "Невалидни имейл или парола",
     "User already registered": "Този потребител вече е регистриран",
-    "theBookWasDeletedSuccesfully": "Книгата беше изтрита успешно"
+    "theBookWasDeletedSuccesfully": "Книгата беше изтрита успешно",
+    "add": "Добави",
+    "find": "Намери",
+    "successfulRegistration": "Успешна регистрация" 
 }

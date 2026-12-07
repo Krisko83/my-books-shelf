@@ -13,6 +13,7 @@ import RadioButton from "../components/RadioButton.jsx";
 import ActivityItem from "../components/ActivityItem.jsx";
 import Header from "../components/Header.jsx";
 import BookItem from "../components/BookItem.jsx";
+import { Ionicons } from "@expo/vector-icons";
 
 
 export default function OtherUserBookScreen({ navigation, route }) {
@@ -29,7 +30,7 @@ export default function OtherUserBookScreen({ navigation, route }) {
     const [refreshing, setRefreshing] = useState(false);
     const [loading, setLoading] = useState(false);
     const [isSearched, setIsSearched] = useState(false);
-    const [order, setOrder] = useState('desc')
+    const [order, setOrder] = useState('desc') 
     const { user } = useAuthContext()
     const { t } = useTranslation();
     const inputPath = route.params?.inputPath;
@@ -80,9 +81,13 @@ export default function OtherUserBookScreen({ navigation, route }) {
     const submitSortHandler = async (data, newOrder = order) => {
         let sortStatus = data.sort;
         const searchWord = getValues().search;
-
+ 
         if (sortStatus === 'all') {
             sortStatus = '';
+        }        
+        
+        if(sortStatus === 'author') { 
+            newOrder = newOrder === 'desc' ? 'asc' : 'desc' 
         }
 
         try {
@@ -125,9 +130,14 @@ export default function OtherUserBookScreen({ navigation, route }) {
         submitSortHandler(sortData, newOrder)
     }
 
+    const clearHandler = (onChange) => {
+        onChange('')
+        refreshHandler()
+    }
+
     return (
         <>
-            <Header screenName={t('allUsersBooks')} />
+            <Header screenName={t('findBook')} />
             {loading ?
                 <ActivityItem />
                 :
@@ -138,14 +148,27 @@ export default function OtherUserBookScreen({ navigation, route }) {
                             control={control}
                             name='search'
                             render={({ field: { onChange, value } }) => (
-                                <TextInput
-                                    style={[styles.input, { borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
-                                    placeholder={`⌕ ${t('searchBooks')}...`}
-                                    placeholderTextColor={colors.muted}
-                                    onSubmitEditing={handleSubmit(submitSearchHandler)}
-                                    onChangeText={onChange}
-                                    value={value}
-                                />
+                                <View style={{ position: 'relative' }}>
+
+                                    <TextInput
+                                        style={[styles.input, { borderColor: colors.border, backgroundColor: colors.surface, color: colors.text }]}
+                                        placeholder={`⌕ ${t('searchBooks')}...`}
+                                        placeholderTextColor={colors.muted}
+                                        onSubmitEditing={handleSubmit(submitSearchHandler)}
+                                        onChangeText={onChange}
+                                        value={value}
+                                    />
+
+                                    {!!value?.length &&
+                                        <Pressable onPress={() => clearHandler(onChange)} style={{ position: 'absolute', top: 32, right: 5 }}>
+                                            <Ionicons
+                                                name="close-circle"
+                                                size={22}
+                                                color={colors.text}
+                                            />
+                                        </Pressable>
+                                    }
+                                </View>
                             )}
                         />
 

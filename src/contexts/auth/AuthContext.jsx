@@ -21,6 +21,7 @@ export default function AuthProvider({ children }) {
             await authApi.logout();
 
         } catch (err) {
+        
             toast.error(err.message)
         } finally {
             await removeUser();

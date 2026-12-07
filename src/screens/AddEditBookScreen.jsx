@@ -1,10 +1,10 @@
 import { View, Text, ScrollView, StyleSheet, KeyboardAvoidingView, Image, RefreshControl, TouchableOpacity, Keyboard } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import { Picker } from '@react-native-picker/picker';
-import {  useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { File } from 'expo-file-system';
 import { uuid } from 'expo'
-import { useTranslation } from 'react-i18next'; 
+import { useTranslation } from 'react-i18next';
 import { toast } from 'react-native-toastify-expo';
 import * as Haptics from 'expo-haptics';
 
@@ -13,7 +13,7 @@ import { useUserSettingsContext } from '../contexts/user/UserSettingsContext.js'
 import ActivityItem from '../components/ActivityItem.jsx';
 import useImageUrl from '../hooks/useImageUrl.js';
 import Header from '../components/Header.jsx';
- 
+
 import RadioButton from '../components/RadioButton.jsx';
 import InputController from '../components/InputController.jsx';
 import StarRating from '../components/StarRating.jsx';
@@ -128,18 +128,19 @@ export default function AddEditBookScreen({ navigation, route }) {
       const bookData = {
         ...data,
         genreBg: genreToBg[data.genre],
-        imageUrl: photo
+        imageUrl: photo, 
       }
 
       let successfulMessage = '';
 
       if (inputPath === 'Edit') {
         await bookApi.updateBook(bookId, bookData, user.id);
+
         successfulMessage = `${t('bookIsUpdatedSuccessfully')}!`
       } else {
-        successfulMessage = `${t('bookIsSuccessfullyCreated')}!`
 
         await bookApi.createBook(bookData);
+        successfulMessage = `${t('bookIsSuccessfullyCreated')}!`
       }
 
       navigation.goBack();
@@ -149,6 +150,7 @@ export default function AddEditBookScreen({ navigation, route }) {
       toast.success(successfulMessage)
       reset()
     } catch (err) {
+ 
       toast.error(err.message)
     } finally {
       setLoading(false)

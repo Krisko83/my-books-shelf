@@ -52,8 +52,7 @@ export default function LoginScreen({ navigation, route }) {
       toast.success(`${t('successfullogin')}!`)
       reset()
     } catch (err) {
-
-
+ 
       if (err.status === 400) {
         toast.error(`${t('invalidEmailOrPassword')}!`)
 

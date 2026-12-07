@@ -2,7 +2,7 @@
   "expo": {
     "name": "My BookShelf",
     "slug": "my-books-shelf",
-    "version": "1.0.8",
+    "version": "1.0.9r",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",

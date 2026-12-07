@@ -1,4 +1,4 @@
-import axios from 'axios'; 
+import axios from 'axios';
 import * as SecureStore from 'expo-secure-store';
 
 const base = axios.create({
@@ -37,11 +37,14 @@ const authInterceptor = (instance) => {
                 config.headers.Authorization =
                     `Bearer ${user.access_token}`;
             }
-        } 
-        
+        }
+
         return config;
     });
 }
+
+
+let refreshPromise = null;
 
 const refreshTokenInterceptor = (instance) => {
     instance.interceptors.response.use(
@@ -61,55 +64,53 @@ const refreshTokenInterceptor = (instance) => {
 
             originalRequest._retry = true;
 
-            let refreshedData;
-
             try {
-    
-                const userData = await SecureStore.getItemAsync('auth');
-                const user = userData ? JSON.parse(userData) : null;
+                if (!refreshPromise) {
+                    refreshPromise = (async () => {
+                        const userData = await SecureStore.getItemAsync('auth');
+                        const user = userData ? JSON.parse(userData) : null;
 
-                const refreshToken = user?.refresh_token;
+                        if (!user?.refresh_token) {
+                            throw new Error('No refresh token available');
+                        }
 
-                if (!refreshToken) {
-                    throw new Error('No refresh token available');
+                        const response = await authenticationApi.post(
+                            '/token?grant_type=refresh_token',
+                            { refresh_token: user.refresh_token }
+                        );
+
+                        const refreshedData = response.data;
+
+                        await SecureStore.setItemAsync(
+                            'auth',
+                            JSON.stringify({
+                                ...user,
+                                ...refreshedData
+                            })
+                        );
+
+                        return refreshedData;
+                    })().finally(() => {
+                        refreshPromise = null;
+                    });
                 }
- 
-                const response = await authenticationApi.post(
-                    '/token?grant_type=refresh_token',
-                    { refresh_token: refreshToken }
-                );
 
-                refreshedData = response.data; 
-                
-                await SecureStore.setItemAsync(
-                    'auth',
-                    JSON.stringify({
-                        ...user,
-                        ...refreshedData
-                    })
-                );
+                const refreshedData = await refreshPromise;
 
-            } catch (refreshError) {
-        
+                originalRequest.headers = {
+                    ...originalRequest.headers,
+                    Authorization: `Bearer ${refreshedData.access_token}`
+                };
 
-                await SecureStore.deleteItemAsync('auth');
+                return instance(originalRequest);
 
+            } catch (refreshError) { 
                 return Promise.reject(refreshError);
             }
-
-     
-            originalRequest.headers = {
-                ...originalRequest.headers,
-                Authorization: `Bearer ${refreshedData.access_token}`
-            };
-
-       
-            return instance(originalRequest);
         }
     );
 };
 
- 
 
 authInterceptor(api);
 refreshTokenInterceptor(api);
